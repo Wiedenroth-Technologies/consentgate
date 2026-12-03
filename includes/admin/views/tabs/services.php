@@ -61,10 +61,14 @@ $cats     = array(
 	</div>
 </div>
 
-<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-	<?php $ui->heading( __( 'Detected services', 'wiedenroth-technologies-consentgate' ), __( 'Set the category and loading policy. Locked entries (WordPress, WooCommerce) stay necessary.', 'wiedenroth-technologies-consentgate' ) ); ?>
-	<?php $ui->help( __( '“Load immediately” skips consent. Use it only for services that are truly necessary.', 'wiedenroth-technologies-consentgate' ) ); ?>
-
+<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+	<?php
+	$ui->heading(
+		__( 'Detected services', 'wiedenroth-technologies-consentgate' ),
+		__( 'Set the category and loading policy. Locked entries (WordPress, WooCommerce) stay necessary.', 'wiedenroth-technologies-consentgate' ),
+		__( '“Load immediately” skips consent. Use it only for services that are truly necessary.', 'wiedenroth-technologies-consentgate' )
+	);
+	?>
 	<?php require CONSENTGATE_PLUGIN_DIR . 'includes/admin/views/partials/services-table.php'; ?>
 </div>
 
@@ -87,7 +91,11 @@ $cats     = array(
 		<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
 			<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" id="cg-manual-cat">
 				<?php foreach ( $cats as $value => $label ) : ?>
-					<?php if ( 'necessary' === $value ) { continue; } ?>
+					<?php
+					if ( 'necessary' === $value ) {
+						continue;
+					}
+					?>
 					<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
 			</select>
@@ -107,8 +115,10 @@ $promo_href = add_query_arg(
 	'https://wiedenroth.tech/tools/dsgvo-checker'
 );
 $ui->promo(
-	__( 'Scan this site from the outside. The privacy checker on wiedenroth.tech inspects cookies, consent, trackers, and visible privacy gaps. Public pages only, about 20–40 seconds. Not legal advice.', 'wiedenroth-technologies-consentgate' ),
+	__( 'The privacy checker inspects cookies, consent, trackers, and visible privacy gaps. Public pages only, about 20–40 seconds.', 'wiedenroth-technologies-consentgate' ),
 	$promo_href,
-	__( 'Check page', 'wiedenroth-technologies-consentgate' )
+	__( 'Check page', 'wiedenroth-technologies-consentgate' ),
+	array(),
+	__( 'Scanner', 'wiedenroth-technologies-consentgate' )
 );
 ?>
