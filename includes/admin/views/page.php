@@ -33,7 +33,7 @@ $product_url = CONSENTGATE_PRODUCT_URL;
 				decoding="async"
 			/>
 			<div class="<?php echo esc_attr( $ui->cls( 'header__copy' ) ); ?>">
-				<h1 class="<?php echo esc_attr( $ui->cls( 'title' ) ); ?>"><?php echo esc_html( get_admin_page_title() ); ?></h1>
+				<h1 class="<?php echo esc_attr( $ui->cls( 'title' ) ); ?>"><?php echo esc_html( isset( $tabs[ $tab ] ) ? $tabs[ $tab ] : get_admin_page_title() ); ?></h1>
 				<p class="<?php echo esc_attr( $ui->cls( 'tagline' ) ); ?>">
 					<?php esc_html_e( 'Consent for trackers and cookies — banner, scan, and log on one site.', 'wiedenroth-technologies-consentgate' ); ?>
 				</p>

@@ -29,7 +29,8 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 <form method="post" action="options.php" <?php $ui->mark_save_form( 'consentgate-banner-form' ); ?>>
 	<?php settings_fields( 'consentgate_settings_group' ); ?>
 
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
+	<div class="<?php echo esc_attr( $ui->cls( 'grid' ) ); ?> consentgate-banner-layout">
+		<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 		<?php $ui->heading( __( 'Appearance', 'wiedenroth-technologies-consentgate' ), __( 'Position, size, colors, and logo. The preview on the right updates as you change them.', 'wiedenroth-technologies-consentgate' ) ); ?>
 
 		<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
@@ -131,7 +132,7 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 		<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
 			<label class="<?php echo esc_attr( $ui->cls( 'field__label' ) ); ?>" for="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_align' ) ); ?>"><?php esc_html_e( 'Logo alignment', 'wiedenroth-technologies-consentgate' ); ?></label>
 			<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
-				<select class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_align' ) ); ?>" name="<?php echo esc_attr( ConsentGate_Admin::option_name( 'logo_align' ) ); ?>" data-cg-logo-align>
+				<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_align' ) ); ?>" name="<?php echo esc_attr( ConsentGate_Admin::option_name( 'logo_align' ) ); ?>" data-cg-logo-align>
 					<option value="left" <?php selected( ConsentGate_Options::logo_align(), 'left' ); ?>><?php esc_html_e( 'Left', 'wiedenroth-technologies-consentgate' ); ?></option>
 					<option value="center" <?php selected( ConsentGate_Options::logo_align(), 'center' ); ?>><?php esc_html_e( 'Center', 'wiedenroth-technologies-consentgate' ); ?></option>
 				</select>
@@ -170,6 +171,31 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 			__( 'If the icon is off, add the “Cookie settings” item to a WordPress menu or the Navigation block.', 'wiedenroth-technologies-consentgate' )
 		);
 		?>
+	</div>
+
+	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>" data-cg-preview-card>
+		<?php $ui->heading( __( 'Preview', 'wiedenroth-technologies-consentgate' ), __( 'For checking in the admin only. The real banner appears on the front end.', 'wiedenroth-technologies-consentgate' ) ); ?>
+		<div class="consentgate-preview" data-cg-preview>
+			<div class="cg-panel cg-panel--<?php echo esc_attr( (string) $options['position'] ); ?> cg-size-<?php echo esc_attr( ConsentGate_Options::banner_size() ); ?>" data-cg-preview-locale="<?php echo esc_attr( ConsentGate_Options::frontend_locale() ); ?>" style="<?php echo esc_attr( '--cg-bg:' . $options['background_color'] . ';--cg-fg:' . $options['text_color'] . ';--cg-accept-bg:' . $options['accept_bg'] . ';--cg-accept-fg:' . $options['accept_text'] . ';--cg-reject-bg:' . $options['reject_bg'] . ';--cg-reject-fg:' . $options['reject_text'] . ';--cg-primary:' . $options['primary_color'] . ';--cg-logo-height:' . ConsentGate_Options::logo_height() . 'px' ); ?>">
+				<div class="cg-panel-inner">
+				<div class="cg-logo-wrap cg-logo-wrap--<?php echo esc_attr( ConsentGate_Options::logo_align() ); ?>" data-cg-preview-logo-wrap <?php echo '' === $logo_preview ? 'hidden' : ''; ?>>
+				<img class="cg-logo" data-cg-preview-logo style="height:<?php echo esc_attr( (string) ConsentGate_Options::logo_height() ); ?>px" <?php echo '' !== $logo_preview ? 'src="' . esc_url( $logo_preview ) . '"' : ''; ?> alt="" <?php echo '' === $logo_preview ? 'hidden' : ''; ?> />
+				</div>
+				<p class="cg-title" data-cg-preview-title><?php echo esc_html( (string) $preview_texts['title'] ); ?></p>
+				<p class="cg-desc" data-cg-preview-desc><?php echo esc_html( (string) $preview_texts['description'] ); ?></p>
+				<div class="cg-actions">
+					<button type="button" class="cg-btn cg-btn--accept" tabindex="-1"><?php echo esc_html( (string) $preview_texts['acceptAll'] ); ?></button>
+					<button type="button" class="cg-btn cg-btn--reject" tabindex="-1"><?php echo esc_html( (string) $preview_texts['rejectAll'] ); ?></button>
+					<button type="button" class="cg-btn cg-btn--ghost" tabindex="-1"><?php echo esc_html( (string) $preview_texts['customize'] ); ?></button>
+				</div>
+				<a class="cg-brand" href="<?php echo esc_url( CONSENTGATE_PRODUCT_URL ); ?>" target="_blank" rel="noopener noreferrer" data-cg-preview-brand <?php echo empty( $options['show_branding'] ) ? 'hidden' : ''; ?>>
+					<?php echo ConsentGate_Options::brand_icon_svg( 'cgPreview' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin SVG, gradient ids rewritten. ?>
+					<span>ConsentGate</span>
+				</a>
+				</div>
+			</div>
+		</div>
+	</div>
 	</div>
 
 	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
@@ -295,30 +321,6 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 			</div>
 		</div>
 	<?php endforeach; ?>
-
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>" data-cg-preview-card>
-		<?php $ui->heading( __( 'Preview', 'wiedenroth-technologies-consentgate' ), __( 'For checking in the admin only. The real banner appears on the front end.', 'wiedenroth-technologies-consentgate' ) ); ?>
-		<div class="consentgate-preview" data-cg-preview>
-			<div class="cg-panel cg-panel--<?php echo esc_attr( (string) $options['position'] ); ?> cg-size-<?php echo esc_attr( ConsentGate_Options::banner_size() ); ?>" data-cg-preview-locale="<?php echo esc_attr( ConsentGate_Options::frontend_locale() ); ?>" style="<?php echo esc_attr( '--cg-bg:' . $options['background_color'] . ';--cg-fg:' . $options['text_color'] . ';--cg-accept-bg:' . $options['accept_bg'] . ';--cg-accept-fg:' . $options['accept_text'] . ';--cg-reject-bg:' . $options['reject_bg'] . ';--cg-reject-fg:' . $options['reject_text'] . ';--cg-primary:' . $options['primary_color'] . ';--cg-logo-height:' . ConsentGate_Options::logo_height() . 'px' ); ?>">
-				<div class="cg-panel-inner">
-				<div class="cg-logo-wrap cg-logo-wrap--<?php echo esc_attr( ConsentGate_Options::logo_align() ); ?>" data-cg-preview-logo-wrap <?php echo '' === $logo_preview ? 'hidden' : ''; ?>>
-				<img class="cg-logo" data-cg-preview-logo style="height:<?php echo esc_attr( (string) ConsentGate_Options::logo_height() ); ?>px" <?php echo '' !== $logo_preview ? 'src="' . esc_url( $logo_preview ) . '"' : ''; ?> alt="" <?php echo '' === $logo_preview ? 'hidden' : ''; ?> />
-				</div>
-				<p class="cg-title" data-cg-preview-title><?php echo esc_html( (string) $preview_texts['title'] ); ?></p>
-				<p class="cg-desc" data-cg-preview-desc><?php echo esc_html( (string) $preview_texts['description'] ); ?></p>
-				<div class="cg-actions">
-					<button type="button" class="cg-btn cg-btn--accept" tabindex="-1"><?php echo esc_html( (string) $preview_texts['acceptAll'] ); ?></button>
-					<button type="button" class="cg-btn cg-btn--reject" tabindex="-1"><?php echo esc_html( (string) $preview_texts['rejectAll'] ); ?></button>
-					<button type="button" class="cg-btn cg-btn--ghost" tabindex="-1"><?php echo esc_html( (string) $preview_texts['customize'] ); ?></button>
-				</div>
-				<a class="cg-brand" href="<?php echo esc_url( CONSENTGATE_PRODUCT_URL ); ?>" target="_blank" rel="noopener noreferrer" data-cg-preview-brand <?php echo empty( $options['show_branding'] ) ? 'hidden' : ''; ?>>
-					<?php echo ConsentGate_Options::brand_icon_svg( 'cgPreview' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin SVG, gradient ids rewritten. ?>
-					<span>ConsentGate</span>
-				</a>
-				</div>
-			</div>
-		</div>
-	</div>
 
 </form>
 <?php $ui->render_save_bar( 'consentgate-banner-form', __( 'Save banner', 'wiedenroth-technologies-consentgate' ) ); ?>

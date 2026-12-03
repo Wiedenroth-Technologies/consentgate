@@ -196,6 +196,15 @@
 	border-radius: 4px;
 }
 
+.__SLUG__-wt-app .consentgate-banner-layout {
+	align-items: start;
+}
+
+.__SLUG__-wt-app .consentgate-banner-layout [data-cg-preview-card] {
+	position: sticky;
+	top: 48px;
+}
+
 .__SLUG__-wt-app .consentgate-preview {
 	position: relative;
 	display: flex;
@@ -203,25 +212,47 @@
 	align-items: center;
 	min-height: 280px;
 	padding: 20px;
-	background: var(--wt-surface-muted);
+	background: var(--wt-surface-muted, #f3f4f6);
 	border: 1px solid var(--wt-border);
 	border-radius: 12px;
 	overflow: hidden;
+	isolation: isolate;
 }
 
 .__SLUG__-wt-app .consentgate-preview .cg-panel {
-	position: relative;
+	position: relative !important;
 	left: auto !important;
 	right: auto !important;
 	bottom: auto !important;
 	top: auto !important;
 	transform: none !important;
+	z-index: 1 !important;
 	box-sizing: border-box;
 	flex: 0 0 auto;
 	min-width: 0;
 	width: min(var(--cg-panel-width, 400px), 100%) !important;
 	max-width: min(var(--cg-panel-width, 400px), 100%) !important;
 	margin: 0 auto;
+	max-height: none !important;
+	pointer-events: none;
+}
+
+.__SLUG__-wt-app .consentgate-preview .cg-btn--accept {
+	background: var(--cg-accept-bg) !important;
+	color: var(--cg-accept-fg) !important;
+	border: 1px solid var(--cg-accept-bg) !important;
+}
+
+.__SLUG__-wt-app .consentgate-preview .cg-btn--reject {
+	background: var(--cg-reject-bg) !important;
+	color: var(--cg-reject-fg) !important;
+	border: 1px solid var(--cg-fg) !important;
+}
+
+.__SLUG__-wt-app .consentgate-preview .cg-btn--ghost {
+	background: transparent !important;
+	color: var(--cg-fg) !important;
+	border: 1px solid color-mix(in srgb, var(--cg-fg) 22%, transparent) !important;
 }
 
 .__SLUG__-wt-app .consentgate-preview .cg-panel--modal {
@@ -499,6 +530,14 @@
 	.__SLUG__-wt-card .__SLUG__-wt-stats,
 	.__SLUG__-wt-tiles {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.__SLUG__-wt-app .consentgate-banner-layout {
+		grid-template-columns: 1fr;
+	}
+
+	.__SLUG__-wt-app .consentgate-banner-layout [data-cg-preview-card] {
+		position: static;
 	}
 }
 

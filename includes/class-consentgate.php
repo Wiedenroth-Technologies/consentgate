@@ -142,6 +142,26 @@ final class ConsentGate {
 	public function run(): void {
 		$this->loader->run();
 
+		/*
+		 * Prefer bundled catalogs over incomplete language packs under WP_LANG_DIR
+		 * so newer strings (e.g. “External embeds”) stay translated.
+		 */
+		add_filter(
+			'load_textdomain_mofile',
+			static function ( string $mofile, string $domain ): string {
+				if ( 'wiedenroth-technologies-consentgate' !== $domain ) {
+					return $mofile;
+				}
+
+				$locale  = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+				$bundled = CONSENTGATE_PLUGIN_DIR . 'languages/wiedenroth-technologies-consentgate-' . $locale . '.mo';
+
+				return is_readable( $bundled ) ? $bundled : $mofile;
+			},
+			10,
+			2
+		);
+
 		add_action(
 			'init',
 			static function (): void {
