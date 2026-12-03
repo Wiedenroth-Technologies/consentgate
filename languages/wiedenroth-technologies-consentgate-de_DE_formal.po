@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: ConsentGate – Cookie Banner and Cookie Consent (GDPR / DSGVO) 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/consentgate\n"
 "POT-Creation-Date: 2026-12-03T12:01:41+00:00\n"
-"PO-Revision-Date: 2026-12-03T12:08:46+00:00\n"
+"PO-Revision-Date: 2026-12-03T12:13:28+00:00\n"
 "Last-Translator: Wiedenroth Technologies GmbH\n"
 "Language-Team: German\n"
 "Language: de_DE_formal\n"
@@ -85,8 +85,8 @@ msgstr "Gefunden"
 
 #: includes/admin/class-consentgate-admin.php:133
 #: includes/class-consentgate-scan.php:591
-msgid "Saved content"
-msgstr "Gespeicherte Inhalte"
+msgid "Gespeicherter Inhalt"
+msgstr "Gespeicherter Inhalt"
 
 #: includes/admin/class-consentgate-admin.php:134
 msgid "Saving…"
@@ -711,7 +711,7 @@ msgstr ""
 "Einwilligung."
 
 #: includes/admin/views/tabs/help.php:41
-msgid "Examples"
+msgid "Beispiele"
 msgstr "Beispiele"
 
 #: includes/admin/views/tabs/help.php:47
@@ -731,12 +731,12 @@ msgid "optional comfort settings."
 msgstr "optionale Komforteinstellungen."
 
 #: includes/admin/views/tabs/help.php:69
-msgid "For developers"
+msgid "Für Entwickler"
 msgstr "Für Entwickler"
 
 #: includes/admin/views/tabs/help.php:70
-msgid "Control your own scripts and reopen the banner."
-msgstr "Eigene Skripte steuern und das Banner erneut öffnen."
+msgid "Steuere deine eigenen Skripte und öffne das Banner erneut."
+msgstr "Steuern Sie Ihre eigenen Skripte und öffnen Sie das Banner erneut."
 
 #: includes/admin/views/tabs/help.php:75
 msgid "Gate theme scripts"
@@ -796,7 +796,7 @@ msgstr ""
 "registriert sich Wiedenroth Technologies ConsentGate als CMP."
 
 #: includes/admin/views/tabs/help.php:102
-msgid "Good to know"
+msgid "Gut zu wissen"
 msgstr "Gut zu wissen"
 
 #: includes/admin/views/tabs/help.php:105
@@ -852,19 +852,19 @@ msgstr ""
 " ob der ConsentGate-Hinweis im Banner erscheint."
 
 #: includes/admin/views/tabs/help.php:133
-msgid "Still have questions?"
+msgid "Noch Fragen?"
 msgstr "Noch Fragen?"
 
 #: includes/admin/views/tabs/help.php:134
 msgid ""
-"Write to us if you need help with setup or something is not working as "
-"expected."
+"Schreib uns, wenn du Hilfe bei der Einrichtung brauchst oder etwas nicht wie"
+" erwartet funktioniert."
 msgstr ""
 "Schreiben Sie uns, wenn Sie Hilfe bei der Einrichtung brauchen oder etwas "
 "nicht wie erwartet funktioniert."
 
 #: includes/admin/views/tabs/help.php:144
-msgid "Get in touch"
+msgid "Kontakt aufnehmen"
 msgstr "Kontakt aufnehmen"
 
 #: includes/admin/views/tabs/logs.php:26

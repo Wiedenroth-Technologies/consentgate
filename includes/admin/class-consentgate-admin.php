@@ -130,7 +130,7 @@ class ConsentGate_Admin {
 					'scanPage'   => __( 'Page %1$d of %2$d', 'wiedenroth-technologies-consentgate' ),
 					'scanClear'  => __( 'Nothing external on this page', 'wiedenroth-technologies-consentgate' ),
 					'scanFound'  => __( 'Found', 'wiedenroth-technologies-consentgate' ),
-					'scanSaved'  => __( 'Saved content', 'wiedenroth-technologies-consentgate' ),
+					'scanSaved'  => __( 'Gespeicherter Inhalt', 'wiedenroth-technologies-consentgate' ),
 					'saving'    => __( 'Saving…', 'wiedenroth-technologies-consentgate' ),
 					'saved'     => __( 'Service saved.', 'wiedenroth-technologies-consentgate' ),
 					'added'     => __( 'Service added.', 'wiedenroth-technologies-consentgate' ),

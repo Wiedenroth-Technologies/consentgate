@@ -38,7 +38,7 @@ $contact_url = 'https://wiedenroth.tech/kontakt';
 			<thead>
 				<tr>
 					<th scope="col"><?php esc_html_e( 'Category', 'wiedenroth-technologies-consentgate' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Examples', 'wiedenroth-technologies-consentgate' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Beispiele', 'wiedenroth-technologies-consentgate' ); ?></th>
 				</tr>
 			</thead>
 			<tbody>
@@ -66,8 +66,8 @@ $contact_url = 'https://wiedenroth.tech/kontakt';
 <div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 	<?php
 	$ui->heading(
-		__( 'For developers', 'wiedenroth-technologies-consentgate' ),
-		__( 'Control your own scripts and reopen the banner.', 'wiedenroth-technologies-consentgate' )
+		__( 'Für Entwickler', 'wiedenroth-technologies-consentgate' ),
+		__( 'Steuere deine eigenen Skripte und öffne das Banner erneut.', 'wiedenroth-technologies-consentgate' )
 	);
 	?>
 
@@ -99,7 +99,7 @@ $contact_url = 'https://wiedenroth.tech/kontakt';
 </div>
 
 <div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-	<?php $ui->heading( __( 'Good to know', 'wiedenroth-technologies-consentgate' ) ); ?>
+	<?php $ui->heading( __( 'Gut zu wissen', 'wiedenroth-technologies-consentgate' ) ); ?>
 
 	<div class="<?php echo esc_attr( $ui->cls( 'block' ) ); ?>">
 		<h3 class="<?php echo esc_attr( $ui->cls( 'card__section' ) ); ?>"><?php esc_html_e( 'WooCommerce', 'wiedenroth-technologies-consentgate' ); ?></h3>
@@ -130,8 +130,8 @@ $contact_url = 'https://wiedenroth.tech/kontakt';
 <div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 	<?php
 	$ui->heading(
-		__( 'Still have questions?', 'wiedenroth-technologies-consentgate' ),
-		__( 'Write to us if you need help with setup or something is not working as expected.', 'wiedenroth-technologies-consentgate' )
+		__( 'Noch Fragen?', 'wiedenroth-technologies-consentgate' ),
+		__( 'Schreib uns, wenn du Hilfe bei der Einrichtung brauchst oder etwas nicht wie erwartet funktioniert.', 'wiedenroth-technologies-consentgate' )
 	);
 	?>
 	<div class="<?php echo esc_attr( $ui->cls( 'actions' ) ); ?>">
@@ -141,7 +141,7 @@ $contact_url = 'https://wiedenroth.tech/kontakt';
 			target="_blank"
 			rel="noopener noreferrer"
 		>
-			<?php esc_html_e( 'Get in touch', 'wiedenroth-technologies-consentgate' ); ?>
+			<?php esc_html_e( 'Kontakt aufnehmen', 'wiedenroth-technologies-consentgate' ); ?>
 		</a>
 	</div>
 </div>

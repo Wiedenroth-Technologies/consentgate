@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T12:08:46+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:13:28+00:00\n"
 "Project-Id-Version: ConsentGate – Cookie Banner and Cookie Consent (GDPR / DSGVO) 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/consentgate\n"
 "X-Domain: wiedenroth-technologies-consentgate\n"
@@ -75,7 +75,7 @@ msgstr ""
 
 #: includes/admin/class-consentgate-admin.php:133
 #: includes/class-consentgate-scan.php:591
-msgid "Saved content"
+msgid "Gespeicherter Inhalt"
 msgstr ""
 
 #: includes/admin/class-consentgate-admin.php:134
@@ -649,7 +649,7 @@ msgid "Necessary is always on. The other categories follow consent."
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:41
-msgid "Examples"
+msgid "Beispiele"
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:47
@@ -669,11 +669,11 @@ msgid "optional comfort settings."
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:69
-msgid "For developers"
+msgid "Für Entwickler"
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:70
-msgid "Control your own scripts and reopen the banner."
+msgid "Steuere deine eigenen Skripte und öffne das Banner erneut."
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:75
@@ -721,7 +721,7 @@ msgid "Wiedenroth Technologies ConsentGate sets functional, statistics, marketin
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:102
-msgid "Good to know"
+msgid "Gut zu wissen"
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:105
@@ -760,15 +760,15 @@ msgid "Scan results and banner texts stay in place. You then choose again whethe
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:133
-msgid "Still have questions?"
+msgid "Noch Fragen?"
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:134
-msgid "Write to us if you need help with setup or something is not working as expected."
+msgid "Schreib uns, wenn du Hilfe bei der Einrichtung brauchst oder etwas nicht wie erwartet funktioniert."
 msgstr ""
 
 #: includes/admin/views/tabs/help.php:144
-msgid "Get in touch"
+msgid "Kontakt aufnehmen"
 msgstr ""
 
 #: includes/admin/views/tabs/logs.php:26

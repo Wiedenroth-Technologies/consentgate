@@ -140,6 +140,18 @@ final class ConsentGate {
 		$this->loader->run();
 
 		add_action(
+			'init',
+			static function (): void {
+				load_plugin_textdomain(
+					'wiedenroth-technologies-consentgate',
+					false,
+					dirname( CONSENTGATE_PLUGIN_BASENAME ) . '/languages'
+				);
+			},
+			0
+		);
+
+		add_action(
 			'plugins_loaded',
 			static function (): void {
 				if ( get_option( 'consentgate_db_version' ) !== CONSENTGATE_DB_VERSION ) {

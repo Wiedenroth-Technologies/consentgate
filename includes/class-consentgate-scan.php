@@ -588,7 +588,7 @@ class ConsentGate_Scan {
 		$items = array(
 			array(
 				'kind'  => 'local',
-				'title' => __( 'Saved content', 'wiedenroth-technologies-consentgate' ),
+				'title' => __( 'Gespeicherter Inhalt', 'wiedenroth-technologies-consentgate' ),
 				'url'   => '',
 			),
 		);
