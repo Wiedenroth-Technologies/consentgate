@@ -258,7 +258,7 @@ class ConsentGate_Admin_Ui {
 		echo '<button type="button" class="' . esc_attr( $this->cls( 'inbox__toggle' ) ) . '" data-wt-inbox-toggle hidden aria-expanded="false" aria-haspopup="true">';
 		echo '<span data-wt-inbox-label></span>';
 		echo '</button>';
-		echo '<div class="' . esc_attr( $this->cls( 'inbox__panel' ) ) . '" data-wt-inbox-panel hidden role="region" aria-label="' . esc_attr__( 'WordPress-Nachrichten', 'wiedenroth-technologies-consentgate' ) . '">';
+		echo '<div class="' . esc_attr( $this->cls( 'inbox__panel' ) ) . '" data-wt-inbox-panel hidden role="region" aria-label="' . esc_attr__( 'WordPress messages', 'wiedenroth-technologies-consentgate' ) . '">';
 		if ( '' !== $this->captured_notices ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- admin notice HTML from WP / other plugins.
 			echo $this->captured_notices;
@@ -326,15 +326,15 @@ class ConsentGate_Admin_Ui {
 				array(
 					'slug' => $this->slug,
 					'i18n' => array(
-						'copied'     => __( 'Klassenname kopiert.', 'wiedenroth-technologies-consentgate' ),
-						'noticeOne'  => __( '1 Nachricht', 'wiedenroth-technologies-consentgate' ),
+						'copied'     => __( 'Class name copied.', 'wiedenroth-technologies-consentgate' ),
+						'noticeOne'  => __( '1 message', 'wiedenroth-technologies-consentgate' ),
 						/* translators: %d: number of admin notices */
-						'noticeMany' => __( '%d Nachrichten', 'wiedenroth-technologies-consentgate' ),
-						'save'       => __( 'Speichern', 'wiedenroth-technologies-consentgate' ),
-						'saving'     => __( 'Wird gespeichert …', 'wiedenroth-technologies-consentgate' ),
-						'saved'      => __( 'Gespeichert', 'wiedenroth-technologies-consentgate' ),
-						'saveError'  => __( 'Fehler beim Speichern.', 'wiedenroth-technologies-consentgate' ),
-						'saveNoForm' => __( 'Kein Formular gefunden.', 'wiedenroth-technologies-consentgate' ),
+						'noticeMany' => __( '%d messages', 'wiedenroth-technologies-consentgate' ),
+						'save'       => __( 'Save', 'wiedenroth-technologies-consentgate' ),
+						'saving'     => __( 'Saving…', 'wiedenroth-technologies-consentgate' ),
+						'saved'      => __( 'Saved', 'wiedenroth-technologies-consentgate' ),
+						'saveError'  => __( 'Could not save.', 'wiedenroth-technologies-consentgate' ),
+						'saveNoForm' => __( 'No form found.', 'wiedenroth-technologies-consentgate' ),
 					),
 				)
 			);
@@ -383,7 +383,7 @@ class ConsentGate_Admin_Ui {
 			echo '<p class="' . esc_attr( $this->cls( 'card__text' ) ) . '">' . esc_html( $text ) . '</p>';
 		}
 		if ( '' !== $tip ) {
-			echo '<p class="' . esc_attr( $this->cls( 'card__tip' ) ) . '"><span class="' . esc_attr( $this->cls( 'card__tip-label' ) ) . '">' . esc_html__( 'Tipp:', 'wiedenroth-technologies-consentgate' ) . '</span> ' . esc_html( $tip ) . '</p>';
+			echo '<p class="' . esc_attr( $this->cls( 'card__tip' ) ) . '"><span class="' . esc_attr( $this->cls( 'card__tip-label' ) ) . '">' . esc_html__( 'Tip:', 'wiedenroth-technologies-consentgate' ) . '</span> ' . esc_html( $tip ) . '</p>';
 		}
 		echo '</div>';
 	}
@@ -601,10 +601,10 @@ class ConsentGate_Admin_Ui {
 			$id = $this->slug . '-search-' . sanitize_key( $name );
 		}
 		if ( '' === $label ) {
-			$label = __( 'Suche', 'wiedenroth-technologies-consentgate' );
+			$label = __( 'Search', 'wiedenroth-technologies-consentgate' );
 		}
 		if ( '' === $placeholder ) {
-			$placeholder = __( 'Suchen…', 'wiedenroth-technologies-consentgate' );
+			$placeholder = __( 'Search…', 'wiedenroth-technologies-consentgate' );
 		}
 
 		echo '<div class="' . esc_attr( $this->cls( 'search' ) ) . '">';
@@ -645,20 +645,20 @@ class ConsentGate_Admin_Ui {
 
 		$summary = sprintf(
 			/* translators: 1: first item on page, 2: last item on page, 3: total items */
-			__( '%1$s–%2$s von %3$s Einträgen', 'wiedenroth-technologies-consentgate' ),
+			__( '%1$s–%2$s of %3$s items', 'wiedenroth-technologies-consentgate' ),
 			number_format_i18n( $from ),
 			number_format_i18n( $to ),
 			number_format_i18n( $total_items )
 		);
 
-		echo '<nav class="' . esc_attr( $this->cls( 'pagination' ) ) . '" aria-label="' . esc_attr__( 'Seiten', 'wiedenroth-technologies-consentgate' ) . '">';
+		echo '<nav class="' . esc_attr( $this->cls( 'pagination' ) ) . '" aria-label="' . esc_attr__( 'Pages', 'wiedenroth-technologies-consentgate' ) . '">';
 		echo '<p class="' . esc_attr( $this->cls( 'pagination__summary' ) ) . '">';
 		echo '<span class="' . esc_attr( $this->cls( 'pagination__range' ) ) . '">' . esc_html( $summary ) . '</span>';
 		echo '<span class="' . esc_attr( $this->cls( 'pagination__hint' ) ) . '">';
 		echo esc_html(
 			sprintf(
 				/* translators: %d: total number of pages */
-				_n( '%d Seite', '%d Seiten', $total_pages, 'wiedenroth-technologies-consentgate' ),
+				_n( '%d page', '%d pages', $total_pages, 'wiedenroth-technologies-consentgate' ),
 				$total_pages
 			)
 		);
@@ -671,8 +671,8 @@ class ConsentGate_Admin_Ui {
 				'current'   => $current,
 				'total'     => $total_pages,
 				'type'      => 'array',
-				'prev_text' => __( 'Zurück', 'wiedenroth-technologies-consentgate' ),
-				'next_text' => __( 'Weiter', 'wiedenroth-technologies-consentgate' ),
+				'prev_text' => __( 'Previous', 'wiedenroth-technologies-consentgate' ),
+				'next_text' => __( 'Next', 'wiedenroth-technologies-consentgate' ),
 				'mid_size'  => 1,
 				'end_size'  => 1,
 			);
@@ -707,13 +707,15 @@ class ConsentGate_Admin_Ui {
 	/**
 	 * Leerzustand für Tabellen und Listen.
 	 *
-	 * @param string $title   Kurztitel.
-	 * @param string $text    Erklärung.
-	 * @param string $icon    Optionales Zeichen/Emoji für das Icon (rein dekorativ).
+	 * @param string $title   Short title.
+	 * @param string $text    Optional description.
+	 * @param string $icon    Optional decorative label for the icon tile (plain text only). Empty skips the tile.
 	 */
-	public function empty_state( string $title, string $text = '', string $icon = '∅' ): void {
+	public function empty_state( string $title, string $text = '', string $icon = '' ): void {
 		echo '<div class="' . esc_attr( $this->cls( 'empty' ) ) . '">';
-		echo '<div class="' . esc_attr( $this->cls( 'empty__icon' ) ) . '" aria-hidden="true">' . esc_html( $icon ) . '</div>';
+		if ( '' !== $icon ) {
+			echo '<div class="' . esc_attr( $this->cls( 'empty__icon' ) ) . '" aria-hidden="true">' . esc_html( $icon ) . '</div>';
+		}
 		echo '<p class="' . esc_attr( $this->cls( 'empty__title' ) ) . '">' . esc_html( $title ) . '</p>';
 		if ( '' !== $text ) {
 			echo '<p class="' . esc_attr( $this->cls( 'empty__text' ) ) . '">' . esc_html( $text ) . '</p>';
@@ -741,14 +743,14 @@ class ConsentGate_Admin_Ui {
 	 *
 	 * Einbindung:
 	 *   <form method="post" action="..." <?php $ui->mark_save_form( 'mein-formular' ); ?>>
-	 *   <?php $ui->render_save_bar( 'mein-formular', __( 'Speichern', '…' ) ); ?>
+	 *   <?php $ui->render_save_bar( 'mein-formular', __( 'Save', '…' ) ); ?>
 	 *
 	 * @param string $form_id Primäres Formular (Dokumentation / Fallback-Bezug).
 	 * @param string $label   Button-Text.
 	 */
 	public function render_save_bar( string $form_id, string $label = '' ): void {
 		if ( '' === $label ) {
-			$label = __( 'Speichern', 'wiedenroth-technologies-consentgate' );
+			$label = __( 'Save', 'wiedenroth-technologies-consentgate' );
 		}
 
 		echo '<div class="' . esc_attr( $this->cls( 'savebar' ) ) . '" data-wt-savebar data-wt-save-form="' . esc_attr( $form_id ) . '">';
@@ -786,7 +788,7 @@ class ConsentGate_Admin_Ui {
 
 		if ( '' !== $url ) {
 			$actions[] = array(
-				'label'   => '' !== $label ? $label : __( 'Seite prüfen', 'wiedenroth-technologies-consentgate' ),
+				'label'   => '' !== $label ? $label : __( 'Review page', 'wiedenroth-technologies-consentgate' ),
 				'href'    => $url,
 				'variant' => 'secondary',
 				'attrs'   => array(
@@ -824,7 +826,7 @@ class ConsentGate_Admin_Ui {
 	 */
 	public function footer( array $links, string $brand_url, string $brand_img = '', string $brand_name = 'Wiedenroth Technologies' ): void {
 		echo '<footer class="' . esc_attr( $this->cls( 'footer' ) ) . '">';
-		echo '<nav class="' . esc_attr( $this->cls( 'footer__links' ) ) . '" aria-label="' . esc_attr__( 'Rechtliches', 'wiedenroth-technologies-consentgate' ) . '">';
+		echo '<nav class="' . esc_attr( $this->cls( 'footer__links' ) ) . '" aria-label="' . esc_attr__( 'Legal', 'wiedenroth-technologies-consentgate' ) . '">';
 
 		$first = true;
 		foreach ( $links as $label => $url ) {
@@ -843,7 +845,7 @@ class ConsentGate_Admin_Ui {
 
 		if ( '' !== $brand_url ) {
 			echo '<div class="' . esc_attr( $this->cls( 'brand' ) ) . '">';
-			echo '<p class="' . esc_attr( $this->cls( 'brand__label' ) ) . '">' . esc_html__( 'Ein Produkt von', 'wiedenroth-technologies-consentgate' ) . '</p>';
+			echo '<p class="' . esc_attr( $this->cls( 'brand__label' ) ) . '">' . esc_html__( 'A product by', 'wiedenroth-technologies-consentgate' ) . '</p>';
 			echo '<a class="' . esc_attr( $this->cls( 'brand__link' ) ) . '" href="' . esc_url( $brand_url ) . '" target="_blank" rel="noopener noreferrer">';
 
 			if ( '' !== $brand_img ) {

@@ -8,9 +8,9 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T12:13:28+00:00\n"
+"POT-Creation-Date: 2026-12-03T14:20:10+00:00\n"
 "Project-Id-Version: ConsentGate – Cookie Banner and Cookie Consent (GDPR / DSGVO) 1.0.4\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/consentgate\n"
+"Report-Msgid-Bugs-To: https://wiedenroth.tech\n"
 "X-Domain: wiedenroth-technologies-consentgate\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -39,151 +39,153 @@ msgstr ""
 msgid "https://wiedenroth.tech"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:124
-msgid "Checking your pages…"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:125
-msgid "Scan finished."
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:126
-msgid "Scan failed. Please try again."
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:127
-msgid "We open each public page and note external services that actually load there."
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:128
-msgid "Now looking at"
-msgstr ""
-
-#. translators: 1: current page number, 2: total pages.
-#: includes/admin/class-consentgate-admin.php:130
-#, php-format
-msgid "Page %1$d of %2$d"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:131
-msgid "Nothing external on this page"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:132
-msgid "Found"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:133
-#: includes/class-consentgate-scan.php:591
-msgid "Gespeicherter Inhalt"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:134
-msgid "Saving…"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:135
-msgid "Service saved."
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:136
-msgid "Service added."
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:137
-msgid "Choose banner logo"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:138
-msgid "Use logo"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:139
-#: includes/admin/views/tabs/banner.php:90
-msgid "Change logo"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:140
-#: includes/admin/views/tabs/banner.php:90
-msgid "Choose from Media Library"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:141
-msgid "Found on 1 page."
-msgstr ""
-
-#. translators: %d: number of pages.
-#: includes/admin/class-consentgate-admin.php:143
-#, php-format
-msgid "Found on %d pages."
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:144
-msgid "No public page recorded yet. Run a scan to refresh this."
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:160
-#: includes/admin/class-consentgate-admin.php:227
-msgid "Settings"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:191
-msgid "Legal notice"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:192
-msgid "Privacy"
-msgstr ""
-
-#: includes/admin/class-consentgate-admin.php:223
+#: includes/admin/class-consentgate-admin.php:40
 msgid "Overview"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:224
+#: includes/admin/class-consentgate-admin.php:41
 msgid "Services"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:225
+#: includes/admin/class-consentgate-admin.php:42
 msgid "Banner"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:226
+#: includes/admin/class-consentgate-admin.php:43
 #: includes/admin/views/tabs/logs.php:35
 msgid "Consents"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:228
+#: includes/admin/class-consentgate-admin.php:44
+#: includes/admin/class-consentgate-admin.php:280
+msgid "Settings"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:45
 msgid "Help"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:234
-#: includes/admin/class-consentgate-admin.php:237
+#: includes/admin/class-consentgate-admin.php:244
+msgid "Checking your pages…"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:245
+msgid "Scan finished."
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:246
+msgid "Scan failed. Please try again."
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:247
+msgid "We open each public page and note external services that actually load there."
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:248
+msgid "Now looking at"
+msgstr ""
+
+#. translators: 1: current page number, 2: total pages.
+#: includes/admin/class-consentgate-admin.php:250
+#, php-format
+msgid "Page %1$d of %2$d"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:251
+msgid "Nothing external on this page"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:252
+msgid "Found"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:253
+#: includes/class-consentgate-scan.php:591
+#: includes/class-consentgate-services.php:177
+msgid "Gespeicherter Inhalt"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:254
+#: includes/class-consentgate-admin-ui.php:334
+msgid "Saving…"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:255
+msgid "Service saved."
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:256
+msgid "Service added."
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:257
+msgid "Choose banner logo"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:258
+msgid "Use logo"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:259
+#: includes/admin/views/tabs/banner.php:90
+msgid "Change logo"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:260
+#: includes/admin/views/tabs/banner.php:90
+msgid "Choose from Media Library"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:261
+msgid "Found on 1 page."
+msgstr ""
+
+#. translators: %d: number of pages.
+#: includes/admin/class-consentgate-admin.php:263
+#, php-format
+msgid "Found on %d pages."
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:264
+msgid "No public page recorded yet. Run a scan to refresh this."
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:311
+msgid "Legal notice"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:312
+msgid "Privacy"
+msgstr ""
+
+#: includes/admin/class-consentgate-admin.php:347
+#: includes/admin/class-consentgate-admin.php:350
 #: includes/admin/views/tabs/help.php:120
 #: includes/admin/views/tabs/settings.php:190
 #: includes/admin/views/tabs/setup.php:41
 msgid "Setup"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:306
+#: includes/admin/class-consentgate-admin.php:419
 msgid "Restart setup"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:315
-#: includes/admin/class-consentgate-admin.php:330
-#: includes/admin/class-consentgate-admin.php:358
-#: includes/admin/class-consentgate-admin.php:398
-#: includes/admin/class-consentgate-admin.php:420
-#: includes/admin/class-consentgate-admin.php:441
-#: includes/admin/class-consentgate-admin.php:459
+#: includes/admin/class-consentgate-admin.php:428
+#: includes/admin/class-consentgate-admin.php:443
+#: includes/admin/class-consentgate-admin.php:471
+#: includes/admin/class-consentgate-admin.php:511
+#: includes/admin/class-consentgate-admin.php:533
+#: includes/admin/class-consentgate-admin.php:554
+#: includes/admin/class-consentgate-admin.php:572
 msgid "You do not have permission."
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:375
+#: includes/admin/class-consentgate-admin.php:488
 msgid "Scan incomplete. Please try again."
 msgstr ""
 
 #. translators: %d: number of services
-#: includes/admin/class-consentgate-admin.php:385
+#: includes/admin/class-consentgate-admin.php:498
 #: includes/class-consentgate-scan.php:376
 #, php-format
 msgid "%d service detected."
@@ -191,36 +193,36 @@ msgid_plural "%d services detected."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-consentgate-admin.php:408
+#: includes/admin/class-consentgate-admin.php:521
 msgid "Service not found."
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:429
+#: includes/admin/class-consentgate-admin.php:542
 msgid "Please enter a name."
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:593
+#: includes/admin/class-consentgate-admin.php:706
 msgid "— Select a page —"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:605
+#: includes/admin/class-consentgate-admin.php:718
 msgid "No pages yet. Create a privacy policy page first."
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:683
+#: includes/admin/class-consentgate-admin.php:796
 #: includes/admin/views/tabs/settings.php:185
 msgid "Save settings"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:699
+#: includes/admin/class-consentgate-admin.php:812
 msgid "Active"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:700
+#: includes/admin/class-consentgate-admin.php:813
 msgid "Check"
 msgstr ""
 
-#: includes/admin/class-consentgate-admin.php:701
+#: includes/admin/class-consentgate-admin.php:814
 msgid "Off"
 msgstr ""
 
@@ -323,52 +325,52 @@ msgstr ""
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:88
+#: includes/admin/views/partials/services-table.php:92
 msgid "Only after consent"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:89
+#: includes/admin/views/partials/services-table.php:93
 msgid "Load immediately"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:105
+#: includes/admin/views/partials/services-table.php:109
 msgid "Where"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:113
+#: includes/admin/views/partials/services-table.php:117
 msgid "Consent Mode"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:124
+#: includes/admin/views/partials/services-table.php:128
 msgid "No services yet."
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:124
+#: includes/admin/views/partials/services-table.php:128
 msgid "Scan the site to detect trackers and scripts."
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:133
+#: includes/admin/views/partials/services-table.php:137
 msgid "Google Consent Mode v2"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:135
-#: includes/admin/views/partials/services-table.php:167
+#: includes/admin/views/partials/services-table.php:139
+#: includes/admin/views/partials/services-table.php:171
 msgid "Close"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:139
+#: includes/admin/views/partials/services-table.php:143
 msgid "Default: Google loads only after consent. Advanced loads the tag earlier without ads cookies — Google receives only cookieless pings. After “Accept”, real conversions are sent to Ads. Legally disputed in Germany."
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:145
+#: includes/admin/views/partials/services-table.php:149
 msgid "Enable advanced mode"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:148
+#: includes/admin/views/partials/services-table.php:152
 msgid "Optional — only if you explicitly want this."
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:153
+#: includes/admin/views/partials/services-table.php:157
 msgid "Done"
 msgstr ""
 
@@ -790,12 +792,10 @@ msgid "Pseudonymous logs (visitor ID, decision, optional country). No IP address
 msgstr ""
 
 #: includes/admin/views/tabs/logs.php:48
-#: includes/class-consentgate-admin-ui.php:607
 msgid "Suchen…"
 msgstr ""
 
 #: includes/admin/views/tabs/logs.php:49
-#: includes/class-consentgate-admin-ui.php:604
 msgid "Suche"
 msgstr ""
 
@@ -972,7 +972,6 @@ msgid "Zusätzlich zum eingebauten Scanner: Prüft eine Seite von außen auf Tra
 msgstr ""
 
 #: includes/admin/views/tabs/services.php:120
-#: includes/class-consentgate-admin-ui.php:789
 msgid "Seite prüfen"
 msgstr ""
 
@@ -1149,6 +1148,7 @@ msgid "Scan again"
 msgstr ""
 
 #: includes/admin/views/tabs/setup.php:76
+#: includes/class-consentgate-admin-ui.php:675
 msgid "Next"
 msgstr ""
 
@@ -1207,80 +1207,84 @@ msgid "Back to the scan"
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:261
-msgid "WordPress-Nachrichten"
+msgid "WordPress messages"
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:329
-msgid "Klassenname kopiert."
+msgid "Class name copied."
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:330
-msgid "1 Nachricht"
+msgid "1 message"
 msgstr ""
 
 #. translators: %d: number of admin notices
 #: includes/class-consentgate-admin-ui.php:332
 #, php-format
-msgid "%d Nachrichten"
+msgid "%d messages"
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:333
-#: includes/class-consentgate-admin-ui.php:751
-msgid "Speichern"
-msgstr ""
-
-#: includes/class-consentgate-admin-ui.php:334
-msgid "Wird gespeichert …"
+#: includes/class-consentgate-admin-ui.php:753
+msgid "Save"
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:335
-msgid "Gespeichert"
+msgid "Saved"
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:336
-msgid "Fehler beim Speichern."
+msgid "Could not save."
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:337
-msgid "Kein Formular gefunden."
+msgid "No form found."
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:386
-msgid "Tipp:"
+msgid "Tip:"
+msgstr ""
+
+#: includes/class-consentgate-admin-ui.php:604
+msgid "Search"
+msgstr ""
+
+#: includes/class-consentgate-admin-ui.php:607
+msgid "Search…"
 msgstr ""
 
 #. translators: 1: first item on page, 2: last item on page, 3: total items
 #: includes/class-consentgate-admin-ui.php:648
 #, php-format
-msgid "%1$s–%2$s von %3$s Einträgen"
+msgid "%1$s–%2$s of %3$s items"
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:654
-msgid "Seiten"
+msgid "Pages"
 msgstr ""
 
 #. translators: %d: total number of pages
 #: includes/class-consentgate-admin-ui.php:661
 #, php-format
-msgid "%d Seite"
-msgid_plural "%d Seiten"
+msgid "%d page"
+msgid_plural "%d pages"
 msgstr[0] ""
 msgstr[1] ""
 
 #: includes/class-consentgate-admin-ui.php:674
-msgid "Zurück"
+msgid "Previous"
 msgstr ""
 
-#: includes/class-consentgate-admin-ui.php:675
-msgid "Weiter"
+#: includes/class-consentgate-admin-ui.php:791
+msgid "Review page"
 msgstr ""
 
-#: includes/class-consentgate-admin-ui.php:827
-msgid "Rechtliches"
+#: includes/class-consentgate-admin-ui.php:829
+msgid "Legal"
 msgstr ""
 
-#: includes/class-consentgate-admin-ui.php:846
-msgid "Ein Produkt von"
+#: includes/class-consentgate-admin-ui.php:848
+msgid "A product by"
 msgstr ""
 
 #: includes/class-consentgate-nav.php:62
