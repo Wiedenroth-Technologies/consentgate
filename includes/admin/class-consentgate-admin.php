@@ -53,6 +53,8 @@ class ConsentGate_Admin {
 		ConsentGate_Admin_Ui::ensure_menu_separator();
 
 		$capability = 'manage_options';
+		$tabs       = self::navigation_tabs();
+		$overview   = $tabs['overview'];
 
 		$hook = add_menu_page(
 			'Wiedenroth Technologies ConsentGate',
@@ -65,7 +67,22 @@ class ConsentGate_Admin {
 		);
 		ConsentGate_Admin_Ui::register_page_hook( $hook );
 
-		foreach ( self::navigation_tabs() as $slug => $label ) {
+		/*
+		 * Register Overview with the same slug as the parent BEFORE other tabs.
+		 * Otherwise the first add_submenu_page() with a different slug copies the
+		 * parent menu title ("ConsentGate") into $submenu automatically.
+		 */
+		$overview_hook = add_submenu_page(
+			CONSENTGATE_SLUG,
+			$overview,
+			$overview,
+			$capability,
+			CONSENTGATE_SLUG,
+			array( $this, 'render_page' )
+		);
+		ConsentGate_Admin_Ui::register_page_hook( $overview_hook );
+
+		foreach ( $tabs as $slug => $label ) {
 			if ( 'overview' === $slug ) {
 				continue;
 			}
@@ -81,22 +98,27 @@ class ConsentGate_Admin {
 			ConsentGate_Admin_Ui::register_page_hook( $sub_hook );
 		}
 
-		// Rename after all submenu pages exist; do not assume array index 0.
 		$this->rename_overview_submenu();
 	}
 
 	/**
-	 * Late pass: Core may reset the auto submenu title to the parent menu title.
+	 * Late admin_menu pass (priority 999): keep Overview label if Core rewrote it.
 	 */
 	public function rename_overview_submenu_late(): void {
 		$this->rename_overview_submenu();
 	}
 
 	/**
-	 * Rename the auto-generated parent-slug submenu to Overview.
+	 * After menu.php finishes (admin_init): final Overview label pass.
+	 */
+	public function rename_overview_submenu_after_menu(): void {
+		$this->rename_overview_submenu();
+	}
+
+	/**
+	 * Ensure the parent-slug submenu uses the Overview tab label.
 	 *
-	 * Finds the entry whose slug (index 2) matches the parent slug, regardless
-	 * of numeric array key order.
+	 * Matches by slug (index 2 === CONSENTGATE_SLUG), not by array index 0.
 	 */
 	private function rename_overview_submenu(): void {
 		global $submenu;
@@ -105,7 +127,8 @@ class ConsentGate_Admin {
 			return;
 		}
 
-		$label = __( 'Overview', 'wiedenroth-technologies-consentgate' );
+		$tabs  = self::navigation_tabs();
+		$label = $tabs['overview'];
 
 		foreach ( $submenu[ CONSENTGATE_SLUG ] as $key => $item ) {
 			if ( ! is_array( $item ) || ! isset( $item[2] ) ) {
@@ -116,7 +139,7 @@ class ConsentGate_Admin {
 				continue;
 			}
 
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Rename auto submenu label only.
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Rename parent-slug submenu label only.
 			$submenu[ CONSENTGATE_SLUG ][ $key ][0] = $label;
 			break;
 		}

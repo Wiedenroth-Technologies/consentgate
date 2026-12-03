@@ -88,6 +88,7 @@ final class ConsentGate {
 		$this->loader->add_action( 'admin_menu', $admin, 'add_menu' );
 		$this->loader->add_action( 'admin_menu', $admin, 'rename_overview_submenu_late', 999 );
 		$this->loader->add_filter( 'submenu_file', $admin, 'filter_submenu_file', 10, 2 );
+		$this->loader->add_action( 'admin_init', $admin, 'rename_overview_submenu_after_menu', 0 );
 		$this->loader->add_action( 'admin_init', $admin, 'register_settings' );
 		$this->loader->add_action( 'admin_init', $admin, 'maybe_redirect_setup' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $admin, 'enqueue_assets' );
