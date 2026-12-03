@@ -85,11 +85,11 @@ $icon_svg    = ConsentGate_Options::brand_icon_svg( 'cgSetup' );
 		<p class="<?php echo esc_attr( $ui->cls( 'field__help' ) ); ?>" data-cg-scan-status>
 			<?php
 			if ( $scanned ) {
-				$scan_ts = strtotime( $scan_at );
+				$when = ConsentGate_Admin::format_datetime( $scan_at );
 				printf(
 					/* translators: 1: datetime, 2: service count */
 					esc_html__( 'Last scan: %1$s · %2$d services.', 'wiedenroth-technologies-consentgate' ),
-					esc_html( $scan_ts ? (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $scan_ts ) : $scan_at ),
+					esc_html( '' !== $when['display'] ? $when['display'] : '–' ),
 					(int) $count
 				);
 			} else {
@@ -106,7 +106,7 @@ $icon_svg    = ConsentGate_Options::brand_icon_svg( 'cgSetup' );
 		</div>
 	</div>
 <?php else : ?>
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
+	<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 		<?php
 		$ui->heading(
 			__( 'Scan complete', 'wiedenroth-technologies-consentgate' ),
@@ -114,13 +114,11 @@ $icon_svg    = ConsentGate_Options::brand_icon_svg( 'cgSetup' );
 				/* translators: %d: service count */
 				_n( '%d service is included in the banner.', '%d services are included in the banner.', $count, 'wiedenroth-technologies-consentgate' ),
 				$count
-			)
+			),
+			__( 'You can adjust categories afterwards under Services.', 'wiedenroth-technologies-consentgate' )
 		);
 		?>
 		<?php require CONSENTGATE_PLUGIN_DIR . 'includes/admin/views/partials/services-table.php'; ?>
-		<p class="<?php echo esc_attr( $ui->cls( 'field__help' ) ); ?>">
-			<?php esc_html_e( 'You can adjust categories afterwards under Services.', 'wiedenroth-technologies-consentgate' ); ?>
-		</p>
 	</div>
 
 	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">

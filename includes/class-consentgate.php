@@ -86,6 +86,9 @@ final class ConsentGate {
 
 		$admin = new ConsentGate_Admin( $this->ui );
 		$this->loader->add_action( 'admin_menu', $admin, 'add_menu' );
+		$this->loader->add_action( 'admin_menu', $admin, 'rename_overview_submenu_late', 999 );
+		$this->loader->add_filter( 'submenu_file', $admin, 'filter_submenu_file', 10, 2 );
+		$this->loader->add_action( 'admin_init', $admin, 'rename_overview_submenu_after_menu', 0 );
 		$this->loader->add_action( 'admin_init', $admin, 'register_settings' );
 		$this->loader->add_action( 'admin_init', $admin, 'maybe_redirect_setup' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $admin, 'enqueue_assets' );
@@ -138,6 +141,38 @@ final class ConsentGate {
 	 */
 	public function run(): void {
 		$this->loader->run();
+
+		/*
+		 * Prefer bundled catalogs over incomplete language packs under WP_LANG_DIR
+		 * so newer strings (e.g. “External embeds”) stay translated.
+		 */
+		add_filter(
+			'load_textdomain_mofile',
+			static function ( string $mofile, string $domain ): string {
+				if ( 'wiedenroth-technologies-consentgate' !== $domain ) {
+					return $mofile;
+				}
+
+				$locale  = function_exists( 'determine_locale' ) ? determine_locale() : get_locale();
+				$bundled = CONSENTGATE_PLUGIN_DIR . 'languages/wiedenroth-technologies-consentgate-' . $locale . '.mo';
+
+				return is_readable( $bundled ) ? $bundled : $mofile;
+			},
+			10,
+			2
+		);
+
+		add_action(
+			'init',
+			static function (): void {
+				load_plugin_textdomain(
+					'wiedenroth-technologies-consentgate',
+					false,
+					dirname( CONSENTGATE_PLUGIN_BASENAME ) . '/languages'
+				);
+			},
+			0
+		);
 
 		add_action(
 			'plugins_loaded',

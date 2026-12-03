@@ -16,20 +16,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals -- Template included from ConsentGate_Admin::render_page().
 
-$page   = isset( $_GET['paged'] ) ? max( 1, (int) $_GET['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-$search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-$data   = ConsentGate_Logs::page( $page, 50, $search );
-$total  = (int) $data['total'];
-$pages  = max( 1, (int) ceil( $total / 50 ) );
-$export = wp_nonce_url( admin_url( 'admin-post.php?action=consentgate_export_logs' ), 'consentgate_export_logs' );
-$labels = array(
+$current_page = isset( $_GET['paged'] ) ? max( 1, (int) $_GET['paged'] ) : 1; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$search_query = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+$data         = ConsentGate_Logs::page( $current_page, 50, $search_query );
+$total        = (int) $data['total'];
+$total_pages  = max( 1, (int) ceil( $total / 50 ) );
+$export       = wp_nonce_url( admin_url( 'admin-post.php?action=consentgate_export_logs' ), 'consentgate_export_logs' );
+$labels       = array(
 	'accept_all' => __( 'Accepted all', 'wiedenroth-technologies-consentgate' ),
 	'reject_all' => __( 'Rejected all', 'wiedenroth-technologies-consentgate' ),
 	'custom'     => __( 'Selection', 'wiedenroth-technologies-consentgate' ),
 );
 ?>
 
-<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
+<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 	<?php
 	$ui->heading(
 		__( 'Consents', 'wiedenroth-technologies-consentgate' ),
@@ -37,80 +37,100 @@ $labels = array(
 	);
 	?>
 
-	<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>">
+	<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="<?php echo esc_attr( $ui->cls( 'toolbar' ) ); ?>">
 		<input type="hidden" name="page" value="<?php echo esc_attr( CONSENTGATE_SLUG ); ?>" />
 		<input type="hidden" name="tab" value="logs" />
-		<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
-			<label class="<?php echo esc_attr( $ui->cls( 'field__label' ) ); ?>" for="cg-log-search"><?php esc_html_e( 'Search', 'wiedenroth-technologies-consentgate' ); ?></label>
-			<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
-				<input type="search" class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="cg-log-search" name="s" value="<?php echo esc_attr( $search ); ?>" />
-			</div>
+		<div class="<?php echo esc_attr( $ui->cls( 'toolbar__fields' ) ); ?>">
+			<?php
+			$ui->search_field(
+				's',
+				$search_query,
+				__( 'Suchen…', 'wiedenroth-technologies-consentgate' ),
+				__( 'Suche', 'wiedenroth-technologies-consentgate' ),
+				'cg-log-search'
+			);
+			?>
 		</div>
-		<p class="<?php echo esc_attr( $ui->cls( 'actions' ) ); ?>">
-			<?php $ui->button( __( 'Filter', 'wiedenroth-technologies-consentgate' ), 'secondary', 'submit' ); ?>
-			<?php $ui->button( __( 'Export CSV', 'wiedenroth-technologies-consentgate' ), 'ghost', 'button', $export ); ?>
-		</p>
+		<div class="<?php echo esc_attr( $ui->cls( 'toolbar__actions' ) ); ?>">
+			<?php $ui->button( __( 'Filter', 'wiedenroth-technologies-consentgate' ), 'primary', 'submit' ); ?>
+			<?php $ui->button( __( 'Export CSV', 'wiedenroth-technologies-consentgate' ), 'secondary', 'button', $export ); ?>
+		</div>
 	</form>
 
-	<?php if ( ! $data['rows'] ) : ?>
-		<div class="<?php echo esc_attr( $ui->cls( 'empty' ) ); ?>">
-			<p><?php esc_html_e( 'No consents stored yet.', 'wiedenroth-technologies-consentgate' ); ?></p>
-		</div>
-	<?php else : ?>
-		<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
-			<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
-				<thead>
-					<tr>
-						<th><?php esc_html_e( 'Time', 'wiedenroth-technologies-consentgate' ); ?></th>
-						<th><?php esc_html_e( 'Decision', 'wiedenroth-technologies-consentgate' ); ?></th>
-						<th><?php esc_html_e( 'Categories', 'wiedenroth-technologies-consentgate' ); ?></th>
-						<th><?php esc_html_e( 'Language', 'wiedenroth-technologies-consentgate' ); ?></th>
-						<th><?php esc_html_e( 'Country', 'wiedenroth-technologies-consentgate' ); ?></th>
-						<th><?php esc_html_e( 'Visitor', 'wiedenroth-technologies-consentgate' ); ?></th>
-					</tr>
-				</thead>
+	<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+		<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+			<thead>
+				<tr>
+					<th scope="col"><?php esc_html_e( 'Time', 'wiedenroth-technologies-consentgate' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Decision', 'wiedenroth-technologies-consentgate' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Categories', 'wiedenroth-technologies-consentgate' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Language', 'wiedenroth-technologies-consentgate' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Country', 'wiedenroth-technologies-consentgate' ); ?></th>
+					<th scope="col"><?php esc_html_e( 'Visitor', 'wiedenroth-technologies-consentgate' ); ?></th>
+				</tr>
+			</thead>
+			<?php if ( $data['rows'] ) : ?>
 				<tbody>
 					<?php foreach ( $data['rows'] as $row ) : ?>
 						<?php
 						$cats = json_decode( (string) $row['categories'], true );
 						$cats = is_array( $cats ) ? $cats : array();
 						$on   = array();
-						foreach ( array( 'statistics' => 'S', 'marketing' => 'M', 'preferences' => 'P' ) as $k => $short ) {
+						foreach (
+							array(
+								'statistics'  => 'S',
+								'marketing'   => 'M',
+								'preferences' => 'P',
+							) as $k => $short
+						) {
 							if ( ! empty( $cats[ $k ] ) ) {
 								$on[] = $short;
 							}
 						}
+						$when       = ConsentGate_Admin::format_datetime( (string) ( $row['created_at'] ?? '' ) );
+						$when_label = '' !== $when['display'] ? $when['display'] : '–';
+						$when_title = $when['title'];
+						$decision   = $labels[ $row['decision'] ] ?? (string) $row['decision'];
 						?>
 						<tr>
-							<td><?php echo esc_html( (string) $row['created_at'] ); ?></td>
-							<td><?php echo esc_html( $labels[ $row['decision'] ] ?? (string) $row['decision'] ); ?></td>
+							<th scope="row">
+								<span class="<?php echo esc_attr( $ui->cls( 'table__date' ) ); ?>"<?php echo '' !== $when_title ? ' title="' . esc_attr( $when_title ) . '"' : ''; ?>><?php echo esc_html( $when_label ); ?></span>
+							</th>
+							<td><?php echo esc_html( $decision ); ?></td>
 							<td><?php echo esc_html( $on ? implode( ', ', $on ) : '–' ); ?></td>
 							<td><?php echo esc_html( (string) $row['locale'] ); ?></td>
-							<td><?php echo esc_html( (string) ( $row['ip_country'] ?: '–' ) ); ?></td>
+							<td><?php echo esc_html( (string) ( $row['ip_country'] ? $row['ip_country'] : '–' ) ); ?></td>
 							<td><code><?php echo esc_html( (string) $row['visitor_id'] ); ?></code></td>
 						</tr>
 					<?php endforeach; ?>
 				</tbody>
-			</table>
-		</div>
-		<?php if ( $pages > 1 ) : ?>
-			<p class="<?php echo esc_attr( $ui->cls( 'field__help' ) ); ?>">
-				<?php
-				printf(
-					/* translators: 1: page, 2: pages, 3: total */
-					esc_html__( 'Page %1$s of %2$s (%3$s entries)', 'wiedenroth-technologies-consentgate' ),
-					esc_html( (string) $page ),
-					esc_html( (string) $pages ),
-					esc_html( (string) $total )
-				);
-				?>
-				<?php if ( $page > 1 ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . CONSENTGATE_SLUG . '&tab=logs&paged=' . ( $page - 1 ) . '&s=' . rawurlencode( $search ) ) ); ?>"><?php esc_html_e( 'Previous', 'wiedenroth-technologies-consentgate' ); ?></a>
-				<?php endif; ?>
-				<?php if ( $page < $pages ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . CONSENTGATE_SLUG . '&tab=logs&paged=' . ( $page + 1 ) . '&s=' . rawurlencode( $search ) ) ); ?>"><?php esc_html_e( 'Next', 'wiedenroth-technologies-consentgate' ); ?></a>
-				<?php endif; ?>
-			</p>
+			<?php endif; ?>
+		</table>
+		<?php if ( ! $data['rows'] ) : ?>
+			<?php $ui->empty_state( __( 'No consents stored yet.', 'wiedenroth-technologies-consentgate' ), __( 'Decisions appear here after visitors use the banner.', 'wiedenroth-technologies-consentgate' ) ); ?>
 		<?php endif; ?>
-	<?php endif; ?>
+	</div>
+	<?php
+	if ( $data['rows'] ) {
+		echo '<div class="consentgate-table-footer">';
+		$ui->pagination(
+			$current_page,
+			$total_pages,
+			$total,
+			50,
+			array(
+				'base' => add_query_arg(
+					array(
+						'page'  => CONSENTGATE_SLUG,
+						'tab'   => 'logs',
+						's'     => $search_query,
+						'paged' => '%#%',
+					),
+					admin_url( 'admin.php' )
+				),
+			)
+		);
+		echo '</div>';
+	}
+	?>
 </div>

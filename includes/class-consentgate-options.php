@@ -96,7 +96,7 @@ class ConsentGate_Options {
 			'purpose_marketing'           => 'with_consent',
 			'purpose_preferences'         => 'with_consent',
 			'banner_version'              => 1,
-			'position'                    => 'bottom',
+			'position'                    => 'corner',
 			'banner_size'                 => 'normal',
 			'primary_color'               => '#27335a',
 			'background_color'            => '#ffffff',
@@ -686,7 +686,7 @@ class ConsentGate_Options {
 			$pos = sanitize_key( (string) $input['position'] );
 			$output['position'] = in_array( $pos, array( 'bottom', 'corner', 'corner-left', 'modal' ), true )
 				? $pos
-				: 'bottom';
+				: 'corner';
 		}
 
 		if ( isset( $input['banner_size'] ) ) {

@@ -68,11 +68,11 @@ $policy_status = empty( $policy['missing'] ) && ! empty( $policy['found'] ) ? 'a
 				if ( '' === $scan_at ) {
 					esc_html_e( 'No scan yet. Scan the site under “Services”.', 'wiedenroth-technologies-consentgate' );
 				} else {
-					$scan_ts = strtotime( $scan_at );
+					$when = ConsentGate_Admin::format_datetime( $scan_at );
 					printf(
 						/* translators: %s: datetime */
 						esc_html__( 'Last scan: %s', 'wiedenroth-technologies-consentgate' ),
-						esc_html( $scan_ts ? (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $scan_ts ) : $scan_at )
+						esc_html( '' !== $when['display'] ? $when['display'] : '–' )
 					);
 				}
 				?>

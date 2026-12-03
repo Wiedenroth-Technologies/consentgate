@@ -31,20 +31,141 @@ class ConsentGate_Admin {
 	}
 
 	/**
-	 * Add top-level menu.
+	 * Primary admin tabs (same order and labels as the in-page tab bar).
+	 *
+	 * @return array<string, string> Slug => label.
+	 */
+	public static function navigation_tabs(): array {
+		return array(
+			'overview' => __( 'Overview', 'wiedenroth-technologies-consentgate' ),
+			'services' => __( 'Services', 'wiedenroth-technologies-consentgate' ),
+			'banner'   => __( 'Banner', 'wiedenroth-technologies-consentgate' ),
+			'logs'     => __( 'Consents', 'wiedenroth-technologies-consentgate' ),
+			'settings' => __( 'Settings', 'wiedenroth-technologies-consentgate' ),
+			'help'     => __( 'Help', 'wiedenroth-technologies-consentgate' ),
+		);
+	}
+
+	/**
+	 * Add top-level menu and one submenu entry per tab.
 	 */
 	public function add_menu(): void {
 		ConsentGate_Admin_Ui::ensure_menu_separator();
 
-		add_menu_page(
+		$capability = 'manage_options';
+		$tabs       = self::navigation_tabs();
+		$overview   = $tabs['overview'];
+
+		$hook = add_menu_page(
 			'Wiedenroth Technologies ConsentGate',
 			'ConsentGate',
-			'manage_options',
+			$capability,
 			CONSENTGATE_SLUG,
 			array( $this, 'render_page' ),
 			$this->menu_icon(),
 			ConsentGate_Admin_Ui::MENU_POSITION
 		);
+		ConsentGate_Admin_Ui::register_page_hook( $hook );
+
+		/*
+		 * Register Overview with the same slug as the parent BEFORE other tabs.
+		 * Otherwise the first add_submenu_page() with a different slug copies the
+		 * parent menu title ("ConsentGate") into $submenu automatically.
+		 */
+		$overview_hook = add_submenu_page(
+			CONSENTGATE_SLUG,
+			$overview,
+			$overview,
+			$capability,
+			CONSENTGATE_SLUG,
+			array( $this, 'render_page' )
+		);
+		ConsentGate_Admin_Ui::register_page_hook( $overview_hook );
+
+		foreach ( $tabs as $slug => $label ) {
+			if ( 'overview' === $slug ) {
+				continue;
+			}
+
+			$sub_hook = add_submenu_page(
+				CONSENTGATE_SLUG,
+				$label,
+				$label,
+				$capability,
+				CONSENTGATE_SLUG . '&tab=' . $slug,
+				array( $this, 'render_page' )
+			);
+			ConsentGate_Admin_Ui::register_page_hook( $sub_hook );
+		}
+
+		$this->rename_overview_submenu();
+	}
+
+	/**
+	 * Late admin_menu pass (priority 999): keep Overview label if Core rewrote it.
+	 */
+	public function rename_overview_submenu_late(): void {
+		$this->rename_overview_submenu();
+	}
+
+	/**
+	 * After menu.php finishes (admin_init): final Overview label pass.
+	 */
+	public function rename_overview_submenu_after_menu(): void {
+		$this->rename_overview_submenu();
+	}
+
+	/**
+	 * Ensure the parent-slug submenu uses the Overview tab label.
+	 *
+	 * Matches by slug (index 2 === CONSENTGATE_SLUG), not by array index 0.
+	 */
+	private function rename_overview_submenu(): void {
+		global $submenu;
+
+		if ( ! isset( $submenu[ CONSENTGATE_SLUG ] ) || ! is_array( $submenu[ CONSENTGATE_SLUG ] ) ) {
+			return;
+		}
+
+		$tabs  = self::navigation_tabs();
+		$label = $tabs['overview'];
+
+		foreach ( $submenu[ CONSENTGATE_SLUG ] as $key => $item ) {
+			if ( ! is_array( $item ) || ! isset( $item[2] ) ) {
+				continue;
+			}
+
+			if ( CONSENTGATE_SLUG !== (string) $item[2] ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Rename parent-slug submenu label only.
+			$submenu[ CONSENTGATE_SLUG ][ $key ][0] = $label;
+			break;
+		}
+	}
+
+	/**
+	 * Highlight the WordPress sidebar item that matches the open tab.
+	 *
+	 * @param string|null $submenu_file Current submenu file.
+	 * @param string      $parent_file  Parent file.
+	 * @return string|null
+	 */
+	public function filter_submenu_file( $submenu_file, string $parent_file ) {
+		if ( CONSENTGATE_SLUG !== $parent_file ) {
+			return $submenu_file;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab  = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'overview';
+		$tabs = self::navigation_tabs();
+
+		if ( 'overview' === $tab || ! isset( $tabs[ $tab ] ) ) {
+			return CONSENTGATE_SLUG;
+		}
+
+		return CONSENTGATE_SLUG . '&tab=' . $tab;
 	}
 
 	/**
@@ -129,7 +250,7 @@ class ConsentGate_Admin {
 					'scanPage'   => __( 'Page %1$d of %2$d', 'wiedenroth-technologies-consentgate' ),
 					'scanClear'  => __( 'Nothing external on this page', 'wiedenroth-technologies-consentgate' ),
 					'scanFound'  => __( 'Found', 'wiedenroth-technologies-consentgate' ),
-					'scanSaved'  => __( 'Saved content', 'wiedenroth-technologies-consentgate' ),
+					'scanSaved'  => __( 'Gespeicherter Inhalt', 'wiedenroth-technologies-consentgate' ),
 					'saving'    => __( 'Saving…', 'wiedenroth-technologies-consentgate' ),
 					'saved'     => __( 'Service saved.', 'wiedenroth-technologies-consentgate' ),
 					'added'     => __( 'Service added.', 'wiedenroth-technologies-consentgate' ),
@@ -218,14 +339,7 @@ class ConsentGate_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'overview';
 
-		$tabs = array(
-			'overview' => __( 'Overview', 'wiedenroth-technologies-consentgate' ),
-			'services' => __( 'Services', 'wiedenroth-technologies-consentgate' ),
-			'banner'   => __( 'Banner', 'wiedenroth-technologies-consentgate' ),
-			'logs'     => __( 'Consents', 'wiedenroth-technologies-consentgate' ),
-			'settings' => __( 'Settings', 'wiedenroth-technologies-consentgate' ),
-			'help'     => __( 'Help', 'wiedenroth-technologies-consentgate' ),
-		);
+		$tabs = self::navigation_tabs();
 
 		if ( ! $setup_done ) {
 			$tab  = 'setup';
@@ -628,6 +742,47 @@ class ConsentGate_Admin {
 			$ui->help( $help );
 		}
 		echo '</div></div>';
+	}
+
+	/**
+	 * Format a stored datetime for admin display (WP date/time/timezone).
+	 *
+	 * Consent log rows use current_time( 'mysql' ) (site-local wall clock).
+	 * Scan timestamps use gmdate( 'c' ) (ISO-8601 with offset). CSV export stays ISO.
+	 *
+	 * @param string $value MySQL local datetime, ISO-8601, or empty.
+	 * @return array{display: string, title: string} Empty strings when invalid.
+	 */
+	public static function format_datetime( string $value ): array {
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return array(
+				'display' => '',
+				'title'   => '',
+			);
+		}
+
+		// Site-local MySQL from current_time( 'mysql' ); do not treat as UTC.
+		if ( 1 === preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $value ) ) {
+			$dt = date_create( $value, wp_timezone() );
+		} else {
+			$dt = date_create( $value );
+		}
+
+		if ( ! $dt instanceof \DateTimeInterface ) {
+			return array(
+				'display' => '',
+				'title'   => '',
+			);
+		}
+
+		$timestamp = $dt->getTimestamp();
+		$format    = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+
+		return array(
+			'display' => (string) wp_date( $format, $timestamp ),
+			'title'   => (string) wp_date( 'Y-m-d H:i:s', $timestamp ),
+		);
 	}
 
 	/**

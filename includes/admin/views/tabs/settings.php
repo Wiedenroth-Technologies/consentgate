@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 $policy  = ConsentGate_Policy_Scan::run();
 $snippet = ConsentGate_Policy_Scan::snippet( $policy['missing'] ?? array() );
 ?>
-<form method="post" action="options.php">
+<form method="post" action="options.php" <?php $ui->mark_save_form( 'consentgate-settings-form' ); ?>>
 	<?php settings_fields( 'consentgate_settings_group' ); ?>
 
 	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
@@ -146,13 +146,16 @@ $snippet = ConsentGate_Policy_Scan::snippet( $policy['missing'] ?? array() );
 				);
 				$last_weekly = (string) ( $options['last_weekly_scan_at'] ?? '' );
 				if ( '' !== $last_weekly ) {
-					$ui->help(
-						sprintf(
-							/* translators: %s: localized date and time */
-							__( 'Last check: %s', 'wiedenroth-technologies-consentgate' ),
-							wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $last_weekly ) )
-						)
-					);
+					$when = ConsentGate_Admin::format_datetime( $last_weekly );
+					if ( '' !== $when['display'] ) {
+						$ui->help(
+							sprintf(
+								/* translators: %s: localized date and time */
+								__( 'Last check: %s', 'wiedenroth-technologies-consentgate' ),
+								$when['display']
+							)
+						);
+					}
 				}
 				?>
 			</div>
@@ -178,18 +181,18 @@ $snippet = ConsentGate_Policy_Scan::snippet( $policy['missing'] ?? array() );
 		<?php endif; ?>
 	</div>
 
-	<?php ConsentGate_Admin::save_actions( $ui ); ?>
 </form>
+<?php $ui->render_save_bar( 'consentgate-settings-form', __( 'Save settings', 'wiedenroth-technologies-consentgate' ) ); ?>
 
 <div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 	<?php
 	$ui->heading(
 		__( 'Setup', 'wiedenroth-technologies-consentgate' ),
-		__( 'Run the site scan and the “Support us” step again.', 'wiedenroth-technologies-consentgate' )
+		__( 'Run the site scan and the “Support us” step again.', 'wiedenroth-technologies-consentgate' ),
+		__( 'Scan results and banner texts are kept. You then choose again whether the ConsentGate note appears in the banner.', 'wiedenroth-technologies-consentgate' )
 	);
 	?>
 	<div class="<?php echo esc_attr( $ui->cls( 'actions' ) ); ?>">
 		<?php ConsentGate_Admin::restart_setup_form( $ui ); ?>
 	</div>
-	<?php $ui->help( __( 'Scan results and banner texts are kept. You then choose again whether the ConsentGate note appears in the banner.', 'wiedenroth-technologies-consentgate' ) ); ?>
 </div>

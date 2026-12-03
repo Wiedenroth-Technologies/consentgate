@@ -33,7 +33,7 @@ $product_url = CONSENTGATE_PRODUCT_URL;
 				decoding="async"
 			/>
 			<div class="<?php echo esc_attr( $ui->cls( 'header__copy' ) ); ?>">
-				<h1 class="<?php echo esc_attr( $ui->cls( 'title' ) ); ?>"><?php echo esc_html( get_admin_page_title() ); ?></h1>
+				<h1 class="<?php echo esc_attr( $ui->cls( 'title' ) ); ?>"><?php echo esc_html( isset( $tabs[ $tab ] ) ? $tabs[ $tab ] : get_admin_page_title() ); ?></h1>
 				<p class="<?php echo esc_attr( $ui->cls( 'tagline' ) ); ?>">
 					<?php esc_html_e( 'Consent for trackers and cookies — banner, scan, and log on one site.', 'wiedenroth-technologies-consentgate' ); ?>
 				</p>
@@ -48,43 +48,41 @@ $product_url = CONSENTGATE_PRODUCT_URL;
 	<?php
 	$scan_notice = get_option( 'consentgate_scan_notice' );
 	if ( is_array( $scan_notice ) && ( ! empty( $scan_notice['added'] ) || ! empty( $scan_notice['removed'] ) ) ) :
-		$dismiss = wp_nonce_url(
+		$dismiss      = wp_nonce_url(
 			admin_url( 'admin.php?page=' . CONSENTGATE_SLUG . '&tab=' . $tab . '&cg_dismiss_scan=1' ),
 			'consentgate_dismiss_scan'
 		);
-		?>
-		<div class="<?php echo esc_attr( $ui->cls( 'notice', 'warning' ) ); ?>" role="status">
-			<p class="<?php echo esc_attr( $ui->cls( 'notice__title' ) ); ?>"><?php esc_html_e( 'Weekly check found a change', 'wiedenroth-technologies-consentgate' ); ?></p>
-			<p class="<?php echo esc_attr( $ui->cls( 'notice__text' ) ); ?>">
-				<?php esc_html_e( 'Nothing was changed. Review the services when you have a moment.', 'wiedenroth-technologies-consentgate' ); ?>
-				<?php if ( ! empty( $scan_notice['added'] ) && is_array( $scan_notice['added'] ) ) : ?>
-					<?php
-					echo ' ';
-					echo esc_html(
-						sprintf(
-							/* translators: %s: comma-separated service names */
-							__( 'New: %s.', 'wiedenroth-technologies-consentgate' ),
-							implode( ', ', array_map( 'strval', $scan_notice['added'] ) )
-						)
-					);
-					?>
-				<?php endif; ?>
-				<?php if ( ! empty( $scan_notice['removed'] ) && is_array( $scan_notice['removed'] ) ) : ?>
-					<?php
-					echo ' ';
-					echo esc_html(
-						sprintf(
-							/* translators: %s: comma-separated service names */
-							__( 'No longer found: %s.', 'wiedenroth-technologies-consentgate' ),
-							implode( ', ', array_map( 'strval', $scan_notice['removed'] ) )
-						)
-					);
-					?>
-				<?php endif; ?>
-				<a href="<?php echo esc_url( $dismiss ); ?>"><?php esc_html_e( 'Dismiss', 'wiedenroth-technologies-consentgate' ); ?></a>
-			</p>
-		</div>
-	<?php endif; ?>
+		$notice_parts = array(
+			__( 'Nothing was changed. Review the services when you have a moment.', 'wiedenroth-technologies-consentgate' ),
+		);
+		if ( ! empty( $scan_notice['added'] ) && is_array( $scan_notice['added'] ) ) {
+			$notice_parts[] = sprintf(
+				/* translators: %s: comma-separated service names */
+				__( 'New: %s.', 'wiedenroth-technologies-consentgate' ),
+				implode( ', ', array_map( 'strval', $scan_notice['added'] ) )
+			);
+		}
+		if ( ! empty( $scan_notice['removed'] ) && is_array( $scan_notice['removed'] ) ) {
+			$notice_parts[] = sprintf(
+				/* translators: %s: comma-separated service names */
+				__( 'No longer found: %s.', 'wiedenroth-technologies-consentgate' ),
+				implode( ', ', array_map( 'strval', $scan_notice['removed'] ) )
+			);
+		}
+		$ui->notice(
+			'info',
+			implode( ' ', $notice_parts ),
+			__( 'Weekly check found a change', 'wiedenroth-technologies-consentgate' ),
+			array(
+				array(
+					'label'   => __( 'Dismiss', 'wiedenroth-technologies-consentgate' ),
+					'href'    => $dismiss,
+					'variant' => 'secondary',
+				),
+			)
+		);
+	endif;
+	?>
 
 	<?php if ( count( $tabs ) > 1 ) : ?>
 	<nav class="<?php echo esc_attr( $ui->cls( 'tabs' ) ); ?>" aria-label="<?php esc_attr_e( 'Wiedenroth Technologies ConsentGate sections', 'wiedenroth-technologies-consentgate' ); ?>">

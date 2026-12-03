@@ -41,11 +41,11 @@ $cats     = array(
 		<?php
 		$scan_at = ConsentGate_Options::last_scan_at();
 		if ( '' !== $scan_at ) {
-			$scan_ts = strtotime( $scan_at );
+			$when = ConsentGate_Admin::format_datetime( $scan_at );
 			printf(
 				/* translators: %s: datetime */
 				esc_html__( 'Last scan: %s', 'wiedenroth-technologies-consentgate' ),
-				esc_html( $scan_ts ? (string) wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $scan_ts ) : $scan_at )
+				esc_html( '' !== $when['display'] ? $when['display'] : '–' )
 			);
 		} else {
 			esc_html_e( 'No scan yet.', 'wiedenroth-technologies-consentgate' );
@@ -61,10 +61,14 @@ $cats     = array(
 	</div>
 </div>
 
-<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-	<?php $ui->heading( __( 'Detected services', 'wiedenroth-technologies-consentgate' ), __( 'Set the category and loading policy. Locked entries (WordPress, WooCommerce) stay necessary.', 'wiedenroth-technologies-consentgate' ) ); ?>
-	<?php $ui->help( __( '“Load immediately” skips consent. Use it only for services that are truly necessary.', 'wiedenroth-technologies-consentgate' ) ); ?>
-
+<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+	<?php
+	$ui->heading(
+		__( 'Detected services', 'wiedenroth-technologies-consentgate' ),
+		__( 'Set the category and loading policy. Locked entries (WordPress, WooCommerce) stay necessary.', 'wiedenroth-technologies-consentgate' ),
+		__( '“Load immediately” skips consent. Use it only for services that are truly necessary.', 'wiedenroth-technologies-consentgate' )
+	);
+	?>
 	<?php require CONSENTGATE_PLUGIN_DIR . 'includes/admin/views/partials/services-table.php'; ?>
 </div>
 
@@ -87,7 +91,11 @@ $cats     = array(
 		<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
 			<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" id="cg-manual-cat">
 				<?php foreach ( $cats as $value => $label ) : ?>
-					<?php if ( 'necessary' === $value ) { continue; } ?>
+					<?php
+					if ( 'necessary' === $value ) {
+						continue;
+					}
+					?>
 					<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
 			</select>
@@ -101,32 +109,16 @@ $cats     = array(
 </div>
 
 <?php
-$cta_href = add_query_arg(
+$promo_href = add_query_arg(
 	'url',
 	home_url( '/' ),
 	'https://wiedenroth.tech/tools/dsgvo-checker'
 );
+$ui->promo(
+	__( 'Zusätzlich zum eingebauten Scanner: Prüft eine Seite von außen auf Tracker und Skripte. Ergebnisse helfen, Consent und Tags sauber zu halten.', 'wiedenroth-technologies-consentgate' ),
+	$promo_href,
+	__( 'Seite prüfen', 'wiedenroth-technologies-consentgate' ),
+	array(),
+	__( 'Externer Scanner', 'wiedenroth-technologies-consentgate' )
+);
 ?>
-<aside class="<?php echo esc_attr( $ui->cls( 'cta' ) ); ?>">
-	<div class="<?php echo esc_attr( $ui->cls( 'cta__row' ) ); ?>">
-		<div class="<?php echo esc_attr( $ui->cls( 'cta__copy' ) ); ?>">
-			<p class="<?php echo esc_attr( $ui->cls( 'cta__badge' ) ); ?>">
-				<span class="<?php echo esc_attr( $ui->cls( 'cta__badge-icon' ) ); ?>" aria-hidden="true">
-					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 5 3.4 8.4 7 9.5 3.6-1.1 7-4.5 7-9.5V6z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg>
-				</span>
-				<?php esc_html_e( 'Wiedenroth Technologies privacy scan', 'wiedenroth-technologies-consentgate' ); ?>
-			</p>
-			<h2 class="<?php echo esc_attr( $ui->cls( 'cta__title' ) ); ?>"><?php esc_html_e( 'Scan this site from the outside', 'wiedenroth-technologies-consentgate' ); ?></h2>
-			<p class="<?php echo esc_attr( $ui->cls( 'cta__lead' ) ); ?>"><?php esc_html_e( 'The scan above finds trackers and scripts on this server. The privacy checker inspects the site from the outside: cookies, consent, trackers, and visible privacy gaps.', 'wiedenroth-technologies-consentgate' ); ?></p>
-		</div>
-		<div class="<?php echo esc_attr( $ui->cls( 'cta__action' ) ); ?>">
-			<a class="<?php echo esc_attr( $ui->cls( 'cta__go' ) ); ?>" href="<?php echo esc_url( $cta_href ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php esc_html_e( 'Check page', 'wiedenroth-technologies-consentgate' ); ?> →
-			</a>
-		</div>
-	</div>
-	<div class="<?php echo esc_attr( $ui->cls( 'cta__foot' ) ); ?>">
-		<p class="<?php echo esc_attr( $ui->cls( 'cta__hint' ) ); ?>"><?php esc_html_e( 'The scan reads only publicly visible information. It is not legal advice and does not replace a privacy policy. The result is a technical first look.', 'wiedenroth-technologies-consentgate' ); ?></p>
-		<p class="<?php echo esc_attr( $ui->cls( 'cta__note' ) ); ?>"><?php esc_html_e( 'Public pages only. Non-invasive, about 20–40 seconds.', 'wiedenroth-technologies-consentgate' ); ?></p>
-	</div>
-</aside>

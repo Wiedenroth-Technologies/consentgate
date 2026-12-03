@@ -20,16 +20,17 @@ $texts_de      = is_array( $options['texts_de'] ?? null ) ? $options['texts_de']
 $texts_en      = is_array( $options['texts_en'] ?? null ) ? $options['texts_en'] : ConsentGate_Options::default_texts_en();
 $preview_texts = 'en' === ConsentGate_Options::frontend_locale() ? $texts_en : $texts_de;
 
-$logo_id      = ConsentGate_Options::selected_logo_id();
-$logo_preview = $logo_id > 0
+$logo_id         = ConsentGate_Options::selected_logo_id();
+$logo_preview    = $logo_id > 0
 	? (string) wp_get_attachment_image_url( $logo_id, 'medium' )
 	: (string) ( $options['logo_url'] ?? '' );
 $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 ?>
-<form method="post" action="options.php">
+<form method="post" action="options.php" <?php $ui->mark_save_form( 'consentgate-banner-form' ); ?>>
 	<?php settings_fields( 'consentgate_settings_group' ); ?>
 
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
+	<div class="<?php echo esc_attr( $ui->cls( 'grid' ) ); ?> consentgate-banner-layout">
+		<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 		<?php $ui->heading( __( 'Appearance', 'wiedenroth-technologies-consentgate' ), __( 'Position, size, colors, and logo. The preview on the right updates as you change them.', 'wiedenroth-technologies-consentgate' ) ); ?>
 
 		<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
@@ -107,13 +108,21 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 					<button type="button" class="consentgate-logo-size__value" data-cg-logo-height-open><?php echo esc_html( (string) $logo_height ); ?> px</button>
 					<input type="hidden" name="<?php echo esc_attr( ConsentGate_Admin::option_name( 'logo_height' ) ); ?>" value="<?php echo esc_attr( (string) $logo_height ); ?>" data-cg-logo-height />
 				</div>
-				<dialog class="consentgate-logo-dialog" data-cg-logo-height-dialog>
-					<p class="consentgate-logo-dialog__title"><?php esc_html_e( 'Logo height', 'wiedenroth-technologies-consentgate' ); ?></p>
-					<label class="consentgate-logo-dialog__label" for="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>"><?php esc_html_e( 'Pixels', 'wiedenroth-technologies-consentgate' ); ?></label>
-					<input class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" type="number" min="16" max="200" step="1" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>" value="<?php echo esc_attr( (string) $logo_height ); ?>" data-cg-logo-height-manual />
-					<div class="consentgate-logo-dialog__actions">
-						<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn', 'ghost' ) ); ?>" data-cg-logo-height-cancel><?php esc_html_e( 'Cancel', 'wiedenroth-technologies-consentgate' ); ?></button>
-						<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn' ) ); ?>" data-cg-logo-height-apply><?php esc_html_e( 'Apply', 'wiedenroth-technologies-consentgate' ); ?></button>
+				<dialog class="<?php echo esc_attr( $ui->cls( 'dialog' ) ); ?> consentgate-logo-dialog" data-cg-logo-height-dialog>
+					<div class="<?php echo esc_attr( $ui->cls( 'dialog__panel' ) ); ?>">
+						<div class="<?php echo esc_attr( $ui->cls( 'dialog__head' ) ); ?>">
+							<div>
+								<h2 class="<?php echo esc_attr( $ui->cls( 'dialog__title' ) ); ?>"><?php esc_html_e( 'Logo height', 'wiedenroth-technologies-consentgate' ); ?></h2>
+							</div>
+						</div>
+						<div class="<?php echo esc_attr( $ui->cls( 'dialog__body' ) ); ?>">
+							<label class="consentgate-logo-dialog__label" for="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>"><?php esc_html_e( 'Pixels', 'wiedenroth-technologies-consentgate' ); ?></label>
+							<input class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" type="number" min="16" max="200" step="1" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>" value="<?php echo esc_attr( (string) $logo_height ); ?>" data-cg-logo-height-manual />
+						</div>
+						<div class="<?php echo esc_attr( $ui->cls( 'dialog__footer' ) ); ?>">
+							<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn', 'ghost' ) ); ?>" data-cg-logo-height-cancel><?php esc_html_e( 'Cancel', 'wiedenroth-technologies-consentgate' ); ?></button>
+							<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn' ) ); ?>" data-cg-logo-height-apply><?php esc_html_e( 'Apply', 'wiedenroth-technologies-consentgate' ); ?></button>
+						</div>
 					</div>
 				</dialog>
 				<?php $ui->help( __( 'Drag the slider, or open the pixel value and type a height between 16 and 200.', 'wiedenroth-technologies-consentgate' ) ); ?>
@@ -123,7 +132,7 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 		<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
 			<label class="<?php echo esc_attr( $ui->cls( 'field__label' ) ); ?>" for="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_align' ) ); ?>"><?php esc_html_e( 'Logo alignment', 'wiedenroth-technologies-consentgate' ); ?></label>
 			<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
-				<select class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_align' ) ); ?>" name="<?php echo esc_attr( ConsentGate_Admin::option_name( 'logo_align' ) ); ?>" data-cg-logo-align>
+				<select class="<?php echo esc_attr( $ui->cls( 'select' ) ); ?>" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_align' ) ); ?>" name="<?php echo esc_attr( ConsentGate_Admin::option_name( 'logo_align' ) ); ?>" data-cg-logo-align>
 					<option value="left" <?php selected( ConsentGate_Options::logo_align(), 'left' ); ?>><?php esc_html_e( 'Left', 'wiedenroth-technologies-consentgate' ); ?></option>
 					<option value="center" <?php selected( ConsentGate_Options::logo_align(), 'center' ); ?>><?php esc_html_e( 'Center', 'wiedenroth-technologies-consentgate' ); ?></option>
 				</select>
@@ -164,6 +173,31 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 		?>
 	</div>
 
+	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>" data-cg-preview-card>
+		<?php $ui->heading( __( 'Preview', 'wiedenroth-technologies-consentgate' ), __( 'For checking in the admin only. The real banner appears on the front end.', 'wiedenroth-technologies-consentgate' ) ); ?>
+		<div class="consentgate-preview" data-cg-preview>
+			<div class="cg-panel cg-panel--<?php echo esc_attr( (string) $options['position'] ); ?> cg-size-<?php echo esc_attr( ConsentGate_Options::banner_size() ); ?>" data-cg-preview-locale="<?php echo esc_attr( ConsentGate_Options::frontend_locale() ); ?>" style="<?php echo esc_attr( '--cg-bg:' . $options['background_color'] . ';--cg-fg:' . $options['text_color'] . ';--cg-accept-bg:' . $options['accept_bg'] . ';--cg-accept-fg:' . $options['accept_text'] . ';--cg-reject-bg:' . $options['reject_bg'] . ';--cg-reject-fg:' . $options['reject_text'] . ';--cg-primary:' . $options['primary_color'] . ';--cg-logo-height:' . ConsentGate_Options::logo_height() . 'px' ); ?>">
+				<div class="cg-panel-inner">
+				<div class="cg-logo-wrap cg-logo-wrap--<?php echo esc_attr( ConsentGate_Options::logo_align() ); ?>" data-cg-preview-logo-wrap <?php echo '' === $logo_preview ? 'hidden' : ''; ?>>
+				<img class="cg-logo" data-cg-preview-logo style="height:<?php echo esc_attr( (string) ConsentGate_Options::logo_height() ); ?>px" <?php echo '' !== $logo_preview ? 'src="' . esc_url( $logo_preview ) . '"' : ''; ?> alt="" <?php echo '' === $logo_preview ? 'hidden' : ''; ?> />
+				</div>
+				<p class="cg-title" data-cg-preview-title><?php echo esc_html( (string) $preview_texts['title'] ); ?></p>
+				<p class="cg-desc" data-cg-preview-desc><?php echo esc_html( (string) $preview_texts['description'] ); ?></p>
+				<div class="cg-actions">
+					<button type="button" class="cg-btn cg-btn--accept" tabindex="-1"><?php echo esc_html( (string) $preview_texts['acceptAll'] ); ?></button>
+					<button type="button" class="cg-btn cg-btn--reject" tabindex="-1"><?php echo esc_html( (string) $preview_texts['rejectAll'] ); ?></button>
+					<button type="button" class="cg-btn cg-btn--ghost" tabindex="-1"><?php echo esc_html( (string) $preview_texts['customize'] ); ?></button>
+				</div>
+				<a class="cg-brand" href="<?php echo esc_url( CONSENTGATE_PRODUCT_URL ); ?>" target="_blank" rel="noopener noreferrer" data-cg-preview-brand <?php echo empty( $options['show_branding'] ) ? 'hidden' : ''; ?>>
+					<?php echo ConsentGate_Options::brand_icon_svg( 'cgPreview' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin SVG, gradient ids rewritten. ?>
+					<span>ConsentGate</span>
+				</a>
+				</div>
+			</div>
+		</div>
+	</div>
+	</div>
+
 	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
 		<?php
 		$ui->heading(
@@ -188,70 +222,105 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 		</div>
 	</div>
 
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
+	<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
 		<?php $ui->heading( __( 'Categories in the banner', 'wiedenroth-technologies-consentgate' ), __( 'Necessary is always on. Preferences are optional.', 'wiedenroth-technologies-consentgate' ) ); ?>
-		<?php
-		ConsentGate_Admin::field_toggle( $ui, 'statistics_enabled', $options['statistics_enabled'], __( 'Statistics', 'wiedenroth-technologies-consentgate' ), __( 'Show the statistics category', 'wiedenroth-technologies-consentgate' ) );
-		ConsentGate_Admin::field_toggle( $ui, 'marketing_enabled', $options['marketing_enabled'], __( 'Marketing', 'wiedenroth-technologies-consentgate' ), __( 'Show the marketing category', 'wiedenroth-technologies-consentgate' ) );
-		ConsentGate_Admin::field_toggle( $ui, 'preferences_enabled', $options['preferences_enabled'], __( 'Preferences', 'wiedenroth-technologies-consentgate' ), __( 'Show the preferences category', 'wiedenroth-technologies-consentgate' ) );
-		?>
-	</div>
-
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-		<?php $ui->heading( __( 'Texts (German)', 'wiedenroth-technologies-consentgate' ), __( 'Shown when the banner language is German.', 'wiedenroth-technologies-consentgate' ) ); ?>
-		<?php foreach ( $texts_de as $key => $value ) : ?>
-			<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
-				<label class="<?php echo esc_attr( $ui->cls( 'field__label' ) ); ?>" for="cg-de-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $key ); ?></label>
-				<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
-					<?php if ( in_array( $key, array( 'description', 'necessaryDescription', 'statisticsDescription', 'marketingDescription', 'preferencesDescription' ), true ) ) : ?>
-						<textarea class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="cg-de-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( CONSENTGATE_OPTION_KEY ); ?>[texts_de][<?php echo esc_attr( $key ); ?>]" rows="3"><?php echo esc_textarea( (string) $value ); ?></textarea>
-					<?php else : ?>
-						<input type="text" class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="cg-de-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( CONSENTGATE_OPTION_KEY ); ?>[texts_de][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( (string) $value ); ?>" />
-					<?php endif; ?>
-				</div>
-			</div>
-		<?php endforeach; ?>
-	</div>
-
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>">
-		<?php $ui->heading( __( 'Texts (English)', 'wiedenroth-technologies-consentgate' ), __( 'Shown when the banner language is English.', 'wiedenroth-technologies-consentgate' ) ); ?>
-		<?php foreach ( $texts_en as $key => $value ) : ?>
-			<div class="<?php echo esc_attr( $ui->cls( 'field' ) ); ?>">
-				<label class="<?php echo esc_attr( $ui->cls( 'field__label' ) ); ?>" for="cg-en-<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $key ); ?></label>
-				<div class="<?php echo esc_attr( $ui->cls( 'field__control' ) ); ?>">
-					<?php if ( in_array( $key, array( 'description', 'necessaryDescription', 'statisticsDescription', 'marketingDescription', 'preferencesDescription' ), true ) ) : ?>
-						<textarea class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="cg-en-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( CONSENTGATE_OPTION_KEY ); ?>[texts_en][<?php echo esc_attr( $key ); ?>]" rows="3"><?php echo esc_textarea( (string) $value ); ?></textarea>
-					<?php else : ?>
-						<input type="text" class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="cg-en-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( CONSENTGATE_OPTION_KEY ); ?>[texts_en][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( (string) $value ); ?>" />
-					<?php endif; ?>
-				</div>
-			</div>
-		<?php endforeach; ?>
-	</div>
-
-	<div class="<?php echo esc_attr( $ui->cls( 'card' ) ); ?>" data-cg-preview-card>
-		<?php $ui->heading( __( 'Preview', 'wiedenroth-technologies-consentgate' ), __( 'For checking in the admin only. The real banner appears on the front end.', 'wiedenroth-technologies-consentgate' ) ); ?>
-		<div class="consentgate-preview" data-cg-preview>
-			<div class="cg-panel cg-panel--<?php echo esc_attr( (string) $options['position'] ); ?> cg-size-<?php echo esc_attr( ConsentGate_Options::banner_size() ); ?>" data-cg-preview-locale="<?php echo esc_attr( ConsentGate_Options::frontend_locale() ); ?>" style="<?php echo esc_attr( '--cg-bg:' . $options['background_color'] . ';--cg-fg:' . $options['text_color'] . ';--cg-accept-bg:' . $options['accept_bg'] . ';--cg-accept-fg:' . $options['accept_text'] . ';--cg-reject-bg:' . $options['reject_bg'] . ';--cg-reject-fg:' . $options['reject_text'] . ';--cg-primary:' . $options['primary_color'] . ';--cg-logo-height:' . ConsentGate_Options::logo_height() . 'px' ); ?>">
-				<div class="cg-panel-inner">
-				<div class="cg-logo-wrap cg-logo-wrap--<?php echo esc_attr( ConsentGate_Options::logo_align() ); ?>" data-cg-preview-logo-wrap <?php echo '' === $logo_preview ? 'hidden' : ''; ?>>
-				<img class="cg-logo" data-cg-preview-logo style="height:<?php echo esc_attr( (string) ConsentGate_Options::logo_height() ); ?>px" <?php echo '' !== $logo_preview ? 'src="' . esc_url( $logo_preview ) . '"' : ''; ?> alt="" <?php echo '' === $logo_preview ? 'hidden' : ''; ?> />
-				</div>
-				<p class="cg-title" data-cg-preview-title><?php echo esc_html( (string) $preview_texts['title'] ); ?></p>
-				<p class="cg-desc" data-cg-preview-desc><?php echo esc_html( (string) $preview_texts['description'] ); ?></p>
-				<div class="cg-actions">
-					<button type="button" class="cg-btn cg-btn--accept" tabindex="-1"><?php echo esc_html( (string) $preview_texts['acceptAll'] ); ?></button>
-					<button type="button" class="cg-btn cg-btn--reject" tabindex="-1"><?php echo esc_html( (string) $preview_texts['rejectAll'] ); ?></button>
-					<button type="button" class="cg-btn cg-btn--ghost" tabindex="-1"><?php echo esc_html( (string) $preview_texts['customize'] ); ?></button>
-				</div>
-				<a class="cg-brand" href="<?php echo esc_url( CONSENTGATE_PRODUCT_URL ); ?>" target="_blank" rel="noopener noreferrer" data-cg-preview-brand <?php echo empty( $options['show_branding'] ) ? 'hidden' : ''; ?>>
-					<?php echo ConsentGate_Options::brand_icon_svg( 'cgPreview' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- plugin SVG, gradient ids rewritten. ?>
-					<span>ConsentGate</span>
-				</a>
-				</div>
-			</div>
+		<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+			<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+				<thead>
+					<tr>
+						<th scope="col"><?php esc_html_e( 'Category', 'wiedenroth-technologies-consentgate' ); ?></th>
+						<th scope="col"><?php esc_html_e( 'In the banner', 'wiedenroth-technologies-consentgate' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php
+					$category_rows = array(
+						array(
+							'key'   => 'statistics_enabled',
+							'label' => __( 'Statistics', 'wiedenroth-technologies-consentgate' ),
+							'desc'  => __( 'Show the statistics category', 'wiedenroth-technologies-consentgate' ),
+							'value' => $options['statistics_enabled'],
+						),
+						array(
+							'key'   => 'marketing_enabled',
+							'label' => __( 'Marketing', 'wiedenroth-technologies-consentgate' ),
+							'desc'  => __( 'Show the marketing category', 'wiedenroth-technologies-consentgate' ),
+							'value' => $options['marketing_enabled'],
+						),
+						array(
+							'key'   => 'preferences_enabled',
+							'label' => __( 'Preferences', 'wiedenroth-technologies-consentgate' ),
+							'desc'  => __( 'Show the preferences category', 'wiedenroth-technologies-consentgate' ),
+							'value' => $options['preferences_enabled'],
+						),
+					);
+					foreach ( $category_rows as $cat_row ) :
+						?>
+						<tr>
+							<th scope="row">
+								<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php echo esc_html( $cat_row['label'] ); ?></span>
+								<span class="<?php echo esc_attr( $ui->cls( 'table__desc' ) ); ?>"><?php echo esc_html( $cat_row['desc'] ); ?></span>
+							</th>
+							<td>
+								<?php ConsentGate_Admin::toggle( $ui, $cat_row['key'], $cat_row['value'], $cat_row['label'] ); ?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
 		</div>
 	</div>
 
-	<?php ConsentGate_Admin::save_actions( $ui, __( 'Save banner', 'wiedenroth-technologies-consentgate' ) ); ?>
+	<?php
+	$text_long_keys = array( 'description', 'necessaryDescription', 'statisticsDescription', 'marketingDescription', 'preferencesDescription' );
+	$text_blocks    = array(
+		array(
+			'title'  => __( 'Texts (German)', 'wiedenroth-technologies-consentgate' ),
+			'lead'   => __( 'Shown when the banner language is German.', 'wiedenroth-technologies-consentgate' ),
+			'prefix' => 'de',
+			'name'   => 'texts_de',
+			'rows'   => $texts_de,
+		),
+		array(
+			'title'  => __( 'Texts (English)', 'wiedenroth-technologies-consentgate' ),
+			'lead'   => __( 'Shown when the banner language is English.', 'wiedenroth-technologies-consentgate' ),
+			'prefix' => 'en',
+			'name'   => 'texts_en',
+			'rows'   => $texts_en,
+		),
+	);
+	foreach ( $text_blocks as $block ) :
+		?>
+		<div class="<?php echo esc_attr( $ui->cls( 'card', 'flush' ) ); ?>">
+			<?php $ui->heading( $block['title'], $block['lead'] ); ?>
+			<div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
+				<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+					<thead>
+						<tr>
+							<th scope="col"><?php esc_html_e( 'Key', 'wiedenroth-technologies-consentgate' ); ?></th>
+							<th scope="col"><?php esc_html_e( 'Text', 'wiedenroth-technologies-consentgate' ); ?></th>
+						</tr>
+					</thead>
+					<tbody>
+						<?php foreach ( $block['rows'] as $key => $value ) : ?>
+							<tr>
+								<th scope="row">
+									<span class="<?php echo esc_attr( $ui->cls( 'table__primary' ) ); ?>"><?php echo esc_html( (string) $key ); ?></span>
+								</th>
+								<td>
+									<?php if ( in_array( $key, $text_long_keys, true ) ) : ?>
+										<textarea class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="cg-<?php echo esc_attr( $block['prefix'] ); ?>-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( CONSENTGATE_OPTION_KEY ); ?>[<?php echo esc_attr( $block['name'] ); ?>][<?php echo esc_attr( $key ); ?>]" rows="3"><?php echo esc_textarea( (string) $value ); ?></textarea>
+									<?php else : ?>
+										<input type="text" class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" id="cg-<?php echo esc_attr( $block['prefix'] ); ?>-<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( CONSENTGATE_OPTION_KEY ); ?>[<?php echo esc_attr( $block['name'] ); ?>][<?php echo esc_attr( $key ); ?>]" value="<?php echo esc_attr( (string) $value ); ?>" />
+									<?php endif; ?>
+								</td>
+							</tr>
+						<?php endforeach; ?>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	<?php endforeach; ?>
+
 </form>
+<?php $ui->render_save_bar( 'consentgate-banner-form', __( 'Save banner', 'wiedenroth-technologies-consentgate' ) ); ?>

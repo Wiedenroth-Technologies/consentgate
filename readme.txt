@@ -2,9 +2,9 @@
 Contributors: wiedenrothtechnologies
 Tags: cookie consent, cookie banner, cookie notice, GDPR, dsgvo
 Requires at least: 6.4
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.0.4
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,11 @@ Service names and logos are only there so you can tell the tools apart. They bel
 The plugin runs the banner and the blocking. It does not replace your privacy policy, and it is not legal advice. Whether the text, the policy and the services on the site are enough is for you or your lawyer to decide. IAB TCF is not included.
 
 A small ConsentGate note in the banner stays off until you turn it on.
+
+== Screenshots ==
+
+1. Cookie banner with three equal choices: accept all, reject all, or settings.
+2. Blocked embeds show a placeholder until marketing cookies are allowed.
 
 == Installation ==
 
@@ -119,6 +124,13 @@ If the scan has stored Google measurement IDs, the plugin loads the Google tag s
 
 == Changelog ==
 
+= 1.1.0 =
+* New admin design: cleaner tables, a save bar and a consistent look across all tabs. Tabs, order and wording of the settings are unchanged
+* The submenu entries in the WordPress sidebar show one entry per tab
+* Reorganized Help tab
+* Bundled German translations (de_DE and de_DE_formal) for the admin interface, including stored evidence and locations
+* Tested with WordPress 7.2
+
 = 1.0.4 =
 * Show a placeholder for blocked Apple Maps (MapKit) embeds and re-initialize the map after consent.
 * Block external embeds and widgets until consent, with an allowlist for hosts you want to permit.
@@ -145,6 +157,9 @@ If the scan has stored Google measurement IDs, the plugin loads the Google tag s
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+New admin design with the same settings as before. Safe to update; all saved settings and the consent log are kept.
 
 = 1.0.4 =
 Adds placeholders for blocked embeds including Apple Maps, a host allowlist, responsive placeholders in narrow layouts, and a solid background on the cookie reopen button.

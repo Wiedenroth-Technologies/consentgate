@@ -165,6 +165,29 @@ class ConsentGate_Services {
 	}
 
 	/**
+	 * Replace a legacy English scan label with the current locale string.
+	 *
+	 * Older scans stored "Saved content" in evidence and location titles.
+	 * Display stays in the active language without rewriting the database.
+	 *
+	 * @param string $text Evidence or page title.
+	 */
+	public static function localize_saved_content_label( string $text ): string {
+		$legacy  = 'Saved content';
+		$current = __( 'Gespeicherter Inhalt', 'wiedenroth-technologies-consentgate' );
+		if ( $legacy === $text ) {
+			return $current;
+		}
+
+		$suffix = ' · ' . $legacy;
+		if ( str_ends_with( $text, $suffix ) ) {
+			return substr( $text, 0, -strlen( $suffix ) ) . ' · ' . $current;
+		}
+
+		return $text;
+	}
+
+	/**
 	 * Pages where a service was found during the last manual scan.
 	 *
 	 * @param array<string, mixed> $row Service row.
@@ -193,6 +216,9 @@ class ConsentGate_Services {
 			$url   = esc_url_raw( (string) ( $page['url'] ?? '' ) );
 			if ( '' === $url ) {
 				continue;
+			}
+			if ( '' !== $title ) {
+				$title = self::localize_saved_content_label( $title );
 			}
 			$pages[] = array(
 				'title' => '' !== $title ? $title : $url,
