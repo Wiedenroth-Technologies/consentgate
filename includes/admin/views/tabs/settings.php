@@ -146,13 +146,16 @@ $snippet = ConsentGate_Policy_Scan::snippet( $policy['missing'] ?? array() );
 				);
 				$last_weekly = (string) ( $options['last_weekly_scan_at'] ?? '' );
 				if ( '' !== $last_weekly ) {
-					$ui->help(
-						sprintf(
-							/* translators: %s: localized date and time */
-							__( 'Last check: %s', 'wiedenroth-technologies-consentgate' ),
-							wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), strtotime( $last_weekly ) )
-						)
-					);
+					$when = ConsentGate_Admin::format_datetime( $last_weekly );
+					if ( '' !== $when['display'] ) {
+						$ui->help(
+							sprintf(
+								/* translators: %s: localized date and time */
+								__( 'Last check: %s', 'wiedenroth-technologies-consentgate' ),
+								$when['display']
+							)
+						);
+					}
 				}
 				?>
 			</div>

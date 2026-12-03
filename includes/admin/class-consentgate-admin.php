@@ -632,6 +632,47 @@ class ConsentGate_Admin {
 	}
 
 	/**
+	 * Format a stored datetime for admin display (WP date/time/timezone).
+	 *
+	 * Consent log rows use current_time( 'mysql' ) (site-local wall clock).
+	 * Scan timestamps use gmdate( 'c' ) (ISO-8601 with offset). CSV export stays ISO.
+	 *
+	 * @param string $value MySQL local datetime, ISO-8601, or empty.
+	 * @return array{display: string, title: string} Empty strings when invalid.
+	 */
+	public static function format_datetime( string $value ): array {
+		$value = trim( $value );
+		if ( '' === $value ) {
+			return array(
+				'display' => '',
+				'title'   => '',
+			);
+		}
+
+		// Site-local MySQL from current_time( 'mysql' ); do not treat as UTC.
+		if ( 1 === preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', $value ) ) {
+			$dt = date_create( $value, wp_timezone() );
+		} else {
+			$dt = date_create( $value );
+		}
+
+		if ( ! $dt instanceof \DateTimeInterface ) {
+			return array(
+				'display' => '',
+				'title'   => '',
+			);
+		}
+
+		$timestamp = $dt->getTimestamp();
+		$format    = get_option( 'date_format' ) . ' ' . get_option( 'time_format' );
+
+		return array(
+			'display' => (string) wp_date( $format, $timestamp ),
+			'title'   => (string) wp_date( 'Y-m-d H:i:s', $timestamp ),
+		);
+	}
+
+	/**
 	 * Submit row.
 	 *
 	 * @param ConsentGate_Admin_Ui $ui    UI helper.

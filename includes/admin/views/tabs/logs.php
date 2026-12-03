@@ -82,7 +82,12 @@ $labels = array(
 						}
 						?>
 						<tr>
-							<td><?php echo esc_html( (string) $row['created_at'] ); ?></td>
+							<?php
+							$when       = ConsentGate_Admin::format_datetime( (string) ( $row['created_at'] ?? '' ) );
+							$when_label = '' !== $when['display'] ? $when['display'] : '–';
+							$when_title = $when['title'];
+							?>
+							<td<?php echo '' !== $when_title ? ' title="' . esc_attr( $when_title ) . '"' : ''; ?>><?php echo esc_html( $when_label ); ?></td>
 							<td><?php echo esc_html( $labels[ $row['decision'] ] ?? (string) $row['decision'] ); ?></td>
 							<td><?php echo esc_html( $on ? implode( ', ', $on ) : '–' ); ?></td>
 							<td><?php echo esc_html( (string) $row['locale'] ); ?></td>
