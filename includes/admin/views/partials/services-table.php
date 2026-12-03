@@ -59,7 +59,11 @@ foreach ( $services as $service_row ) {
 					$found_pages = $found_count > 3 ? array() : $found_on['pages'];
 					$locale_tag  = ConsentGate_Options::locale_from_tag( determine_locale() );
 					$found_label = ConsentGate_Catalog::label( (string) $row['service_key'], (string) $row['name'], '' !== $locale_tag ? $locale_tag : 'en' );
-					$evidence    = ! empty( $row['evidence'] ) ? wp_trim_words( (string) $row['evidence'], 12 ) : '';
+					$evidence    = '';
+					if ( ! empty( $row['evidence'] ) ) {
+						$evidence = ConsentGate_Services::localize_saved_content_label( (string) $row['evidence'] );
+						$evidence = wp_trim_words( $evidence, 12 );
+					}
 					?>
 					<tr data-cg-service="<?php echo esc_attr( (string) $row['service_key'] ); ?>">
 						<th scope="row">
