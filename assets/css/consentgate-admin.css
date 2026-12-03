@@ -16,14 +16,9 @@
 	padding: 0;
 }
 
-/* Flush-Tabelle: Filter und Pagination mit Card-Innenabstand. */
-.consentgate-table-toolbar,
+/* Flush-Tabelle: Pagination mit Card-Innenabstand (Toolbar kommt aus dem Kit). */
 .consentgate-table-footer {
 	padding: 0 24px 16px;
-}
-
-.consentgate-table-toolbar .__SLUG__-wt-actions {
-	margin-top: 10px;
 }
 
 .consentgate-scan__item {

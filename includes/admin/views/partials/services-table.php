@@ -37,20 +37,18 @@ foreach ( $services as $service_row ) {
 ?>
 
 <div class="<?php echo esc_attr( $ui->cls( 'table-wrap' ) ); ?>">
-	<?php if ( ! $services ) : ?>
-		<?php $ui->empty_state( __( 'No services yet.', 'wiedenroth-technologies-consentgate' ), __( 'Scan the site to detect trackers and scripts.', 'wiedenroth-technologies-consentgate' ) ); ?>
-	<?php else : ?>
-		<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
-			<thead>
-				<tr>
-					<th scope="col"><?php esc_html_e( 'Service', 'wiedenroth-technologies-consentgate' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Source', 'wiedenroth-technologies-consentgate' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Category', 'wiedenroth-technologies-consentgate' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'Load', 'wiedenroth-technologies-consentgate' ); ?></th>
-					<th scope="col"><?php esc_html_e( 'In the banner', 'wiedenroth-technologies-consentgate' ); ?></th>
-					<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'wiedenroth-technologies-consentgate' ); ?></span></th>
-				</tr>
-			</thead>
+	<table class="<?php echo esc_attr( $ui->cls( 'table' ) ); ?>">
+		<thead>
+			<tr>
+				<th scope="col"><?php esc_html_e( 'Service', 'wiedenroth-technologies-consentgate' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Source', 'wiedenroth-technologies-consentgate' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Category', 'wiedenroth-technologies-consentgate' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'Load', 'wiedenroth-technologies-consentgate' ); ?></th>
+				<th scope="col"><?php esc_html_e( 'In the banner', 'wiedenroth-technologies-consentgate' ); ?></th>
+				<th scope="col"><span class="screen-reader-text"><?php esc_html_e( 'Actions', 'wiedenroth-technologies-consentgate' ); ?></span></th>
+			</tr>
+		</thead>
+		<?php if ( $services ) : ?>
 			<tbody>
 				<?php foreach ( $services as $row ) : ?>
 					<?php
@@ -120,7 +118,10 @@ foreach ( $services as $service_row ) {
 					</tr>
 				<?php endforeach; ?>
 			</tbody>
-		</table>
+		<?php endif; ?>
+	</table>
+	<?php if ( ! $services ) : ?>
+		<?php $ui->empty_state( __( 'No services yet.', 'wiedenroth-technologies-consentgate' ), __( 'Scan the site to detect trackers and scripts.', 'wiedenroth-technologies-consentgate' ) ); ?>
 	<?php endif; ?>
 </div>
 

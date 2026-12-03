@@ -1,16 +1,17 @@
+#
 msgid ""
 msgstr ""
-"Content-Transfer-Encoding: 8bit\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Language: de_DE_formal\n"
-"Language-Team: German\n"
-"Last-Translator: Wiedenroth Technologies GmbH\n"
-"MIME-Version: 1.0\n"
-"PO-Revision-Date: 2026-12-03T12:04:49+00:00\n"
-"POT-Creation-Date: 2026-12-03T12:01:41+00:00\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Project-Id-Version: ConsentGate – Cookie Banner and Cookie Consent (GDPR / DSGVO) 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/consentgate\n"
+"POT-Creation-Date: 2026-12-03T12:01:41+00:00\n"
+"PO-Revision-Date: 2026-12-03T12:08:46+00:00\n"
+"Last-Translator: Wiedenroth Technologies GmbH\n"
+"Language-Team: German\n"
+"Language: de_DE_formal\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: wiedenroth-technologies-consentgate\n"
 "X-Generator: WP-CLI 3.0.1\n"
 
@@ -26,8 +27,13 @@ msgstr "https://wiedenroth.tech/software/consentgate"
 
 #. Description of the plugin
 #: wiedenroth-technologies-consentgate.php:5
-msgid "Consent management for WordPress: cookie banner, script blocking, Google Consent Mode v2, service scan, and a consent log — including WooCommerce."
-msgstr "Einwilligungsverwaltung für WordPress: Cookie-Banner, Skript-Blockierung, Google Consent Mode v2, Dienst-Scan und Einwilligungsprotokoll — einschließlich WooCommerce."
+msgid ""
+"Consent management for WordPress: cookie banner, script blocking, Google "
+"Consent Mode v2, service scan, and a consent log — including WooCommerce."
+msgstr ""
+"Einwilligungsverwaltung für WordPress: Cookie-Banner, Skript-Blockierung, "
+"Google Consent Mode v2, Dienst-Scan und Einwilligungsprotokoll — "
+"einschließlich WooCommerce."
 
 #. Author of the plugin
 #: wiedenroth-technologies-consentgate.php:9
@@ -52,8 +58,12 @@ msgid "Scan failed. Please try again."
 msgstr "Scan fehlgeschlagen. Bitte versuchen Sie es erneut."
 
 #: includes/admin/class-consentgate-admin.php:127
-msgid "We open each public page and note external services that actually load there."
-msgstr "Jede öffentliche Seite wird geöffnet und es werden die externen Dienste erfasst, die dort tatsächlich laden."
+msgid ""
+"We open each public page and note external services that actually load "
+"there."
+msgstr ""
+"Jede öffentliche Seite wird geöffnet und es werden die externen Dienste "
+"erfasst, die dort tatsächlich laden."
 
 #: includes/admin/class-consentgate-admin.php:128
 msgid "Now looking at"
@@ -120,7 +130,9 @@ msgstr "Auf %d Seiten gefunden."
 
 #: includes/admin/class-consentgate-admin.php:144
 msgid "No public page recorded yet. Run a scan to refresh this."
-msgstr "Noch keine öffentliche Seite erfasst. Führen Sie zum Aktualisieren einen Scan aus."
+msgstr ""
+"Noch keine öffentliche Seite erfasst. Führen Sie zum Aktualisieren einen "
+"Scan aus."
 
 #: includes/admin/class-consentgate-admin.php:160
 #: includes/admin/class-consentgate-admin.php:227
@@ -205,7 +217,8 @@ msgstr "— Seite auswählen —"
 
 #: includes/admin/class-consentgate-admin.php:605
 msgid "No pages yet. Create a privacy policy page first."
-msgstr "Noch keine Seiten vorhanden. Zuerst eine Datenschutzerklärung erstellen."
+msgstr ""
+"Noch keine Seiten vorhanden. Zuerst eine Datenschutzerklärung erstellen."
 
 #: includes/admin/class-consentgate-admin.php:683
 #: includes/admin/views/tabs/settings.php:185
@@ -226,7 +239,9 @@ msgstr "Aus"
 
 #: includes/admin/views/page.php:38
 msgid "Consent for trackers and cookies — banner, scan, and log on one site."
-msgstr "Einwilligungen für Tracker und Cookies — Banner, Scan und Protokoll an einem Ort."
+msgstr ""
+"Einwilligungen für Tracker und Cookies — Banner, Scan und Protokoll an einem"
+" Ort."
 
 #: includes/admin/views/page.php:44
 msgid "Documentation"
@@ -234,7 +249,9 @@ msgstr "Dokumentation"
 
 #: includes/admin/views/page.php:56
 msgid "Nothing was changed. Review the services when you have a moment."
-msgstr "Es wurde nichts geändert. Prüfen Sie die Dienste, wenn Sie einen Moment Zeit haben."
+msgstr ""
+"Es wurde nichts geändert. Prüfen Sie die Dienste, wenn Sie einen Moment Zeit"
+" haben."
 
 #. translators: %s: comma-separated service names
 #: includes/admin/views/page.php:61
@@ -295,80 +312,87 @@ msgstr "Marketing"
 msgid "Preferences"
 msgstr "Präferenzen"
 
-#: includes/admin/views/partials/services-table.php:41
-msgid "No services yet."
-msgstr "Noch keine Dienste vorhanden."
-
-#: includes/admin/views/partials/services-table.php:41
-msgid "Scan the site to detect trackers and scripts."
-msgstr "Website scannen, um Tracker und Skripte zu erkennen."
-
-#: includes/admin/views/partials/services-table.php:46
+#: includes/admin/views/partials/services-table.php:43
 msgid "Service"
 msgstr "Dienst"
 
-#: includes/admin/views/partials/services-table.php:47
+#: includes/admin/views/partials/services-table.php:44
 msgid "Source"
 msgstr "Quelle"
 
-#: includes/admin/views/partials/services-table.php:48
+#: includes/admin/views/partials/services-table.php:45
 #: includes/admin/views/tabs/banner.php:205
 #: includes/admin/views/tabs/help.php:40
 #: includes/admin/views/tabs/services.php:90
 msgid "Category"
 msgstr "Kategorie"
 
-#: includes/admin/views/partials/services-table.php:49
+#: includes/admin/views/partials/services-table.php:46
 msgid "Load"
 msgstr "Laden"
 
-#: includes/admin/views/partials/services-table.php:50
+#: includes/admin/views/partials/services-table.php:47
 #: includes/admin/views/tabs/banner.php:206
 msgid "In the banner"
 msgstr "Im Banner"
 
-#: includes/admin/views/partials/services-table.php:51
+#: includes/admin/views/partials/services-table.php:48
 msgid "Actions"
 msgstr "Aktionen"
 
-#: includes/admin/views/partials/services-table.php:90
+#: includes/admin/views/partials/services-table.php:88
 msgid "Only after consent"
 msgstr "Erst nach Einwilligung"
 
-#: includes/admin/views/partials/services-table.php:91
+#: includes/admin/views/partials/services-table.php:89
 msgid "Load immediately"
 msgstr "Sofort laden"
 
-#: includes/admin/views/partials/services-table.php:107
+#: includes/admin/views/partials/services-table.php:105
 msgid "Where"
 msgstr "Wo"
 
-#: includes/admin/views/partials/services-table.php:115
+#: includes/admin/views/partials/services-table.php:113
 msgid "Consent Mode"
 msgstr "Consent Mode"
 
-#: includes/admin/views/partials/services-table.php:132
+#: includes/admin/views/partials/services-table.php:124
+msgid "No services yet."
+msgstr "Noch keine Dienste vorhanden."
+
+#: includes/admin/views/partials/services-table.php:124
+msgid "Scan the site to detect trackers and scripts."
+msgstr "Website scannen, um Tracker und Skripte zu erkennen."
+
+#: includes/admin/views/partials/services-table.php:133
 msgid "Google Consent Mode v2"
 msgstr "Google Consent Mode v2"
 
-#: includes/admin/views/partials/services-table.php:134
-#: includes/admin/views/partials/services-table.php:166
+#: includes/admin/views/partials/services-table.php:135
+#: includes/admin/views/partials/services-table.php:167
 msgid "Close"
 msgstr "Schließen"
 
-#: includes/admin/views/partials/services-table.php:138
-msgid "Default: Google loads only after consent. Advanced loads the tag earlier without ads cookies — Google receives only cookieless pings. After “Accept”, real conversions are sent to Ads. Legally disputed in Germany."
-msgstr "Standard: Google lädt erst nach der Einwilligung. Im erweiterten Modus wird das Tag früher ohne Werbe-Cookies geladen — Google erhält nur cookielose Pings. Nach „Akzeptieren“ werden echte Conversions an Ads gesendet. In Deutschland rechtlich umstritten."
+#: includes/admin/views/partials/services-table.php:139
+msgid ""
+"Default: Google loads only after consent. Advanced loads the tag earlier "
+"without ads cookies — Google receives only cookieless pings. After “Accept”,"
+" real conversions are sent to Ads. Legally disputed in Germany."
+msgstr ""
+"Standard: Google lädt erst nach der Einwilligung. Im erweiterten Modus wird "
+"das Tag früher ohne Werbe-Cookies geladen — Google erhält nur cookielose "
+"Pings. Nach „Akzeptieren“ werden echte Conversions an Ads gesendet. In "
+"Deutschland rechtlich umstritten."
 
-#: includes/admin/views/partials/services-table.php:144
+#: includes/admin/views/partials/services-table.php:145
 msgid "Enable advanced mode"
 msgstr "Erweiterten Modus aktivieren"
 
-#: includes/admin/views/partials/services-table.php:147
+#: includes/admin/views/partials/services-table.php:148
 msgid "Optional — only if you explicitly want this."
 msgstr "Optional — nur, wenn Sie dies ausdrücklich möchten."
 
-#: includes/admin/views/partials/services-table.php:152
+#: includes/admin/views/partials/services-table.php:153
 msgid "Done"
 msgstr "Fertig"
 
@@ -377,8 +401,12 @@ msgid "Appearance"
 msgstr "Darstellung"
 
 #: includes/admin/views/tabs/banner.php:33
-msgid "Position, size, colors, and logo. The preview on the right updates as you change them."
-msgstr "Position, Größe, Farben und Logo. Die Vorschau rechts wird aktualisiert, während Sie Änderungen vornehmen."
+msgid ""
+"Position, size, colors, and logo. The preview on the right updates as you "
+"change them."
+msgstr ""
+"Position, Größe, Farben und Logo. Die Vorschau rechts wird aktualisiert, "
+"während Sie Änderungen vornehmen."
 
 #: includes/admin/views/tabs/banner.php:36
 msgid "Position"
@@ -401,8 +429,12 @@ msgid "Modal (centered)"
 msgstr "Modal (zentriert)"
 
 #: includes/admin/views/tabs/banner.php:44
-msgid "The page stays usable without a choice. Modal only dims the background and does not block clicks on the site."
-msgstr "Die Seite bleibt auch ohne Auswahl nutzbar. Das Modal verdunkelt nur den Hintergrund und blockiert keine Klicks auf der Website."
+msgid ""
+"The page stays usable without a choice. Modal only dims the background and "
+"does not block clicks on the site."
+msgstr ""
+"Die Seite bleibt auch ohne Auswahl nutzbar. Das Modal verdunkelt nur den "
+"Hintergrund und blockiert keine Klicks auf der Website."
 
 #: includes/admin/views/tabs/banner.php:49
 msgid "Size"
@@ -487,8 +519,12 @@ msgid "Apply"
 msgstr "Übernehmen"
 
 #: includes/admin/views/tabs/banner.php:127
-msgid "Drag the slider, or open the pixel value and type a height between 16 and 200."
-msgstr "Ziehen Sie den Schieberegler oder öffnen Sie den Pixelwert und geben Sie eine Höhe zwischen 16 und 200 ein."
+msgid ""
+"Drag the slider, or open the pixel value and type a height between 16 and "
+"200."
+msgstr ""
+"Ziehen Sie den Schieberegler oder öffnen Sie den Pixelwert und geben Sie "
+"eine Höhe zwischen 16 und 200 ein."
 
 #: includes/admin/views/tabs/banner.php:132
 msgid "Logo alignment"
@@ -518,8 +554,12 @@ msgid "Edit page"
 msgstr "Seite bearbeiten"
 
 #: includes/admin/views/tabs/banner.php:159
-msgid "This page is linked from the banner. Leave it empty to use the WordPress privacy page."
-msgstr "Diese Seite wird im Banner verlinkt. Leer lassen, um die WordPress-Datenschutzseite zu verwenden."
+msgid ""
+"This page is linked from the banner. Leave it empty to use the WordPress "
+"privacy page."
+msgstr ""
+"Diese Seite wird im Banner verlinkt. Leer lassen, um die WordPress-"
+"Datenschutzseite zu verwenden."
 
 #: includes/admin/views/tabs/banner.php:168
 msgid "Cookie icon"
@@ -530,8 +570,12 @@ msgid "Show a button to reopen the banner"
 msgstr "Schaltfläche zum erneuten Öffnen des Banners anzeigen"
 
 #: includes/admin/views/tabs/banner.php:170
-msgid "If the icon is off, add the “Cookie settings” item to a WordPress menu or the Navigation block."
-msgstr "Wenn das Symbol deaktiviert ist, fügen Sie den Eintrag „Cookie-Einstellungen“ zu einem WordPress-Menü oder zum Navigationsblock hinzu."
+msgid ""
+"If the icon is off, add the “Cookie settings” item to a WordPress menu or "
+"the Navigation block."
+msgstr ""
+"Wenn das Symbol deaktiviert ist, fügen Sie den Eintrag „Cookie-"
+"Einstellungen“ zu einem WordPress-Menü oder zum Navigationsblock hinzu."
 
 #: includes/admin/views/tabs/banner.php:178
 #: includes/admin/views/tabs/setup.php:53
@@ -540,8 +584,12 @@ msgid "Support us"
 msgstr "Unterstützen Sie uns"
 
 #: includes/admin/views/tabs/banner.php:179
-msgid "Wiedenroth Technologies ConsentGate stays free. A discreet link in the banner is optional and helps us keep developing it."
-msgstr "Wiedenroth Technologies ConsentGate bleibt kostenlos. Ein dezenter Link im Banner ist optional und hilft uns bei der Weiterentwicklung."
+msgid ""
+"Wiedenroth Technologies ConsentGate stays free. A discreet link in the "
+"banner is optional and helps us keep developing it."
+msgstr ""
+"Wiedenroth Technologies ConsentGate bleibt kostenlos. Ein dezenter Link im "
+"Banner ist optional und hilft uns bei der Weiterentwicklung."
 
 #: includes/admin/views/tabs/banner.php:185
 msgid "Note in the banner"
@@ -552,8 +600,13 @@ msgid "Show “ConsentGate” in the banner"
 msgstr "„ConsentGate“ im Banner anzeigen"
 
 #: includes/admin/views/tabs/banner.php:187
-msgid "Only after you turn it on. Off by default, and you can change it anytime. For the WordPress.org directory this must stay an opt-in."
-msgstr "Nur nachdem Sie es aktiviert haben. Standardmäßig ist es ausgeschaltet und Sie können es jederzeit ändern. Für das WordPress.org-Verzeichnis muss es eine ausdrückliche Zustimmung bleiben."
+msgid ""
+"Only after you turn it on. Off by default, and you can change it anytime. "
+"For the WordPress.org directory this must stay an opt-in."
+msgstr ""
+"Nur nachdem Sie es aktiviert haben. Standardmäßig ist es ausgeschaltet und "
+"Sie können es jederzeit ändern. Für das WordPress.org-Verzeichnis muss es "
+"eine ausdrückliche Zustimmung bleiben."
 
 #: includes/admin/views/tabs/banner.php:191
 msgid "Preview of the note:"
@@ -604,8 +657,10 @@ msgid "Preview"
 msgstr "Vorschau"
 
 #: includes/admin/views/tabs/banner.php:300
-msgid "For checking in the admin only. The real banner appears on the front end."
-msgstr "Nur zur Prüfung im Adminbereich. Das echte Banner erscheint im Frontend."
+msgid ""
+"For checking in the admin only. The real banner appears on the front end."
+msgstr ""
+"Nur zur Prüfung im Adminbereich. Das echte Banner erscheint im Frontend."
 
 #: includes/admin/views/tabs/banner.php:324
 msgid "Save banner"
@@ -616,12 +671,18 @@ msgid "How Wiedenroth Technologies ConsentGate works"
 msgstr "So funktioniert ConsentGate"
 
 #: includes/admin/views/tabs/help.php:22
-msgid "Non-essential scripts load only after explicit consent. Google Consent Mode v2 stays on."
-msgstr "Nicht notwendige Skripte laden erst nach ausdrücklicher Einwilligung. Google Consent Mode v2 bleibt aktiv."
+msgid ""
+"Non-essential scripts load only after explicit consent. Google Consent Mode "
+"v2 stays on."
+msgstr ""
+"Nicht notwendige Skripte laden erst nach ausdrücklicher Einwilligung. Google"
+" Consent Mode v2 bleibt aktiv."
 
 #: includes/admin/views/tabs/help.php:26
 msgid "The first time: setup with a site scan, then optional “Support us”."
-msgstr "Beim ersten Mal: Einrichtung mit einem Website-Scan, danach optional „Unterstützen Sie uns“."
+msgstr ""
+"Beim ersten Mal: Einrichtung mit einem Website-Scan, danach optional "
+"„Unterstützen Sie uns“."
 
 #: includes/admin/views/tabs/help.php:27
 msgid "Check categories under Services."
@@ -639,14 +700,15 @@ msgstr "Erkannte Dienste zur Datenschutzerklärung hinzufügen."
 msgid "Mark your own theme scripts with the gate pattern."
 msgstr "Kennzeichnen Sie Ihre eigenen Theme-Skripte mit dem Gate-Muster."
 
-#: includes/admin/views/tabs/help.php:35
-#: includes/admin/views/tabs/logs.php:66
+#: includes/admin/views/tabs/help.php:35 includes/admin/views/tabs/logs.php:66
 msgid "Categories"
 msgstr "Kategorien"
 
 #: includes/admin/views/tabs/help.php:35
 msgid "Necessary is always on. The other categories follow consent."
-msgstr "Notwendig ist immer aktiviert. Die anderen Kategorien richten sich nach der Einwilligung."
+msgstr ""
+"Notwendig ist immer aktiviert. Die anderen Kategorien richten sich nach der "
+"Einwilligung."
 
 #: includes/admin/views/tabs/help.php:41
 msgid "Examples"
@@ -697,8 +759,15 @@ msgid "Cookie icon or menu link."
 msgstr "Cookie-Symbol oder Menülink."
 
 #: includes/admin/views/tabs/help.php:88
-msgid "The cookie icon at the bottom of the screen can be turned off under Banner. Add “Cookie settings” to a WordPress menu instead: under Appearance → Menus (ConsentGate box) or in the Navigation block in the site editor."
-msgstr "Das Cookie-Symbol am unteren Bildschirmrand kann unter Banner deaktiviert werden. Stattdessen „Cookie-Einstellungen“ zu einem WordPress-Menü hinzufügen: unter Design → Menüs (ConsentGate-Box) oder im Navigationsblock des Website-Editors."
+msgid ""
+"The cookie icon at the bottom of the screen can be turned off under Banner. "
+"Add “Cookie settings” to a WordPress menu instead: under Appearance → Menus "
+"(ConsentGate box) or in the Navigation block in the site editor."
+msgstr ""
+"Das Cookie-Symbol am unteren Bildschirmrand kann unter Banner deaktiviert "
+"werden. Stattdessen „Cookie-Einstellungen“ zu einem WordPress-Menü "
+"hinzufügen: unter Design → Menüs (ConsentGate-Box) oder im Navigationsblock "
+"des Website-Editors."
 
 #: includes/admin/views/tabs/help.php:89
 msgid "A custom link to #consentgate also opens the banner."
@@ -717,8 +786,14 @@ msgid "Other plugins can read the same categories."
 msgstr "Andere Plugins können dieselben Kategorien auslesen."
 
 #: includes/admin/views/tabs/help.php:97
-msgid "Wiedenroth Technologies ConsentGate sets functional, statistics, marketing, and preferences (opt-in). If the “WP Consent API” plugin is active, Wiedenroth Technologies ConsentGate registers as a CMP."
-msgstr "Wiedenroth Technologies ConsentGate setzt funktional, Statistik, Marketing und Präferenzen (Opt-in). Wenn das Plugin „WP Consent API“ aktiv ist, registriert sich Wiedenroth Technologies ConsentGate als CMP."
+msgid ""
+"Wiedenroth Technologies ConsentGate sets functional, statistics, marketing, "
+"and preferences (opt-in). If the “WP Consent API” plugin is active, "
+"Wiedenroth Technologies ConsentGate registers as a CMP."
+msgstr ""
+"Wiedenroth Technologies ConsentGate setzt funktional, Statistik, Marketing "
+"und Präferenzen (Opt-in). Wenn das Plugin „WP Consent API“ aktiv ist, "
+"registriert sich Wiedenroth Technologies ConsentGate als CMP."
 
 #: includes/admin/views/tabs/help.php:102
 msgid "Good to know"
@@ -734,8 +809,13 @@ msgid "Shop features stay usable."
 msgstr "Shop-Funktionen bleiben nutzbar."
 
 #: includes/admin/views/tabs/help.php:107
-msgid "Cart, checkout, and session cookies are not blocked. Trackers from Woo extensions (Meta, Google Ads, Klaviyo, and others) follow consent."
-msgstr "Warenkorb-, Kassen- und Sitzungs-Cookies werden nicht blockiert. Tracker aus Woo-Erweiterungen (Meta, Google Ads, Klaviyo und andere) richten sich nach der Einwilligung."
+msgid ""
+"Cart, checkout, and session cookies are not blocked. Trackers from Woo "
+"extensions (Meta, Google Ads, Klaviyo, and others) follow consent."
+msgstr ""
+"Warenkorb-, Kassen- und Sitzungs-Cookies werden nicht blockiert. Tracker aus"
+" Woo-Erweiterungen (Meta, Google Ads, Klaviyo und andere) richten sich nach "
+"der Einwilligung."
 
 #: includes/admin/views/tabs/help.php:111
 #: includes/class-consentgate-privacy.php:89
@@ -747,25 +827,41 @@ msgid "A technical tool, not legal advice."
 msgstr "Ein technisches Werkzeug, keine Rechtsberatung."
 
 #: includes/admin/views/tabs/help.php:113
-msgid "Wiedenroth Technologies ConsentGate implements technical measures (banner, blocking, log). It is not legal advice and does not replace a reviewed privacy policy. IAB TCF is not included."
-msgstr "Wiedenroth Technologies ConsentGate setzt technische Maßnahmen um (Banner, Blockierung, Protokoll). Es ist keine Rechtsberatung und ersetzt keine geprüfte Datenschutzerklärung. IAB TCF ist nicht enthalten."
+msgid ""
+"Wiedenroth Technologies ConsentGate implements technical measures (banner, "
+"blocking, log). It is not legal advice and does not replace a reviewed "
+"privacy policy. IAB TCF is not included."
+msgstr ""
+"Wiedenroth Technologies ConsentGate setzt technische Maßnahmen um (Banner, "
+"Blockierung, Protokoll). Es ist keine Rechtsberatung und ersetzt keine "
+"geprüfte Datenschutzerklärung. IAB TCF ist nicht enthalten."
 
 #: includes/admin/views/tabs/help.php:121
 #: includes/admin/views/tabs/settings.php:191
 msgid "Run the site scan and the “Support us” step again."
-msgstr "Führen Sie den Website-Scan und den Schritt „Unterstützen Sie uns“ erneut aus."
+msgstr ""
+"Führen Sie den Website-Scan und den Schritt „Unterstützen Sie uns“ erneut "
+"aus."
 
 #: includes/admin/views/tabs/help.php:124
-msgid "Scan results and banner texts stay in place. You then choose again whether the ConsentGate note appears in the banner."
-msgstr "Scan-Ergebnisse und Banner-Texte bleiben erhalten. Danach wählen Sie erneut, ob der ConsentGate-Hinweis im Banner erscheint."
+msgid ""
+"Scan results and banner texts stay in place. You then choose again whether "
+"the ConsentGate note appears in the banner."
+msgstr ""
+"Scan-Ergebnisse und Banner-Texte bleiben erhalten. Danach wählen Sie erneut,"
+" ob der ConsentGate-Hinweis im Banner erscheint."
 
 #: includes/admin/views/tabs/help.php:133
 msgid "Still have questions?"
 msgstr "Noch Fragen?"
 
 #: includes/admin/views/tabs/help.php:134
-msgid "Write to us if you need help with setup or something is not working as expected."
-msgstr "Schreiben Sie uns, wenn Sie Hilfe bei der Einrichtung brauchen oder etwas nicht wie erwartet funktioniert."
+msgid ""
+"Write to us if you need help with setup or something is not working as "
+"expected."
+msgstr ""
+"Schreiben Sie uns, wenn Sie Hilfe bei der Einrichtung brauchen oder etwas "
+"nicht wie erwartet funktioniert."
 
 #: includes/admin/views/tabs/help.php:144
 msgid "Get in touch"
@@ -786,36 +882,38 @@ msgid "Selection"
 msgstr "Auswahl"
 
 #: includes/admin/views/tabs/logs.php:36
-msgid "Pseudonymous logs (visitor ID, decision, optional country). No IP addresses. Entries are not tied to a WordPress account."
-msgstr "Pseudonyme Protokolle (Besucher-ID, Entscheidung, optional Land). Keine IP-Adressen. Einträge sind keinem WordPress-Konto zugeordnet."
+msgid ""
+"Pseudonymous logs (visitor ID, decision, optional country). No IP addresses."
+" Entries are not tied to a WordPress account."
+msgstr ""
+"Pseudonyme Protokolle (Besucher-ID, Entscheidung, optional Land). Keine IP-"
+"Adressen. Einträge sind keinem WordPress-Konto zugeordnet."
 
-#: includes/admin/views/tabs/logs.php:45
-msgid "Search"
-msgstr "Suchen"
+#: includes/admin/views/tabs/logs.php:48
+#: includes/class-consentgate-admin-ui.php:607
+msgid "Suchen…"
+msgstr "Suchen…"
 
-#: includes/admin/views/tabs/logs.php:51
+#: includes/admin/views/tabs/logs.php:49
+#: includes/class-consentgate-admin-ui.php:604
+msgid "Suche"
+msgstr "Suche"
+
+#: includes/admin/views/tabs/logs.php:55
 msgid "Filter"
 msgstr "Filtern"
 
-#: includes/admin/views/tabs/logs.php:52
+#: includes/admin/views/tabs/logs.php:56
 msgid "Export CSV"
 msgstr "CSV exportieren"
 
-#: includes/admin/views/tabs/logs.php:59
-msgid "No consents stored yet."
-msgstr "Noch keine Einwilligungen gespeichert."
-
-#: includes/admin/views/tabs/logs.php:59
-msgid "Decisions appear here after visitors use the banner."
-msgstr "Entscheidungen erscheinen hier, nachdem Besucher das Banner verwendet haben."
-
 #: includes/admin/views/tabs/logs.php:64
-msgid "Decision"
-msgstr "Entscheidung"
-
-#: includes/admin/views/tabs/logs.php:65
 msgid "Time"
 msgstr "Zeit"
+
+#: includes/admin/views/tabs/logs.php:65
+msgid "Decision"
+msgstr "Entscheidung"
 
 #: includes/admin/views/tabs/logs.php:67
 msgid "Language"
@@ -829,17 +927,29 @@ msgstr "Land"
 msgid "Visitor"
 msgstr "Besucher"
 
+#: includes/admin/views/tabs/logs.php:110
+msgid "No consents stored yet."
+msgstr "Noch keine Einwilligungen gespeichert."
+
+#: includes/admin/views/tabs/logs.php:110
+msgid "Decisions appear here after visitors use the banner."
+msgstr ""
+"Entscheidungen erscheinen hier, nachdem Besucher das Banner verwendet haben."
+
 #: includes/admin/views/tabs/overview.php:34
 msgid "Status"
 msgstr "Status"
 
 #: includes/admin/views/tabs/overview.php:35
 msgid "Green = fine. Yellow = please check. Red = banner is off."
-msgstr "Grün = in Ordnung. Gelb = bitte prüfen. Rot = Banner ist ausgeschaltet."
+msgstr ""
+"Grün = in Ordnung. Gelb = bitte prüfen. Rot = Banner ist ausgeschaltet."
 
 #: includes/admin/views/tabs/overview.php:36
 msgid "Scan the site under “Services” first, then style the banner."
-msgstr "Scannen Sie zuerst die Website unter „Dienste“ und gestalten Sie dann das Banner."
+msgstr ""
+"Scannen Sie zuerst die Website unter „Dienste“ und gestalten Sie dann das "
+"Banner."
 
 #: includes/admin/views/tabs/overview.php:42
 msgid "Consents (30 days)"
@@ -854,8 +964,11 @@ msgid "Checks"
 msgstr "Prüfungen"
 
 #: includes/admin/views/tabs/overview.php:51
-msgid "A quick look at whether the banner, the scan, and the privacy policy match."
-msgstr "Ein schneller Überblick, ob Banner, Scan und Datenschutzerklärung zusammenpassen."
+msgid ""
+"A quick look at whether the banner, the scan, and the privacy policy match."
+msgstr ""
+"Ein schneller Überblick, ob Banner, Scan und Datenschutzerklärung "
+"zusammenpassen."
 
 #: includes/admin/views/tabs/overview.php:56
 #: includes/admin/views/tabs/settings.php:32
@@ -864,7 +977,9 @@ msgstr "Cookie-Banner"
 
 #: includes/admin/views/tabs/overview.php:59
 msgid "The banner is on. Non-essential scripts wait for consent."
-msgstr "Das Banner ist aktiviert. Nicht notwendige Skripte warten auf die Einwilligung."
+msgstr ""
+"Das Banner ist aktiviert. Nicht notwendige Skripte warten auf die "
+"Einwilligung."
 
 #: includes/admin/views/tabs/overview.php:59
 msgid "The banner is off."
@@ -886,8 +1001,12 @@ msgid "Last scan: %s"
 msgstr "Letzter Scan: %s"
 
 #: includes/admin/views/tabs/overview.php:89
-msgid "No privacy policy set. Choose a page under Banner, or set a privacy page in WordPress."
-msgstr "Keine Datenschutzerklärung festgelegt. Unter Banner eine Seite auswählen oder in WordPress eine Datenschutzseite festlegen."
+msgid ""
+"No privacy policy set. Choose a page under Banner, or set a privacy page in "
+"WordPress."
+msgstr ""
+"Keine Datenschutzerklärung festgelegt. Unter Banner eine Seite auswählen "
+"oder in WordPress eine Datenschutzseite festlegen."
 
 #. translators: %d: missing services
 #: includes/admin/views/tabs/overview.php:93
@@ -907,8 +1026,12 @@ msgid "Shop detected. Cart and checkout stay necessary."
 msgstr "Shop erkannt. Warenkorb und Kasse bleiben notwendig."
 
 #: includes/admin/views/tabs/overview.php:107
-msgid "WooCommerce is not active. Wiedenroth Technologies ConsentGate works as a site CMP."
-msgstr "WooCommerce ist nicht aktiv. Wiedenroth Technologies ConsentGate arbeitet als Website-CMP."
+msgid ""
+"WooCommerce is not active. Wiedenroth Technologies ConsentGate works as a "
+"site CMP."
+msgstr ""
+"WooCommerce ist nicht aktiv. Wiedenroth Technologies ConsentGate arbeitet "
+"als Website-CMP."
 
 #: includes/admin/views/tabs/services.php:31
 #: includes/admin/views/tabs/setup.php:66
@@ -916,8 +1039,12 @@ msgid "Scan the site"
 msgstr "Website scannen"
 
 #: includes/admin/views/tabs/services.php:32
-msgid "Opens every public page, plus saved content. You see which page is being checked and what was found there."
-msgstr "Öffnet jede öffentliche Seite sowie gespeicherte Inhalte. Es wird angezeigt, welche Seite geprüft wird und was dort gefunden wurde."
+msgid ""
+"Opens every public page, plus saved content. You see which page is being "
+"checked and what was found there."
+msgstr ""
+"Öffnet jede öffentliche Seite sowie gespeicherte Inhalte. Es wird angezeigt,"
+" welche Seite geprüft wird und was dort gefunden wurde."
 
 #: includes/admin/views/tabs/services.php:37
 #: includes/admin/views/tabs/setup.php:49
@@ -934,12 +1061,20 @@ msgid "Detected services"
 msgstr "Erkannte Dienste"
 
 #: includes/admin/views/tabs/services.php:68
-msgid "Set the category and loading policy. Locked entries (WordPress, WooCommerce) stay necessary."
-msgstr "Kategorie und Laderichtlinie festlegen. Gesperrte Einträge (WordPress, WooCommerce) bleiben notwendig."
+msgid ""
+"Set the category and loading policy. Locked entries (WordPress, WooCommerce)"
+" stay necessary."
+msgstr ""
+"Kategorie und Laderichtlinie festlegen. Gesperrte Einträge (WordPress, "
+"WooCommerce) bleiben notwendig."
 
 #: includes/admin/views/tabs/services.php:69
-msgid "“Load immediately” skips consent. Use it only for services that are truly necessary."
-msgstr "„Sofort laden“ umgeht die Einwilligung. Verwenden Sie dies nur für wirklich notwendige Dienste."
+msgid ""
+"“Load immediately” skips consent. Use it only for services that are truly "
+"necessary."
+msgstr ""
+"„Sofort laden“ umgeht die Einwilligung. Verwenden Sie dies nur für wirklich "
+"notwendige Dienste."
 
 #: includes/admin/views/tabs/services.php:76
 msgid "Add a service manually"
@@ -962,16 +1097,21 @@ msgid "Add"
 msgstr "Hinzufügen"
 
 #: includes/admin/views/tabs/services.php:118
-msgid "The privacy checker inspects cookies, consent, trackers, and visible privacy gaps. Public pages only, about 20–40 seconds."
-msgstr "Die Datenschutzprüfung untersucht Cookies, Einwilligungen, Tracker und sichtbare Datenschutzlücken. Nur öffentliche Seiten, etwa 20–40 Sekunden."
+msgid ""
+"Zusätzlich zum eingebauten Scanner: Prüft eine Seite von außen auf Tracker "
+"und Skripte. Ergebnisse helfen, Consent und Tags sauber zu halten."
+msgstr ""
+"Zusätzlich zum eingebauten Scanner: Prüft eine Seite von außen auf Tracker "
+"und Skripte. Ergebnisse helfen, Consent und Tags sauber zu halten."
 
 #: includes/admin/views/tabs/services.php:120
-msgid "Check page"
+#: includes/class-consentgate-admin-ui.php:789
+msgid "Seite prüfen"
 msgstr "Seite prüfen"
 
 #: includes/admin/views/tabs/services.php:122
-msgid "Scanner"
-msgstr "Scanner"
+msgid "Externer Scanner"
+msgstr "Externer Scanner"
 
 #: includes/admin/views/tabs/settings.php:26
 msgid "General"
@@ -979,7 +1119,9 @@ msgstr "Allgemein"
 
 #: includes/admin/views/tabs/settings.php:26
 msgid "Turn the banner on or off, and set how long consents are kept."
-msgstr "Banner ein- oder ausschalten und festlegen, wie lange Einwilligungen aufbewahrt werden."
+msgstr ""
+"Banner ein- oder ausschalten und festlegen, wie lange Einwilligungen "
+"aufbewahrt werden."
 
 #: includes/admin/views/tabs/settings.php:33
 msgid "Banner and script blocking are on"
@@ -1002,8 +1144,12 @@ msgid "English"
 msgstr "Englisch"
 
 #: includes/admin/views/tabs/settings.php:44
-msgid "German and English are both included. Site language follows WordPress. Pick German or English to keep the banner in that language."
-msgstr "Deutsch und Englisch sind enthalten. Die Website-Sprache folgt WordPress. Deutsch oder Englisch auswählen, damit das Banner in dieser Sprache bleibt."
+msgid ""
+"German and English are both included. Site language follows WordPress. Pick "
+"German or English to keep the banner in that language."
+msgstr ""
+"Deutsch und Englisch sind enthalten. Die Website-Sprache folgt WordPress. "
+"Deutsch oder Englisch auswählen, damit das Banner in dieser Sprache bleibt."
 
 #: includes/admin/views/tabs/settings.php:52
 msgid "Retention (days)"
@@ -1011,7 +1157,8 @@ msgstr "Aufbewahrung (Tage)"
 
 #: includes/admin/views/tabs/settings.php:53
 msgid "30 to 2555 days. Older logs are deleted daily. Default: 365."
-msgstr "30 bis 2555 Tage. Ältere Protokolle werden täglich gelöscht. Standard: 365."
+msgstr ""
+"30 bis 2555 Tage. Ältere Protokolle werden täglich gelöscht. Standard: 365."
 
 #: includes/admin/views/tabs/settings.php:59
 msgid "When should the banner appear?"
@@ -1026,8 +1173,13 @@ msgid "EU/EEA/UK/CH only (geo headers)"
 msgstr "Nur EU/EWR/UK/CH (Geo-Header)"
 
 #: includes/admin/views/tabs/settings.php:65
-msgid "“EU only” needs trusted geo headers (Cloudflare or CloudFront). Without the option below, or without headers, the banner is shown to be safe."
-msgstr "„Nur EU“ benötigt vertrauenswürdige Geo-Header (Cloudflare oder CloudFront). Ohne die Option unten oder ohne Header wird das Banner sicherheitshalber angezeigt."
+msgid ""
+"“EU only” needs trusted geo headers (Cloudflare or CloudFront). Without the "
+"option below, or without headers, the banner is shown to be safe."
+msgstr ""
+"„Nur EU“ benötigt vertrauenswürdige Geo-Header (Cloudflare oder CloudFront)."
+" Ohne die Option unten oder ohne Header wird das Banner sicherheitshalber "
+"angezeigt."
 
 #: includes/admin/views/tabs/settings.php:73
 msgid "Geo headers"
@@ -1038,8 +1190,12 @@ msgid "Trust Cloudflare/CloudFront country headers"
 msgstr "Länder-Header von Cloudflare/CloudFront vertrauen"
 
 #: includes/admin/views/tabs/settings.php:75
-msgid "Enable this only if the site sits behind Cloudflare or CloudFront. Unknown or unverified headers are ignored."
-msgstr "Aktivieren Sie dies nur, wenn die Website hinter Cloudflare oder CloudFront liegt. Unbekannte oder nicht verifizierte Header werden ignoriert."
+msgid ""
+"Enable this only if the site sits behind Cloudflare or CloudFront. Unknown "
+"or unverified headers are ignored."
+msgstr ""
+"Aktivieren Sie dies nur, wenn die Website hinter Cloudflare oder CloudFront "
+"liegt. Unbekannte oder nicht verifizierte Header werden ignoriert."
 
 #: includes/admin/views/tabs/settings.php:81
 msgid "URL-Passthrough"
@@ -1054,8 +1210,12 @@ msgid "External embeds"
 msgstr "Externe Einbettungen"
 
 #: includes/admin/views/tabs/settings.php:91
-msgid "Unknown third-party iframes are blocked until marketing consent. Known services keep their own placeholders."
-msgstr "Unbekannte Drittanbieter-Iframes werden bis zur Marketing-Einwilligung blockiert. Bekannte Dienste behalten ihre eigenen Platzhalter."
+msgid ""
+"Unknown third-party iframes are blocked until marketing consent. Known "
+"services keep their own placeholders."
+msgstr ""
+"Unbekannte Drittanbieter-Iframes werden bis zur Marketing-Einwilligung "
+"blockiert. Bekannte Dienste behalten ihre eigenen Platzhalter."
 
 #: includes/admin/views/tabs/settings.php:97
 msgid "Block unknown iframes"
@@ -1063,27 +1223,43 @@ msgstr "Unbekannte Iframes blockieren"
 
 #: includes/admin/views/tabs/settings.php:98
 msgid "Block external iframes that are not in the service catalog"
-msgstr "Externe Iframes blockieren, die nicht im Dienstekatalog enthalten sind"
+msgstr ""
+"Externe Iframes blockieren, die nicht im Dienstekatalog enthalten sind"
 
 #: includes/admin/views/tabs/settings.php:99
-msgid "Same-origin iframes and embeds of this site are never blocked. Turn this off only if you accept third-party iframes without consent."
-msgstr "Same-Origin-Iframes und Einbettungen dieser Website werden nie blockiert. Schalten Sie dies nur aus, wenn Sie Drittanbieter-Iframes ohne Einwilligung akzeptieren."
+msgid ""
+"Same-origin iframes and embeds of this site are never blocked. Turn this off"
+" only if you accept third-party iframes without consent."
+msgstr ""
+"Same-Origin-Iframes und Einbettungen dieser Website werden nie blockiert. "
+"Schalten Sie dies nur aus, wenn Sie Drittanbieter-Iframes ohne Einwilligung "
+"akzeptieren."
 
 #: includes/admin/views/tabs/settings.php:107
 msgid "Allowlisted hosts"
 msgstr "Erlaubte Hosts"
 
 #: includes/admin/views/tabs/settings.php:116
-msgid "One hostname per line (without https://). Use *.example.com to allow all subdomains. These external iframes load without consent."
-msgstr "Ein Hostname pro Zeile (ohne https://). Mit *.example.com werden alle Subdomains erlaubt. Diese externen Iframes laden ohne Einwilligung."
+msgid ""
+"One hostname per line (without https://). Use *.example.com to allow all "
+"subdomains. These external iframes load without consent."
+msgstr ""
+"Ein Hostname pro Zeile (ohne https://). Mit *.example.com werden alle "
+"Subdomains erlaubt. Diese externen Iframes laden ohne Einwilligung."
 
 #: includes/admin/views/tabs/settings.php:124
 msgid "Weekly check"
 msgstr "Wöchentliche Prüfung"
 
 #: includes/admin/views/tabs/settings.php:125
-msgid "Once a week Wiedenroth Technologies ConsentGate looks for new or missing services and emails you. It does not change categories, blocking, or the banner."
-msgstr "Einmal pro Woche sucht Wiedenroth Technologies ConsentGate nach neuen oder fehlenden Diensten und sendet Ihnen eine E-Mail. Kategorien, Blockierung und Banner werden nicht geändert."
+msgid ""
+"Once a week Wiedenroth Technologies ConsentGate looks for new or missing "
+"services and emails you. It does not change categories, blocking, or the "
+"banner."
+msgstr ""
+"Einmal pro Woche sucht Wiedenroth Technologies ConsentGate nach neuen oder "
+"fehlenden Diensten und sendet Ihnen eine E-Mail. Kategorien, Blockierung und"
+" Banner werden nicht geändert."
 
 #: includes/admin/views/tabs/settings.php:131
 msgid "Weekly scan"
@@ -1100,8 +1276,11 @@ msgstr "Benachrichtigungs-E-Mail"
 #. translators: %s: site admin email
 #: includes/admin/views/tabs/settings.php:143
 #, php-format
-msgid "Leave empty to use the site admin address (%s). A quiet week sends no email."
-msgstr "Lassen Sie das Feld leer, um die Website-Administratoradresse (%s) zu verwenden. In einer ruhigen Woche wird keine E-Mail gesendet."
+msgid ""
+"Leave empty to use the site admin address (%s). A quiet week sends no email."
+msgstr ""
+"Lassen Sie das Feld leer, um die Website-Administratoradresse (%s) zu "
+"verwenden. In einer ruhigen Woche wird keine E-Mail gesendet."
 
 #. translators: %s: localized date and time
 #: includes/admin/views/tabs/settings.php:154
@@ -1110,32 +1289,52 @@ msgid "Last check: %s"
 msgstr "Letzte Prüfung: %s"
 
 #: includes/admin/views/tabs/settings.php:166
-msgid "Wiedenroth Technologies ConsentGate checks whether detected services are mentioned on the privacy page."
-msgstr "Wiedenroth Technologies ConsentGate prüft, ob erkannte Dienste auf der Datenschutzseite erwähnt werden."
+msgid ""
+"Wiedenroth Technologies ConsentGate checks whether detected services are "
+"mentioned on the privacy page."
+msgstr ""
+"Wiedenroth Technologies ConsentGate prüft, ob erkannte Dienste auf der "
+"Datenschutzseite erwähnt werden."
 
 #: includes/admin/views/tabs/settings.php:168
-msgid "No privacy policy found. Choose a page under Banner, or set a privacy page in WordPress."
-msgstr "Keine Datenschutzerklärung gefunden. Unter Banner eine Seite auswählen oder in WordPress eine Datenschutzseite festlegen."
+msgid ""
+"No privacy policy found. Choose a page under Banner, or set a privacy page "
+"in WordPress."
+msgstr ""
+"Keine Datenschutzerklärung gefunden. Unter Banner eine Seite auswählen oder "
+"in WordPress eine Datenschutzseite festlegen."
 
 #: includes/admin/views/tabs/settings.php:170
 msgid "Some services are missing from the policy. Copy the snippet below."
-msgstr "Einige Dienste fehlen in der Datenschutzerklärung. Kopieren Sie den folgenden Textbaustein."
+msgstr ""
+"Einige Dienste fehlen in der Datenschutzerklärung. Kopieren Sie den "
+"folgenden Textbaustein."
 
 #: includes/admin/views/tabs/settings.php:192
-msgid "Scan results and banner texts are kept. You then choose again whether the ConsentGate note appears in the banner."
-msgstr "Scan-Ergebnisse und Banner-Texte bleiben erhalten. Danach wählen Sie erneut, ob der ConsentGate-Hinweis im Banner erscheint."
+msgid ""
+"Scan results and banner texts are kept. You then choose again whether the "
+"ConsentGate note appears in the banner."
+msgstr ""
+"Scan-Ergebnisse und Banner-Texte bleiben erhalten. Danach wählen Sie erneut,"
+" ob der ConsentGate-Hinweis im Banner erscheint."
 
 #: includes/admin/views/tabs/setup.php:42
 msgid "Scan the site first. Then choose whether the banner should mention us."
-msgstr "Scannen Sie zuerst die Website. Wählen Sie danach, ob wir im Banner erwähnt werden sollen."
+msgstr ""
+"Scannen Sie zuerst die Website. Wählen Sie danach, ob wir im Banner erwähnt "
+"werden sollen."
 
 #: includes/admin/views/tabs/setup.php:57
 msgid "Style the banner"
 msgstr "Banner gestalten"
 
 #: includes/admin/views/tabs/setup.php:67
-msgid "Opens every public page. You see the page that is open right now and whether a service was found."
-msgstr "Öffnet jede öffentliche Seite. Es wird angezeigt, welche Seite gerade geöffnet ist und ob ein Dienst gefunden wurde."
+msgid ""
+"Opens every public page. You see the page that is open right now and whether"
+" a service was found."
+msgstr ""
+"Öffnet jede öffentliche Seite. Es wird angezeigt, welche Seite gerade "
+"geöffnet ist und ob ein Dienst gefunden wurde."
 
 #: includes/admin/views/tabs/setup.php:72
 msgid "Scan again"
@@ -1176,8 +1375,13 @@ msgid "You can adjust categories afterwards under Services."
 msgstr "Sie können die Kategorien anschließend unter Dienste anpassen."
 
 #: includes/admin/views/tabs/setup.php:128
-msgid "Wiedenroth Technologies ConsentGate stays free to use. A small “ConsentGate” note in the banner is optional and helps us keep developing it."
-msgstr "Wiedenroth Technologies ConsentGate bleibt kostenlos nutzbar. Ein kleiner „ConsentGate“-Hinweis im Banner ist optional und hilft uns bei der Weiterentwicklung."
+msgid ""
+"Wiedenroth Technologies ConsentGate stays free to use. A small “ConsentGate”"
+" note in the banner is optional and helps us keep developing it."
+msgstr ""
+"Wiedenroth Technologies ConsentGate bleibt kostenlos nutzbar. Ein kleiner "
+"„ConsentGate“-Hinweis im Banner ist optional und hilft uns bei der "
+"Weiterentwicklung."
 
 #: includes/admin/views/tabs/setup.php:132
 msgid "This is how the note looks:"
@@ -1185,7 +1389,8 @@ msgstr "So sieht der Hinweis aus:"
 
 #: includes/admin/views/tabs/setup.php:138
 msgid "Off by default. You can change it later under Banner."
-msgstr "Standardmäßig ausgeschaltet. Sie können dies später unter Banner ändern."
+msgstr ""
+"Standardmäßig ausgeschaltet. Sie können dies später unter Banner ändern."
 
 #: includes/admin/views/tabs/setup.php:141
 msgid "Show the note"
@@ -1218,7 +1423,7 @@ msgid "%d Nachrichten"
 msgstr "%d Nachrichten"
 
 #: includes/class-consentgate-admin-ui.php:333
-#: includes/class-consentgate-admin-ui.php:715
+#: includes/class-consentgate-admin-ui.php:751
 msgid "Speichern"
 msgstr "Speichern"
 
@@ -1243,40 +1448,36 @@ msgid "Tipp:"
 msgstr "Tipp:"
 
 #. translators: 1: first item on page, 2: last item on page, 3: total items
-#: includes/class-consentgate-admin-ui.php:612
+#: includes/class-consentgate-admin-ui.php:648
 #, php-format
 msgid "%1$s–%2$s von %3$s Einträgen"
 msgstr "%1$s–%2$s von %3$s Einträgen"
 
-#: includes/class-consentgate-admin-ui.php:618
+#: includes/class-consentgate-admin-ui.php:654
 msgid "Seiten"
 msgstr "Seiten"
 
 #. translators: %d: total number of pages
-#: includes/class-consentgate-admin-ui.php:625
+#: includes/class-consentgate-admin-ui.php:661
 #, php-format
 msgid "%d Seite"
 msgid_plural "%d Seiten"
 msgstr[0] "%d Seite"
 msgstr[1] "%d Seiten"
 
-#: includes/class-consentgate-admin-ui.php:638
+#: includes/class-consentgate-admin-ui.php:674
 msgid "Zurück"
 msgstr "Zurück"
 
-#: includes/class-consentgate-admin-ui.php:639
+#: includes/class-consentgate-admin-ui.php:675
 msgid "Weiter"
 msgstr "Weiter"
 
-#: includes/class-consentgate-admin-ui.php:753
-msgid "Seite prüfen"
-msgstr "Seite prüfen"
-
-#: includes/class-consentgate-admin-ui.php:791
+#: includes/class-consentgate-admin-ui.php:827
 msgid "Rechtliches"
 msgstr "Rechtliches"
 
-#: includes/class-consentgate-admin-ui.php:810
+#: includes/class-consentgate-admin-ui.php:846
 msgid "Ein Produkt von"
 msgstr "Ein Produkt von"
 
@@ -1295,7 +1496,9 @@ msgstr "Zum Menü hinzufügen"
 
 #: includes/class-consentgate-nav.php:98
 msgid "Reopens the cookie banner, even when the cookie icon is hidden."
-msgstr "Öffnet das Cookie-Banner erneut, auch wenn das Cookie-Symbol ausgeblendet ist."
+msgstr ""
+"Öffnet das Cookie-Banner erneut, auch wenn das Cookie-Symbol ausgeblendet "
+"ist."
 
 #: includes/class-consentgate-nav.php:121
 msgid "Opens the Wiedenroth Technologies ConsentGate banner again."
@@ -1303,19 +1506,50 @@ msgstr "Öffnet das Banner von Wiedenroth Technologies ConsentGate erneut."
 
 #: includes/class-consentgate-policy-scan.php:128
 msgid "This website also uses the following services (only with consent):"
-msgstr "Diese Website verwendet außerdem die folgenden Dienste (nur mit Einwilligung):"
+msgstr ""
+"Diese Website verwendet außerdem die folgenden Dienste (nur mit "
+"Einwilligung):"
 
 #: includes/class-consentgate-privacy.php:38
-msgid "This website uses Wiedenroth Technologies ConsentGate to ask for consent to cookies and similar technologies. The technically necessary record of your choice is stored in the browser (localStorage). Non-essential services load only after explicit consent."
-msgstr "Diese Website verwendet Wiedenroth Technologies ConsentGate, um Ihre Einwilligung zu Cookies und ähnlichen Technologien einzuholen. Der technisch notwendige Nachweis Ihrer Auswahl wird im Browser (localStorage) gespeichert. Nicht notwendige Dienste laden erst nach ausdrücklicher Einwilligung."
+msgid ""
+"This website uses Wiedenroth Technologies ConsentGate to ask for consent to "
+"cookies and similar technologies. The technically necessary record of your "
+"choice is stored in the browser (localStorage). Non-essential services load "
+"only after explicit consent."
+msgstr ""
+"Diese Website verwendet Wiedenroth Technologies ConsentGate, um Ihre "
+"Einwilligung zu Cookies und ähnlichen Technologien einzuholen. Der technisch"
+" notwendige Nachweis Ihrer Auswahl wird im Browser (localStorage) "
+"gespeichert. Nicht notwendige Dienste laden erst nach ausdrücklicher "
+"Einwilligung."
 
 #: includes/class-consentgate-privacy.php:39
-msgid "For accountability, Wiedenroth Technologies ConsentGate stores a server-side log: a pseudonymous visitor ID from the browser, the decision (accept all / reject all / selection), the chosen categories, the banner version, the language, and optionally a country from trusted geo headers. IP addresses are not stored. The site owner sets the retention period in the Wiedenroth Technologies ConsentGate settings."
-msgstr "Zur Rechenschaftspflicht speichert Wiedenroth Technologies ConsentGate ein serverseitiges Protokoll: eine pseudonyme Besucher-ID aus dem Browser, die Entscheidung (alle akzeptieren / alle ablehnen / Auswahl), die gewählten Kategorien, die Banner-Version, die Sprache und optional ein Land aus vertrauenswürdigen Geo-Headern. IP-Adressen werden nicht gespeichert. Der Website-Betreiber legt die Aufbewahrungsdauer in den Einstellungen von Wiedenroth Technologies ConsentGate fest."
+msgid ""
+"For accountability, Wiedenroth Technologies ConsentGate stores a server-side"
+" log: a pseudonymous visitor ID from the browser, the decision (accept all /"
+" reject all / selection), the chosen categories, the banner version, the "
+"language, and optionally a country from trusted geo headers. IP addresses "
+"are not stored. The site owner sets the retention period in the Wiedenroth "
+"Technologies ConsentGate settings."
+msgstr ""
+"Zur Rechenschaftspflicht speichert Wiedenroth Technologies ConsentGate ein "
+"serverseitiges Protokoll: eine pseudonyme Besucher-ID aus dem Browser, die "
+"Entscheidung (alle akzeptieren / alle ablehnen / Auswahl), die gewählten "
+"Kategorien, die Banner-Version, die Sprache und optional ein Land aus "
+"vertrauenswürdigen Geo-Headern. IP-Adressen werden nicht gespeichert. Der "
+"Website-Betreiber legt die Aufbewahrungsdauer in den Einstellungen von "
+"Wiedenroth Technologies ConsentGate fest."
 
 #: includes/class-consentgate-privacy.php:40
-msgid "The logs are not tied to a WordPress user account or an email address. An export or erasure through the WordPress privacy tools therefore usually returns no Wiedenroth Technologies ConsentGate records for an email."
-msgstr "Die Protokolle sind weder einem WordPress-Benutzerkonto noch einer E-Mail-Adresse zugeordnet. Ein Export oder eine Löschung über die WordPress-Datenschutzwerkzeuge liefert daher normalerweise keine Datensätze von Wiedenroth Technologies ConsentGate zu einer E-Mail-Adresse."
+msgid ""
+"The logs are not tied to a WordPress user account or an email address. An "
+"export or erasure through the WordPress privacy tools therefore usually "
+"returns no Wiedenroth Technologies ConsentGate records for an email."
+msgstr ""
+"Die Protokolle sind weder einem WordPress-Benutzerkonto noch einer E-Mail-"
+"Adresse zugeordnet. Ein Export oder eine Löschung über die WordPress-"
+"Datenschutzwerkzeuge liefert daher normalerweise keine Datensätze von "
+"Wiedenroth Technologies ConsentGate zu einer E-Mail-Adresse."
 
 #: includes/class-consentgate-privacy.php:51
 #: includes/class-consentgate-privacy.php:64
@@ -1324,12 +1558,21 @@ msgid "Wiedenroth Technologies ConsentGate"
 msgstr "Wiedenroth Technologies ConsentGate"
 
 #: includes/class-consentgate-privacy.php:90
-msgid "Consent logs are not tied to this email address. There is no exportable Wiedenroth Technologies ConsentGate data for this account."
-msgstr "Einwilligungsprotokolle sind dieser E-Mail-Adresse nicht zugeordnet. Für dieses Konto sind keine exportierbaren Daten von Wiedenroth Technologies ConsentGate vorhanden."
+msgid ""
+"Consent logs are not tied to this email address. There is no exportable "
+"Wiedenroth Technologies ConsentGate data for this account."
+msgstr ""
+"Einwilligungsprotokolle sind dieser E-Mail-Adresse nicht zugeordnet. Für "
+"dieses Konto sind keine exportierbaren Daten von Wiedenroth Technologies "
+"ConsentGate vorhanden."
 
 #: includes/class-consentgate-privacy.php:113
-msgid "Wiedenroth Technologies ConsentGate does not store consents under this email. No logs were deleted."
-msgstr "Wiedenroth Technologies ConsentGate speichert keine Einwilligungen unter dieser E-Mail-Adresse. Es wurden keine Protokolle gelöscht."
+msgid ""
+"Wiedenroth Technologies ConsentGate does not store consents under this "
+"email. No logs were deleted."
+msgstr ""
+"Wiedenroth Technologies ConsentGate speichert keine Einwilligungen unter "
+"dieser E-Mail-Adresse. Es wurden keine Protokolle gelöscht."
 
 #: includes/class-consentgate-rest.php:55
 msgid "Invalid request."
@@ -1356,8 +1599,12 @@ msgstr[0] "%d Dienst geprüft."
 msgstr[1] "%d Dienste geprüft."
 
 #: includes/class-consentgate-scan.php:501
-msgid "Wiedenroth Technologies ConsentGate checked the public pages and found a change. Nothing was changed automatically."
-msgstr "Wiedenroth Technologies ConsentGate hat die öffentlichen Seiten geprüft und eine Änderung gefunden. Es wurde nichts automatisch geändert."
+msgid ""
+"Wiedenroth Technologies ConsentGate checked the public pages and found a "
+"change. Nothing was changed automatically."
+msgstr ""
+"Wiedenroth Technologies ConsentGate hat die öffentlichen Seiten geprüft und "
+"eine Änderung gefunden. Es wurde nichts automatisch geändert."
 
 #: includes/class-consentgate-scan.php:505
 msgid "New:"

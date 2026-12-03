@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-03T12:04:49+00:00\n"
+"POT-Creation-Date: 2026-12-03T12:08:46+00:00\n"
 "Project-Id-Version: ConsentGate – Cookie Banner and Cookie Consent (GDPR / DSGVO) 1.0.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/consentgate\n"
 "X-Domain: wiedenroth-technologies-consentgate\n"
@@ -295,80 +295,80 @@ msgstr ""
 msgid "Preferences"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:41
-msgid "No services yet."
-msgstr ""
-
-#: includes/admin/views/partials/services-table.php:41
-msgid "Scan the site to detect trackers and scripts."
-msgstr ""
-
-#: includes/admin/views/partials/services-table.php:46
+#: includes/admin/views/partials/services-table.php:43
 msgid "Service"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:47
+#: includes/admin/views/partials/services-table.php:44
 msgid "Source"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:48
+#: includes/admin/views/partials/services-table.php:45
 #: includes/admin/views/tabs/banner.php:205
 #: includes/admin/views/tabs/help.php:40
 #: includes/admin/views/tabs/services.php:90
 msgid "Category"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:49
+#: includes/admin/views/partials/services-table.php:46
 msgid "Load"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:50
+#: includes/admin/views/partials/services-table.php:47
 #: includes/admin/views/tabs/banner.php:206
 msgid "In the banner"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:51
+#: includes/admin/views/partials/services-table.php:48
 msgid "Actions"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:90
+#: includes/admin/views/partials/services-table.php:88
 msgid "Only after consent"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:91
+#: includes/admin/views/partials/services-table.php:89
 msgid "Load immediately"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:107
+#: includes/admin/views/partials/services-table.php:105
 msgid "Where"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:115
+#: includes/admin/views/partials/services-table.php:113
 msgid "Consent Mode"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:132
+#: includes/admin/views/partials/services-table.php:124
+msgid "No services yet."
+msgstr ""
+
+#: includes/admin/views/partials/services-table.php:124
+msgid "Scan the site to detect trackers and scripts."
+msgstr ""
+
+#: includes/admin/views/partials/services-table.php:133
 msgid "Google Consent Mode v2"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:134
-#: includes/admin/views/partials/services-table.php:166
+#: includes/admin/views/partials/services-table.php:135
+#: includes/admin/views/partials/services-table.php:167
 msgid "Close"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:138
+#: includes/admin/views/partials/services-table.php:139
 msgid "Default: Google loads only after consent. Advanced loads the tag earlier without ads cookies — Google receives only cookieless pings. After “Accept”, real conversions are sent to Ads. Legally disputed in Germany."
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:144
+#: includes/admin/views/partials/services-table.php:145
 msgid "Enable advanced mode"
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:147
+#: includes/admin/views/partials/services-table.php:148
 msgid "Optional — only if you explicitly want this."
 msgstr ""
 
-#: includes/admin/views/partials/services-table.php:152
+#: includes/admin/views/partials/services-table.php:153
 msgid "Done"
 msgstr ""
 
@@ -789,32 +789,30 @@ msgstr ""
 msgid "Pseudonymous logs (visitor ID, decision, optional country). No IP addresses. Entries are not tied to a WordPress account."
 msgstr ""
 
-#: includes/admin/views/tabs/logs.php:45
-msgid "Search"
+#: includes/admin/views/tabs/logs.php:48
+#: includes/class-consentgate-admin-ui.php:607
+msgid "Suchen…"
 msgstr ""
 
-#: includes/admin/views/tabs/logs.php:51
+#: includes/admin/views/tabs/logs.php:49
+#: includes/class-consentgate-admin-ui.php:604
+msgid "Suche"
+msgstr ""
+
+#: includes/admin/views/tabs/logs.php:55
 msgid "Filter"
 msgstr ""
 
-#: includes/admin/views/tabs/logs.php:52
+#: includes/admin/views/tabs/logs.php:56
 msgid "Export CSV"
 msgstr ""
 
-#: includes/admin/views/tabs/logs.php:59
-msgid "No consents stored yet."
-msgstr ""
-
-#: includes/admin/views/tabs/logs.php:59
-msgid "Decisions appear here after visitors use the banner."
-msgstr ""
-
 #: includes/admin/views/tabs/logs.php:64
-msgid "Decision"
+msgid "Time"
 msgstr ""
 
 #: includes/admin/views/tabs/logs.php:65
-msgid "Time"
+msgid "Decision"
 msgstr ""
 
 #: includes/admin/views/tabs/logs.php:67
@@ -827,6 +825,14 @@ msgstr ""
 
 #: includes/admin/views/tabs/logs.php:69
 msgid "Visitor"
+msgstr ""
+
+#: includes/admin/views/tabs/logs.php:110
+msgid "No consents stored yet."
+msgstr ""
+
+#: includes/admin/views/tabs/logs.php:110
+msgid "Decisions appear here after visitors use the banner."
 msgstr ""
 
 #: includes/admin/views/tabs/overview.php:34
@@ -962,15 +968,16 @@ msgid "Add"
 msgstr ""
 
 #: includes/admin/views/tabs/services.php:118
-msgid "The privacy checker inspects cookies, consent, trackers, and visible privacy gaps. Public pages only, about 20–40 seconds."
+msgid "Zusätzlich zum eingebauten Scanner: Prüft eine Seite von außen auf Tracker und Skripte. Ergebnisse helfen, Consent und Tags sauber zu halten."
 msgstr ""
 
 #: includes/admin/views/tabs/services.php:120
-msgid "Check page"
+#: includes/class-consentgate-admin-ui.php:789
+msgid "Seite prüfen"
 msgstr ""
 
 #: includes/admin/views/tabs/services.php:122
-msgid "Scanner"
+msgid "Externer Scanner"
 msgstr ""
 
 #: includes/admin/views/tabs/settings.php:26
@@ -1218,7 +1225,7 @@ msgid "%d Nachrichten"
 msgstr ""
 
 #: includes/class-consentgate-admin-ui.php:333
-#: includes/class-consentgate-admin-ui.php:715
+#: includes/class-consentgate-admin-ui.php:751
 msgid "Speichern"
 msgstr ""
 
@@ -1243,40 +1250,36 @@ msgid "Tipp:"
 msgstr ""
 
 #. translators: 1: first item on page, 2: last item on page, 3: total items
-#: includes/class-consentgate-admin-ui.php:612
+#: includes/class-consentgate-admin-ui.php:648
 #, php-format
 msgid "%1$s–%2$s von %3$s Einträgen"
 msgstr ""
 
-#: includes/class-consentgate-admin-ui.php:618
+#: includes/class-consentgate-admin-ui.php:654
 msgid "Seiten"
 msgstr ""
 
 #. translators: %d: total number of pages
-#: includes/class-consentgate-admin-ui.php:625
+#: includes/class-consentgate-admin-ui.php:661
 #, php-format
 msgid "%d Seite"
 msgid_plural "%d Seiten"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-consentgate-admin-ui.php:638
+#: includes/class-consentgate-admin-ui.php:674
 msgid "Zurück"
 msgstr ""
 
-#: includes/class-consentgate-admin-ui.php:639
+#: includes/class-consentgate-admin-ui.php:675
 msgid "Weiter"
 msgstr ""
 
-#: includes/class-consentgate-admin-ui.php:753
-msgid "Seite prüfen"
-msgstr ""
-
-#: includes/class-consentgate-admin-ui.php:791
+#: includes/class-consentgate-admin-ui.php:827
 msgid "Rechtliches"
 msgstr ""
 
-#: includes/class-consentgate-admin-ui.php:810
+#: includes/class-consentgate-admin-ui.php:846
 msgid "Ein Produkt von"
 msgstr ""
 

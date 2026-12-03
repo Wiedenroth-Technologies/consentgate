@@ -115,10 +115,10 @@ $promo_href = add_query_arg(
 	'https://wiedenroth.tech/tools/dsgvo-checker'
 );
 $ui->promo(
-	__( 'The privacy checker inspects cookies, consent, trackers, and visible privacy gaps. Public pages only, about 20–40 seconds.', 'wiedenroth-technologies-consentgate' ),
+	__( 'Zusätzlich zum eingebauten Scanner: Prüft eine Seite von außen auf Tracker und Skripte. Ergebnisse helfen, Consent und Tags sauber zu halten.', 'wiedenroth-technologies-consentgate' ),
 	$promo_href,
-	__( 'Check page', 'wiedenroth-technologies-consentgate' ),
+	__( 'Seite prüfen', 'wiedenroth-technologies-consentgate' ),
 	array(),
-	__( 'Scanner', 'wiedenroth-technologies-consentgate' )
+	__( 'Externer Scanner', 'wiedenroth-technologies-consentgate' )
 );
 ?>
