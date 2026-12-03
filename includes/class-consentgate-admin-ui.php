@@ -681,7 +681,7 @@ class ConsentGate_Admin_Ui {
 			if ( is_array( $links ) && $links ) {
 				echo '<div class="' . esc_attr( $this->cls( 'pagination__controls' ) ) . '">';
 				foreach ( $links as $link ) {
-					$link  = (string) $link;
+					$link = (string) $link;
 					$class = $this->cls( 'pagination__item' );
 					if ( false !== strpos( $link, 'current' ) ) {
 						$class .= ' ' . $this->cls( 'pagination__item', 'current' );

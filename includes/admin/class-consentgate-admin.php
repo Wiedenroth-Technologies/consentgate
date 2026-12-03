@@ -65,13 +65,6 @@ class ConsentGate_Admin {
 		);
 		ConsentGate_Admin_Ui::register_page_hook( $hook );
 
-		// Replace the auto-generated first submenu (same slug as parent) with Overview.
-		global $submenu; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WP admin menu API.
-		if ( isset( $submenu[ CONSENTGATE_SLUG ][0][0] ) ) {
-			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Rename auto submenu label only.
-			$submenu[ CONSENTGATE_SLUG ][0][0] = __( 'Overview', 'wiedenroth-technologies-consentgate' );
-		}
-
 		foreach ( self::navigation_tabs() as $slug => $label ) {
 			if ( 'overview' === $slug ) {
 				continue;
@@ -86,6 +79,46 @@ class ConsentGate_Admin {
 				array( $this, 'render_page' )
 			);
 			ConsentGate_Admin_Ui::register_page_hook( $sub_hook );
+		}
+
+		// Rename after all submenu pages exist; do not assume array index 0.
+		$this->rename_overview_submenu();
+	}
+
+	/**
+	 * Late pass: Core may reset the auto submenu title to the parent menu title.
+	 */
+	public function rename_overview_submenu_late(): void {
+		$this->rename_overview_submenu();
+	}
+
+	/**
+	 * Rename the auto-generated parent-slug submenu to Overview.
+	 *
+	 * Finds the entry whose slug (index 2) matches the parent slug, regardless
+	 * of numeric array key order.
+	 */
+	private function rename_overview_submenu(): void {
+		global $submenu;
+
+		if ( ! isset( $submenu[ CONSENTGATE_SLUG ] ) || ! is_array( $submenu[ CONSENTGATE_SLUG ] ) ) {
+			return;
+		}
+
+		$label = __( 'Overview', 'wiedenroth-technologies-consentgate' );
+
+		foreach ( $submenu[ CONSENTGATE_SLUG ] as $key => $item ) {
+			if ( ! is_array( $item ) || ! isset( $item[2] ) ) {
+				continue;
+			}
+
+			if ( CONSENTGATE_SLUG !== (string) $item[2] ) {
+				continue;
+			}
+
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Rename auto submenu label only.
+			$submenu[ CONSENTGATE_SLUG ][ $key ][0] = $label;
+			break;
 		}
 	}
 
@@ -102,7 +135,7 @@ class ConsentGate_Admin {
 		}
 
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$tab = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'overview';
+		$tab  = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'overview';
 		$tabs = self::navigation_tabs();
 
 		if ( 'overview' === $tab || ! isset( $tabs[ $tab ] ) ) {

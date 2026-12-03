@@ -1,11 +1,11 @@
 /**
  * Wiedenroth Admin Kit: Copy-Helfer, Notice-Inbox und Speichern-Leiste.
- * Platzhalter: consentgateAdminUi, wiedenroth-technologies-consentgate.
+ * Platzhalter: consentgateAdminUi, consentgate.
  */
 (function () {
 	'use strict';
 
-	var cfg = window.consentgateAdminUi || { slug: 'wiedenroth-technologies-consentgate', i18n: {} };
+	var cfg = window.consentgateAdminUi || { slug: 'consentgate', i18n: {} };
 	var ownNotice = cfg.slug + '-wt-notice';
 	var i18n = cfg.i18n || {};
 
