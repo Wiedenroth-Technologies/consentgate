@@ -101,32 +101,14 @@ $cats     = array(
 </div>
 
 <?php
-$cta_href = add_query_arg(
+$promo_href = add_query_arg(
 	'url',
 	home_url( '/' ),
 	'https://wiedenroth.tech/tools/dsgvo-checker'
 );
+$ui->promo(
+	__( 'Scan this site from the outside. The privacy checker on wiedenroth.tech inspects cookies, consent, trackers, and visible privacy gaps. Public pages only, about 20–40 seconds. Not legal advice.', 'wiedenroth-technologies-consentgate' ),
+	$promo_href,
+	__( 'Check page', 'wiedenroth-technologies-consentgate' )
+);
 ?>
-<aside class="<?php echo esc_attr( $ui->cls( 'cta' ) ); ?>">
-	<div class="<?php echo esc_attr( $ui->cls( 'cta__row' ) ); ?>">
-		<div class="<?php echo esc_attr( $ui->cls( 'cta__copy' ) ); ?>">
-			<p class="<?php echo esc_attr( $ui->cls( 'cta__badge' ) ); ?>">
-				<span class="<?php echo esc_attr( $ui->cls( 'cta__badge-icon' ) ); ?>" aria-hidden="true">
-					<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 5 3.4 8.4 7 9.5 3.6-1.1 7-4.5 7-9.5V6z"/><path d="M9.5 12.5 11 14l3.5-3.5"/></svg>
-				</span>
-				<?php esc_html_e( 'Wiedenroth Technologies privacy scan', 'wiedenroth-technologies-consentgate' ); ?>
-			</p>
-			<h2 class="<?php echo esc_attr( $ui->cls( 'cta__title' ) ); ?>"><?php esc_html_e( 'Scan this site from the outside', 'wiedenroth-technologies-consentgate' ); ?></h2>
-			<p class="<?php echo esc_attr( $ui->cls( 'cta__lead' ) ); ?>"><?php esc_html_e( 'The scan above finds trackers and scripts on this server. The privacy checker inspects the site from the outside: cookies, consent, trackers, and visible privacy gaps.', 'wiedenroth-technologies-consentgate' ); ?></p>
-		</div>
-		<div class="<?php echo esc_attr( $ui->cls( 'cta__action' ) ); ?>">
-			<a class="<?php echo esc_attr( $ui->cls( 'cta__go' ) ); ?>" href="<?php echo esc_url( $cta_href ); ?>" target="_blank" rel="noopener noreferrer">
-				<?php esc_html_e( 'Check page', 'wiedenroth-technologies-consentgate' ); ?> →
-			</a>
-		</div>
-	</div>
-	<div class="<?php echo esc_attr( $ui->cls( 'cta__foot' ) ); ?>">
-		<p class="<?php echo esc_attr( $ui->cls( 'cta__hint' ) ); ?>"><?php esc_html_e( 'The scan reads only publicly visible information. It is not legal advice and does not replace a privacy policy. The result is a technical first look.', 'wiedenroth-technologies-consentgate' ); ?></p>
-		<p class="<?php echo esc_attr( $ui->cls( 'cta__note' ) ); ?>"><?php esc_html_e( 'Public pages only. Non-invasive, about 20–40 seconds.', 'wiedenroth-technologies-consentgate' ); ?></p>
-	</div>
-</aside>

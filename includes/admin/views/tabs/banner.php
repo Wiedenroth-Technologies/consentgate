@@ -107,13 +107,21 @@ $privacy_page_id = ConsentGate_Options::selected_privacy_page_id();
 					<button type="button" class="consentgate-logo-size__value" data-cg-logo-height-open><?php echo esc_html( (string) $logo_height ); ?> px</button>
 					<input type="hidden" name="<?php echo esc_attr( ConsentGate_Admin::option_name( 'logo_height' ) ); ?>" value="<?php echo esc_attr( (string) $logo_height ); ?>" data-cg-logo-height />
 				</div>
-				<dialog class="consentgate-logo-dialog" data-cg-logo-height-dialog>
-					<p class="consentgate-logo-dialog__title"><?php esc_html_e( 'Logo height', 'wiedenroth-technologies-consentgate' ); ?></p>
-					<label class="consentgate-logo-dialog__label" for="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>"><?php esc_html_e( 'Pixels', 'wiedenroth-technologies-consentgate' ); ?></label>
-					<input class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" type="number" min="16" max="200" step="1" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>" value="<?php echo esc_attr( (string) $logo_height ); ?>" data-cg-logo-height-manual />
-					<div class="consentgate-logo-dialog__actions">
-						<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn', 'ghost' ) ); ?>" data-cg-logo-height-cancel><?php esc_html_e( 'Cancel', 'wiedenroth-technologies-consentgate' ); ?></button>
-						<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn' ) ); ?>" data-cg-logo-height-apply><?php esc_html_e( 'Apply', 'wiedenroth-technologies-consentgate' ); ?></button>
+				<dialog class="<?php echo esc_attr( $ui->cls( 'dialog' ) ); ?> consentgate-logo-dialog" data-cg-logo-height-dialog>
+					<div class="<?php echo esc_attr( $ui->cls( 'dialog__panel' ) ); ?>">
+						<div class="<?php echo esc_attr( $ui->cls( 'dialog__head' ) ); ?>">
+							<div>
+								<h2 class="<?php echo esc_attr( $ui->cls( 'dialog__title' ) ); ?>"><?php esc_html_e( 'Logo height', 'wiedenroth-technologies-consentgate' ); ?></h2>
+							</div>
+						</div>
+						<div class="<?php echo esc_attr( $ui->cls( 'dialog__body' ) ); ?>">
+							<label class="consentgate-logo-dialog__label" for="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>"><?php esc_html_e( 'Pixels', 'wiedenroth-technologies-consentgate' ); ?></label>
+							<input class="<?php echo esc_attr( $ui->cls( 'input' ) ); ?>" type="number" min="16" max="200" step="1" id="<?php echo esc_attr( ConsentGate_Admin::field_id( 'logo_height_manual' ) ); ?>" value="<?php echo esc_attr( (string) $logo_height ); ?>" data-cg-logo-height-manual />
+						</div>
+						<div class="<?php echo esc_attr( $ui->cls( 'dialog__footer' ) ); ?>">
+							<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn', 'ghost' ) ); ?>" data-cg-logo-height-cancel><?php esc_html_e( 'Cancel', 'wiedenroth-technologies-consentgate' ); ?></button>
+							<button type="button" class="<?php echo esc_attr( $ui->cls( 'btn' ) ); ?>" data-cg-logo-height-apply><?php esc_html_e( 'Apply', 'wiedenroth-technologies-consentgate' ); ?></button>
+						</div>
 					</div>
 				</dialog>
 				<?php $ui->help( __( 'Drag the slider, or open the pixel value and type a height between 16 and 200.', 'wiedenroth-technologies-consentgate' ) ); ?>

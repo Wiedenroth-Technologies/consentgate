@@ -1,17 +1,21 @@
 <?php
 /**
- * ConsentGate admin UI helper (own copy, not shared with other plugins).
+ * Admin-UI-Helfer des Wiedenroth Admin Kits.
+ * Kopie pro Plugin. Platzhalter: __SLUG__, ConsentGate_Admin_Ui, consentgateAdminUi, wiedenroth-technologies-consentgate.
  *
- * CSS classes: {slug}-wt-{part}
- * CSS source uses the placeholder __SLUG__.
+ * CSS-Klassen: {slug}-wt-{part}
  *
- * @package ConsentGate
+ * @package WiedenrothAdminKit
  */
 
 declare(strict_types=1);
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
+}
+
+if ( class_exists( 'ConsentGate_Admin_Ui', false ) ) {
+	return;
 }
 
 /**
@@ -62,7 +66,14 @@ class ConsentGate_Admin_Ui {
 	private string $captured_notices = '';
 
 	/**
-	 * @param string $slug     Plugin slug, e.g. consentgate.
+	 * Hook suffixes returned by add_*_page() for this plugin's screens.
+	 *
+	 * @var array<string, true>
+	 */
+	private static array $page_hooks = array();
+
+	/**
+	 * @param string $slug     Plugin-Slug, z. B. mein-plugin.
 	 * @param string $css_path Absolute path to wt-admin.css.
 	 * @param string $js_url   URL to wt-admin.js.
 	 * @param string $version  Asset version.
@@ -72,6 +83,26 @@ class ConsentGate_Admin_Ui {
 		$this->css_path = $css_path;
 		$this->js_url   = $js_url;
 		$this->version  = $version;
+	}
+
+	/**
+	 * Remember a hook suffix from add_menu_page() / add_*_page().
+	 *
+	 * @param string|false $hook Hook suffix, or false when the current user cannot access the page.
+	 */
+	public static function register_page_hook( string|false $hook ): void {
+		if ( is_string( $hook ) && '' !== $hook ) {
+			self::$page_hooks[ $hook ] = true;
+		}
+	}
+
+	/**
+	 * Whether $hook is one of this plugin's registered admin pages.
+	 *
+	 * @param string $hook Hook suffix from admin_enqueue_scripts / screen id.
+	 */
+	public static function is_registered_page_hook( string $hook ): bool {
+		return isset( self::$page_hooks[ $hook ] );
 	}
 
 	/**
@@ -117,35 +148,55 @@ class ConsentGate_Admin_Ui {
 	 */
 	public function register_admin_hooks(): void {
 		add_action( 'admin_notices', array( $this, 'start_notice_capture' ), -1000 );
+		add_action( 'admin_notices', array( $this, 'suppress_core_settings_saved_notice' ), -999 );
 		add_action( 'all_admin_notices', array( $this, 'finish_notice_capture' ), PHP_INT_MAX );
 		add_filter( 'admin_body_class', array( $this, 'admin_body_class' ) );
+	}
+
+	/**
+	 * Drop WordPress core “Settings saved.” so only the styled wt-notice remains.
+	 */
+	public function suppress_core_settings_saved_notice(): void {
+		if ( ! $this->is_own_screen() ) {
+			return;
+		}
+
+		// Ensure the settings_errors transient is loaded into $wp_settings_errors.
+		get_settings_errors();
+
+		global $wp_settings_errors;
+		if ( empty( $wp_settings_errors ) || ! is_array( $wp_settings_errors ) ) {
+			return;
+		}
+
+		$wp_settings_errors = array_values(
+			array_filter(
+				$wp_settings_errors,
+				static function ( $error ): bool {
+					return ! ( is_array( $error ) && isset( $error['code'] ) && 'settings_updated' === $error['code'] );
+				}
+			)
+		);
 	}
 
 	/**
 	 * Whether the current request is this plugin's admin screen.
 	 */
 	public function is_own_screen(): bool {
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$page = isset( $_GET['page'] ) ? sanitize_key( (string) wp_unslash( $_GET['page'] ) ) : '';
-		if ( $this->slug === $page || str_starts_with( $page, $this->slug . '-' ) ) {
-			return true;
-		}
-
 		if ( ! function_exists( 'get_current_screen' ) ) {
 			return false;
 		}
 
 		$screen = get_current_screen();
-		return $screen && str_contains( (string) $screen->id, $this->slug );
+		return $screen && self::is_registered_page_hook( (string) $screen->id );
 	}
 
 	/**
 	 * Add a body class so foreign notices can be hidden on our screen.
 	 *
-	 * @param mixed $classes Body classes.
+	 * @param string $classes Body classes.
 	 */
-	public function admin_body_class( $classes ): string {
-		$classes = is_string( $classes ) ? $classes : '';
+	public function admin_body_class( string $classes ): string {
 		if ( $this->is_own_screen() ) {
 			$classes .= ' ' . $this->slug . '-wt-screen';
 		}
@@ -172,9 +223,30 @@ class ConsentGate_Admin_Ui {
 			return;
 		}
 
-		$html                      = ob_get_clean();
-		$this->capturing_notices   = false;
-		$this->captured_notices    = is_string( $html ) ? trim( $html ) : '';
+		$html                    = ob_get_clean();
+		$this->capturing_notices = false;
+		$html                    = is_string( $html ) ? $html : '';
+		$html                    = $this->strip_core_settings_saved_notice_html( $html );
+		$this->captured_notices  = trim( $html );
+	}
+
+	/**
+	 * Remove the core settings_updated notice from captured admin HTML.
+	 *
+	 * @param string $html Captured admin_notices buffer.
+	 */
+	private function strip_core_settings_saved_notice_html( string $html ): string {
+		if ( '' === $html ) {
+			return $html;
+		}
+
+		$stripped = preg_replace(
+			'/<div\b[^>]*\bid=(["\'])setting-error-settings_updated\1[^>]*>.*?<\/div>/is',
+			'',
+			$html
+		);
+
+		return is_string( $stripped ) ? $stripped : $html;
 	}
 
 	/**
@@ -186,7 +258,7 @@ class ConsentGate_Admin_Ui {
 		echo '<button type="button" class="' . esc_attr( $this->cls( 'inbox__toggle' ) ) . '" data-wt-inbox-toggle hidden aria-expanded="false" aria-haspopup="true">';
 		echo '<span data-wt-inbox-label></span>';
 		echo '</button>';
-		echo '<div class="' . esc_attr( $this->cls( 'inbox__panel' ) ) . '" data-wt-inbox-panel hidden role="region" aria-label="' . esc_attr__( 'WordPress notices', 'wiedenroth-technologies-consentgate' ) . '">';
+		echo '<div class="' . esc_attr( $this->cls( 'inbox__panel' ) ) . '" data-wt-inbox-panel hidden role="region" aria-label="' . esc_attr__( 'WordPress-Nachrichten', 'wiedenroth-technologies-consentgate' ) . '">';
 		if ( '' !== $this->captured_notices ) {
 			// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- admin notice HTML from WP / other plugins.
 			echo $this->captured_notices;
@@ -197,10 +269,10 @@ class ConsentGate_Admin_Ui {
 	/**
 	 * Build a prefixed class name.
 	 *
-	 * cls( 'card' )                → consentgate-wt-card
-	 * cls( 'card__title' )         → consentgate-wt-card__title
-	 * cls( 'btn', 'primary' )      → consentgate-wt-btn consentgate-wt-btn--primary
-	 * cls( 'notice', 'warning' )   → consentgate-wt-notice consentgate-wt-notice--warning
+	 * cls( 'card' )                → {slug}-wt-card
+	 * cls( 'card__title' )         → {slug}-wt-card__title
+	 * cls( 'btn', 'primary' )      → {slug}-wt-btn {slug}-wt-btn--primary
+	 * cls( 'notice', 'warning' )   → {slug}-wt-notice {slug}-wt-notice--warning
 	 *
 	 * @param string $part      Block or element, without prefix.
 	 * @param string $modifiers Space-separated modifiers without leading --.
@@ -213,7 +285,7 @@ class ConsentGate_Admin_Ui {
 			return $out;
 		}
 
-		foreach ( preg_split( '/\s+/', trim( $modifiers ) ) ?: array() as $mod ) {
+		foreach ( preg_split( '/\s+/', trim( $modifiers ) ) as $mod ) {
 			if ( '' === $mod ) {
 				continue;
 			}
@@ -254,10 +326,10 @@ class ConsentGate_Admin_Ui {
 				array(
 					'slug' => $this->slug,
 					'i18n' => array(
-						'copied'    => __( 'Class name copied.', 'wiedenroth-technologies-consentgate' ),
-						'noticeOne' => __( '1 notice', 'wiedenroth-technologies-consentgate' ),
+						'copied'    => __( 'Klassenname kopiert.', 'wiedenroth-technologies-consentgate' ),
+						'noticeOne' => __( '1 Nachricht', 'wiedenroth-technologies-consentgate' ),
 						/* translators: %d: number of admin notices */
-						'noticeMany' => __( '%d notices', 'wiedenroth-technologies-consentgate' ),
+						'noticeMany' => __( '%d Nachrichten', 'wiedenroth-technologies-consentgate' ),
 					),
 				)
 			);
@@ -306,7 +378,7 @@ class ConsentGate_Admin_Ui {
 			echo '<p class="' . esc_attr( $this->cls( 'card__text' ) ) . '">' . esc_html( $text ) . '</p>';
 		}
 		if ( '' !== $tip ) {
-			echo '<p class="' . esc_attr( $this->cls( 'card__tip' ) ) . '"><span class="' . esc_attr( $this->cls( 'card__tip-label' ) ) . '">' . esc_html__( 'Tip:', 'wiedenroth-technologies-consentgate' ) . '</span> ' . esc_html( $tip ) . '</p>';
+			echo '<p class="' . esc_attr( $this->cls( 'card__tip' ) ) . '"><span class="' . esc_attr( $this->cls( 'card__tip-label' ) ) . '">' . esc_html__( 'Tipp:', 'wiedenroth-technologies-consentgate' ) . '</span> ' . esc_html( $tip ) . '</p>';
 		}
 		echo '</div>';
 	}
@@ -433,6 +505,108 @@ class ConsentGate_Admin_Ui {
 	}
 
 	/**
+	 * Table pagination bar with range summary and page controls.
+	 *
+	 * @param int                  $current     Current page (1-based).
+	 * @param int                  $total_pages Total number of pages.
+	 * @param int                  $total_items Total number of items.
+	 * @param int                  $per_page    Items per page.
+	 * @param array<string, mixed> $link_args   Optional args for paginate_links (base, format, add_args).
+	 */
+	public function pagination( int $current, int $total_pages, int $total_items, int $per_page = 20, array $link_args = array() ): void {
+		if ( $total_items < 1 ) {
+			return;
+		}
+
+		$per_page    = max( 1, $per_page );
+		$total_pages = max( 1, $total_pages );
+		$current     = max( 1, min( $current, $total_pages ) );
+		$from        = ( ( $current - 1 ) * $per_page ) + 1;
+		$to          = min( $total_items, $current * $per_page );
+
+		$summary = sprintf(
+			/* translators: 1: first item on page, 2: last item on page, 3: total items */
+			__( '%1$s–%2$s von %3$s Einträgen', 'wiedenroth-technologies-consentgate' ),
+			number_format_i18n( $from ),
+			number_format_i18n( $to ),
+			number_format_i18n( $total_items )
+		);
+
+		echo '<nav class="' . esc_attr( $this->cls( 'pagination' ) ) . '" aria-label="' . esc_attr__( 'Seiten', 'wiedenroth-technologies-consentgate' ) . '">';
+		echo '<p class="' . esc_attr( $this->cls( 'pagination__summary' ) ) . '">';
+		echo '<span class="' . esc_attr( $this->cls( 'pagination__range' ) ) . '">' . esc_html( $summary ) . '</span>';
+		echo '<span class="' . esc_attr( $this->cls( 'pagination__hint' ) ) . '">';
+		echo esc_html(
+			sprintf(
+				/* translators: %d: total number of pages */
+				_n( '%d Seite', '%d Seiten', $total_pages, 'wiedenroth-technologies-consentgate' ),
+				$total_pages
+			)
+		);
+		echo '</span></p>';
+
+		if ( $total_pages > 1 ) {
+			$defaults = array(
+				'base'      => add_query_arg( 'paged', '%#%' ),
+				'format'    => '',
+				'current'   => $current,
+				'total'     => $total_pages,
+				'type'      => 'array',
+				'prev_text' => __( 'Zurück', 'wiedenroth-technologies-consentgate' ),
+				'next_text' => __( 'Weiter', 'wiedenroth-technologies-consentgate' ),
+				'mid_size'  => 1,
+				'end_size'  => 1,
+			);
+
+			$links = paginate_links( array_merge( $defaults, $link_args ) );
+			if ( is_array( $links ) && $links ) {
+				echo '<div class="' . esc_attr( $this->cls( 'pagination__controls' ) ) . '">';
+				foreach ( $links as $link ) {
+					$link = (string) $link;
+					$class = $this->cls( 'pagination__item' );
+					if ( false !== strpos( $link, 'current' ) ) {
+						$class .= ' ' . $this->cls( 'pagination__item', 'current' );
+					} elseif ( false !== strpos( $link, 'dots' ) ) {
+						$class .= ' ' . $this->cls( 'pagination__item', 'dots' );
+					} elseif ( false !== strpos( $link, 'prev' ) ) {
+						$class .= ' ' . $this->cls( 'pagination__item', 'prev' );
+					} elseif ( false !== strpos( $link, 'next' ) ) {
+						$class .= ' ' . $this->cls( 'pagination__item', 'next' );
+					}
+					echo '<span class="' . esc_attr( $class ) . '">' . wp_kses_post( $link ) . '</span>';
+				}
+				echo '</div>';
+			}
+		}
+
+		echo '</nav>';
+	}
+
+
+	/**
+	 * Ruhiger Tool-Hinweis (z. B. Scanner auf wiedenroth.tech). Ersetzt auffällige CTA-Banner.
+	 *
+	 * @param string $message Hinweistext.
+	 * @param string $url     Link-Ziel.
+	 * @param string $label   Link-Beschriftung.
+	 */
+	public function promo( string $message, string $url, string $label = '' ): void {
+		echo '<aside class="' . esc_attr( $this->cls( 'promo' ) ) . '">';
+		echo '<p class="' . esc_attr( $this->cls( 'promo__text' ) ) . '">';
+		echo esc_html( $message );
+		if ( '' !== $url ) {
+			$label = '' !== $label ? $label : $url;
+			echo ' ';
+			printf(
+				'<a href="%1$s" target="_blank" rel="noopener noreferrer">%2$s</a>',
+				esc_url( $url ),
+				esc_html( $label )
+			);
+		}
+		echo '</p></aside>';
+	}
+
+	/**
 	 * Legal + brand footer.
 	 *
 	 * @param array<string, string> $links      Label => URL.
@@ -461,7 +635,7 @@ class ConsentGate_Admin_Ui {
 
 		if ( '' !== $brand_url ) {
 			echo '<div class="' . esc_attr( $this->cls( 'brand' ) ) . '">';
-			echo '<p class="' . esc_attr( $this->cls( 'brand__label' ) ) . '">' . esc_html__( 'A product by', 'wiedenroth-technologies-consentgate' ) . '</p>';
+			echo '<p class="' . esc_attr( $this->cls( 'brand__label' ) ) . '">' . esc_html__( 'Ein Produkt von', 'wiedenroth-technologies-consentgate' ) . '</p>';
 			echo '<a class="' . esc_attr( $this->cls( 'brand__link' ) ) . '" href="' . esc_url( $brand_url ) . '" target="_blank" rel="noopener noreferrer">';
 
 			if ( '' !== $brand_img ) {

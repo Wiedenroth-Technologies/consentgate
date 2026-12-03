@@ -36,7 +36,7 @@ class ConsentGate_Admin {
 	public function add_menu(): void {
 		ConsentGate_Admin_Ui::ensure_menu_separator();
 
-		add_menu_page(
+		$hook = add_menu_page(
 			'Wiedenroth Technologies ConsentGate',
 			'ConsentGate',
 			'manage_options',
@@ -45,6 +45,7 @@ class ConsentGate_Admin {
 			$this->menu_icon(),
 			ConsentGate_Admin_Ui::MENU_POSITION
 		);
+		ConsentGate_Admin_Ui::register_page_hook( $hook );
 	}
 
 	/**

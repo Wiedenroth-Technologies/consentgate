@@ -93,24 +93,24 @@ $labels = array(
 				</tbody>
 			</table>
 		</div>
-		<?php if ( $pages > 1 ) : ?>
-			<p class="<?php echo esc_attr( $ui->cls( 'field__help' ) ); ?>">
-				<?php
-				printf(
-					/* translators: 1: page, 2: pages, 3: total */
-					esc_html__( 'Page %1$s of %2$s (%3$s entries)', 'wiedenroth-technologies-consentgate' ),
-					esc_html( (string) $page ),
-					esc_html( (string) $pages ),
-					esc_html( (string) $total )
-				);
-				?>
-				<?php if ( $page > 1 ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . CONSENTGATE_SLUG . '&tab=logs&paged=' . ( $page - 1 ) . '&s=' . rawurlencode( $search ) ) ); ?>"><?php esc_html_e( 'Previous', 'wiedenroth-technologies-consentgate' ); ?></a>
-				<?php endif; ?>
-				<?php if ( $page < $pages ) : ?>
-					<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . CONSENTGATE_SLUG . '&tab=logs&paged=' . ( $page + 1 ) . '&s=' . rawurlencode( $search ) ) ); ?>"><?php esc_html_e( 'Next', 'wiedenroth-technologies-consentgate' ); ?></a>
-				<?php endif; ?>
-			</p>
-		<?php endif; ?>
+		<?php
+		$ui->pagination(
+			$page,
+			$pages,
+			$total,
+			50,
+			array(
+				'base' => add_query_arg(
+					array(
+						'page'  => CONSENTGATE_SLUG,
+						'tab'   => 'logs',
+						's'     => $search,
+						'paged' => '%#%',
+					),
+					admin_url( 'admin.php' )
+				),
+			)
+		);
+		?>
 	<?php endif; ?>
 </div>
