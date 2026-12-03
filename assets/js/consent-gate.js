@@ -9,7 +9,7 @@
   var defaults = {
     version: 1,
     locale: "de",
-    position: "bottom",
+    position: "corner",
     bannerSize: "normal",
     colors: {
       primary: "#111111",

@@ -31,21 +31,85 @@ class ConsentGate_Admin {
 	}
 
 	/**
-	 * Add top-level menu.
+	 * Primary admin tabs (same order and labels as the in-page tab bar).
+	 *
+	 * @return array<string, string> Slug => label.
+	 */
+	public static function navigation_tabs(): array {
+		return array(
+			'overview' => __( 'Overview', 'wiedenroth-technologies-consentgate' ),
+			'services' => __( 'Services', 'wiedenroth-technologies-consentgate' ),
+			'banner'   => __( 'Banner', 'wiedenroth-technologies-consentgate' ),
+			'logs'     => __( 'Consents', 'wiedenroth-technologies-consentgate' ),
+			'settings' => __( 'Settings', 'wiedenroth-technologies-consentgate' ),
+			'help'     => __( 'Help', 'wiedenroth-technologies-consentgate' ),
+		);
+	}
+
+	/**
+	 * Add top-level menu and one submenu entry per tab.
 	 */
 	public function add_menu(): void {
 		ConsentGate_Admin_Ui::ensure_menu_separator();
 
+		$capability = 'manage_options';
+
 		$hook = add_menu_page(
 			'Wiedenroth Technologies ConsentGate',
 			'ConsentGate',
-			'manage_options',
+			$capability,
 			CONSENTGATE_SLUG,
 			array( $this, 'render_page' ),
 			$this->menu_icon(),
 			ConsentGate_Admin_Ui::MENU_POSITION
 		);
 		ConsentGate_Admin_Ui::register_page_hook( $hook );
+
+		// Replace the auto-generated first submenu (same slug as parent) with Overview.
+		global $submenu; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- WP admin menu API.
+		if ( isset( $submenu[ CONSENTGATE_SLUG ][0][0] ) ) {
+			// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Rename auto submenu label only.
+			$submenu[ CONSENTGATE_SLUG ][0][0] = __( 'Overview', 'wiedenroth-technologies-consentgate' );
+		}
+
+		foreach ( self::navigation_tabs() as $slug => $label ) {
+			if ( 'overview' === $slug ) {
+				continue;
+			}
+
+			$sub_hook = add_submenu_page(
+				CONSENTGATE_SLUG,
+				$label,
+				$label,
+				$capability,
+				CONSENTGATE_SLUG . '&tab=' . $slug,
+				array( $this, 'render_page' )
+			);
+			ConsentGate_Admin_Ui::register_page_hook( $sub_hook );
+		}
+	}
+
+	/**
+	 * Highlight the WordPress sidebar item that matches the open tab.
+	 *
+	 * @param string|null $submenu_file Current submenu file.
+	 * @param string      $parent_file  Parent file.
+	 * @return string|null
+	 */
+	public function filter_submenu_file( $submenu_file, string $parent_file ) {
+		if ( CONSENTGATE_SLUG !== $parent_file ) {
+			return $submenu_file;
+		}
+
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$tab = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'overview';
+		$tabs = self::navigation_tabs();
+
+		if ( 'overview' === $tab || ! isset( $tabs[ $tab ] ) ) {
+			return CONSENTGATE_SLUG;
+		}
+
+		return CONSENTGATE_SLUG . '&tab=' . $tab;
 	}
 
 	/**
@@ -219,14 +283,7 @@ class ConsentGate_Admin {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$tab = isset( $_GET['tab'] ) ? sanitize_key( (string) wp_unslash( $_GET['tab'] ) ) : 'overview';
 
-		$tabs = array(
-			'overview' => __( 'Overview', 'wiedenroth-technologies-consentgate' ),
-			'services' => __( 'Services', 'wiedenroth-technologies-consentgate' ),
-			'banner'   => __( 'Banner', 'wiedenroth-technologies-consentgate' ),
-			'logs'     => __( 'Consents', 'wiedenroth-technologies-consentgate' ),
-			'settings' => __( 'Settings', 'wiedenroth-technologies-consentgate' ),
-			'help'     => __( 'Help', 'wiedenroth-technologies-consentgate' ),
-		);
+		$tabs = self::navigation_tabs();
 
 		if ( ! $setup_done ) {
 			$tab  = 'setup';
