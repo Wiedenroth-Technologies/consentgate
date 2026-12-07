@@ -4,7 +4,7 @@ Tags: cookie consent, cookie banner, cookie notice, GDPR, dsgvo
 Requires at least: 6.4
 Tested up to: 7.2
 Requires PHP: 8.1
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -124,6 +124,9 @@ If the scan has stored Google measurement IDs, the plugin loads the Google tag s
 
 == Changelog ==
 
+= 1.1.1 =
+* Fix: do not block scripts or show the consent banner in the WordPress backend, previews, or page builders (including Divi Visual Builder). Blocking stays active for ordinary frontend visitors.
+
 = 1.1.0 =
 * New admin design: cleaner tables, a save bar and a consistent look across all tabs. Tabs, order and wording of the settings are unchanged
 * The submenu entries in the WordPress sidebar show one entry per tab
@@ -157,6 +160,9 @@ If the scan has stored Google measurement IDs, the plugin loads the Google tag s
 * Initial release
 
 == Upgrade Notice ==
+
+= 1.1.1 =
+Fixes Divi Visual Builder and other editors hanging when ConsentGate blocked builder scripts. Safe to update.
 
 = 1.1.0 =
 New admin design with the same settings as before. Safe to update; all saved settings and the consent log are kept.

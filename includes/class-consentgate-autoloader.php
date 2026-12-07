@@ -34,6 +34,7 @@ class ConsentGate_Autoloader {
 		'ConsentGate_Services'           => 'includes/class-consentgate-services.php',
 		'ConsentGate_Scan'               => 'includes/class-consentgate-scan.php',
 		'ConsentGate_Blocker'            => 'includes/class-consentgate-blocker.php',
+		'ConsentGate_Context'            => 'includes/class-consentgate-context.php',
 		'ConsentGate_Frontend'           => 'includes/class-consentgate-frontend.php',
 		'ConsentGate_Nav'                => 'includes/class-consentgate-nav.php',
 		'ConsentGate_Logs'               => 'includes/class-consentgate-logs.php',

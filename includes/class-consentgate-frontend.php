@@ -44,7 +44,7 @@ class ConsentGate_Frontend {
 	 * Print Consent Mode + config + blocker before other head tags.
 	 */
 	public function print_boot(): void {
-		if ( is_admin() || ! ConsentGate_Options::get( 'enabled', true ) || self::is_scan_request() ) {
+		if ( ! consentgate_should_block() ) {
 			return;
 		}
 
@@ -79,7 +79,7 @@ class ConsentGate_Frontend {
 	 * Enqueue banner CSS/JS.
 	 */
 	public function enqueue(): void {
-		if ( is_admin() || ! ConsentGate_Options::get( 'enabled', true ) || self::is_scan_request() ) {
+		if ( ! consentgate_should_block() ) {
 			return;
 		}
 
@@ -103,16 +103,11 @@ class ConsentGate_Frontend {
 	 * Catch iframes that page builders print outside the_content.
 	 */
 	public function start_buffer(): void {
-		if ( is_admin() || wp_doing_ajax() || wp_doing_cron() || self::is_scan_request() ) {
+		// Non-HTML responses must never enter the rewrite buffer.
+		if ( wp_doing_ajax() || wp_doing_cron() ) {
 			return;
 		}
-		if ( ! ConsentGate_Options::get( 'enabled', true ) ) {
-			return;
-		}
-		if ( is_feed() || is_robots() || is_trackback() || is_embed() ) {
-			return;
-		}
-		if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
+		if ( ! consentgate_should_block() ) {
 			return;
 		}
 
@@ -130,7 +125,7 @@ class ConsentGate_Frontend {
 		$tag    = is_string( $tag ) ? $tag : '';
 		$handle = is_string( $handle ) ? $handle : '';
 		$src    = is_string( $src ) ? $src : '';
-		if ( is_admin() || ! ConsentGate_Options::get( 'enabled', true ) || self::is_scan_request() ) {
+		if ( ! consentgate_should_block() ) {
 			return $tag;
 		}
 
@@ -163,7 +158,7 @@ class ConsentGate_Frontend {
 		if ( ! is_string( $html ) ) {
 			return '';
 		}
-		if ( is_admin() || ! ConsentGate_Options::get( 'enabled', true ) || self::is_scan_request() ) {
+		if ( ! consentgate_should_block() ) {
 			return $html;
 		}
 
@@ -315,7 +310,7 @@ class ConsentGate_Frontend {
 		if ( ! is_string( $html ) ) {
 			return '';
 		}
-		if ( is_admin() || ! ConsentGate_Options::get( 'enabled', true ) || self::is_scan_request() ) {
+		if ( ! consentgate_should_block() ) {
 			return $html;
 		}
 
