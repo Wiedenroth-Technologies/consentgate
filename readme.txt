@@ -125,7 +125,7 @@ If the scan has stored Google measurement IDs, the plugin loads the Google tag s
 == Changelog ==
 
 = 1.1.1 =
-* Fix: do not block scripts or show the consent banner in the WordPress backend, previews, or page builders (including Divi Visual Builder). Blocking stays active for ordinary frontend visitors.
+* Fix: do not block scripts or show the consent banner in the WordPress backend, previews, or page builders (including Divi Visual Builder). Preview and builder URL parameters only disable blocking for users who can edit posts; anonymous visitors always get normal blocking and the banner.
 
 = 1.1.0 =
 * New admin design: cleaner tables, a save bar and a consistent look across all tabs. Tabs, order and wording of the settings are unchanged

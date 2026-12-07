@@ -109,6 +109,7 @@ class ConsentGate_Context {
 	 * Detect skip contexts without applying the public filter.
 	 */
 	public static function detect_skip(): bool {
+		// Backend / system contexts. is_admin() also covers admin-ajax.php.
 		if ( is_admin() ) {
 			return true;
 		}
@@ -122,14 +123,6 @@ class ConsentGate_Context {
 		}
 
 		if ( function_exists( 'wp_is_serving_rest_request' ) && wp_is_serving_rest_request() ) {
-			return true;
-		}
-
-		if ( function_exists( 'is_customize_preview' ) && is_customize_preview() ) {
-			return true;
-		}
-
-		if ( function_exists( 'is_preview' ) && is_preview() ) {
 			return true;
 		}
 
@@ -149,9 +142,20 @@ class ConsentGate_Context {
 			return true;
 		}
 
-		// Builder / editor / iframed canvas: never trust a query var for privilege.
+		/*
+		 * Preview, Customizer, builders and editor canvases can be triggered via
+		 * public query vars (e.g. ?preview=true). Never trust those without edit rights.
+		 */
 		if ( ! self::user_can_use_builder() ) {
 			return false;
+		}
+
+		if ( self::is_preview_context() ) {
+			return true;
+		}
+
+		if ( function_exists( 'is_customize_preview' ) && is_customize_preview() ) {
+			return true;
 		}
 
 		if ( self::is_builder_view() ) {
@@ -164,6 +168,34 @@ class ConsentGate_Context {
 
 		if ( self::is_editor_iframe_request() ) {
 			return true;
+		}
+
+		return false;
+	}
+
+	/**
+	 * Post preview / revision preview (query vars or is_preview()).
+	 *
+	 * Presence alone is not a privilege check — callers must gate with user_can_use_builder().
+	 */
+	public static function is_preview_context(): bool {
+		if ( function_exists( 'is_preview' ) && is_preview() ) {
+			return true;
+		}
+
+		if ( self::has_truthy_query( 'preview' ) ) {
+			return true;
+		}
+
+		if ( '' !== self::query_value( 'preview_id' ) ) {
+			return true;
+		}
+
+		if ( isset( $_GET['preview_nonce'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Presence only; capability gated by caller.
+			$nonce = sanitize_text_field( wp_unslash( (string) $_GET['preview_nonce'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Presence only; capability gated by caller.
+			if ( '' !== $nonce ) {
+				return true;
+			}
 		}
 
 		return false;
