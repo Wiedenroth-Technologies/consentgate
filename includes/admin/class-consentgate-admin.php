@@ -169,9 +169,24 @@ class ConsentGate_Admin {
 	}
 
 	/**
-	 * Base64 menu icon.
+	 * Admin menu icon.
+	 *
+	 * On WordPress 7.2+ prefer the core outline lock so the item matches other
+	 * stroke menu icons. Older versions keep the data-URI SVG (black fill) so
+	 * svg-painter.js can recolor it for base / hover / current states.
 	 */
 	private function menu_icon(): string {
+		if ( function_exists( 'wp_is_valid_icon_name' ) && class_exists( 'WP_Icons_Registry', false ) ) {
+			$registry = WP_Icons_Registry::get_instance();
+			if (
+				is_object( $registry )
+				&& method_exists( $registry, 'is_registered' )
+				&& $registry->is_registered( 'core-admin/lock' )
+			) {
+				return 'core-admin/lock';
+			}
+		}
+
 		$path = CONSENTGATE_PLUGIN_DIR . 'assets/images/icon-menu.svg';
 		if ( ! is_readable( $path ) ) {
 			return 'dashicons-lock';
