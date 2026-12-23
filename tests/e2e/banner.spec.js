@@ -12,6 +12,21 @@ const {
 
 test.describe.configure( { mode: 'serial' } );
 
+/**
+ * #consentgate-root is position:relative with no in-flow box: the dialog
+ * panel is position:fixed, so Playwright treats the root as hidden.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+async function expectBannerVisible( page ) {
+	const root = page.locator( '#consentgate-root' );
+	await expect( root ).toHaveCount( 1 );
+	await expect( page.locator( '#consentgate-root .cg-panel' ) ).toBeVisible();
+	await expect( page.getByRole( 'dialog' ) ).toBeVisible();
+	await expect( page.locator( '.cg-btn--accept' ) ).toBeVisible();
+	await expect( page.locator( '.cg-btn--reject' ) ).toBeVisible();
+}
+
 test.describe( 'ConsentGate frontend banner', () => {
 	/** @type {{ id: number, url: string }} */
 	let pageInfo;
@@ -51,13 +66,10 @@ test.describe( 'ConsentGate frontend banner', () => {
 		expect( status ).not.toBe( 404 );
 		expect( status ).not.toBe( 500 );
 
-		const root = page.locator( '#consentgate-root' );
-		await expect( root ).toBeVisible();
-		await expect( page.locator( '.cg-btn--accept' ) ).toBeVisible();
-		await expect( page.locator( '.cg-btn--reject' ) ).toBeVisible();
+		await expectBannerVisible( page );
 
 		await page.locator( '.cg-btn--accept' ).click();
-		await expect( root ).toHaveCount( 0 );
+		await expect( page.locator( '#consentgate-root' ) ).toHaveCount( 0 );
 
 		const stored = await page.evaluate( () => {
 			try {
@@ -84,7 +96,7 @@ test.describe( 'ConsentGate frontend banner', () => {
 		const page = await context.newPage();
 
 		await page.goto( pageInfo.url, { waitUntil: 'networkidle' } );
-		await expect( page.locator( '#consentgate-root' ) ).toBeVisible();
+		await expectBannerVisible( page );
 		await page.locator( '.cg-btn--reject' ).click();
 		await expect( page.locator( '#consentgate-root' ) ).toHaveCount( 0 );
 
@@ -104,7 +116,7 @@ test.describe( 'ConsentGate frontend banner', () => {
 		const page = await context.newPage();
 
 		await page.goto( pageInfo.url, { waitUntil: 'networkidle' } );
-		await expect( page.locator( '#consentgate-root' ) ).toBeVisible();
+		await expectBannerVisible( page );
 
 		const customize = page.locator( '.cg-btn--ghost' ).first();
 		await expect( customize ).toBeVisible();
