@@ -5,6 +5,7 @@ composer.phar
 # PHP CS Fixer / PHPCS caches
 .phpcs.cache
 .phpunit.result.cache
+.phpunit.cache/
 .php-cs-fixer.cache
 
 # OS / editor
@@ -32,6 +33,15 @@ node_modules/
 # Logs / temp
 *.log
 /tmp/
+
+# Local / CI test artifacts (never ship in release ZIP)
+.wp-env.override.json
+playwright-report/
+test-results/
+blob-report/
+.test-results/
+playwright/.cache/
+tests/e2e/.generated/
 
 # Generated local Playwright fixtures
 /tests/embed-aspect/_generated-*.html

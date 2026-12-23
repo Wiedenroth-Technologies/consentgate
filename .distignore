@@ -16,6 +16,7 @@ phpcs.xml
 phpcs.xml.dist
 .phpcs.cache
 .phpunit.result.cache
+.phpunit.cache
 vendor
 node_modules
 package.json
@@ -36,6 +37,16 @@ LICENSE.md
 Makefile
 Dockerfile
 docker-compose.yml
+.wp-env.json
+.wp-env.override.json
+playwright.config.js
+playwright.config.ts
+playwright.config.mjs
+playwright.config.cjs
+playwright-report
+test-results
+blob-report
+tests/e2e/.generated
 
 # OS junk
 .DS_Store
